@@ -287,9 +287,7 @@ public class MainActivity extends Activity {
     private byte[] pendingExportBytes;
     private long lastNativeExportAt;
     private long lastInterceptedExportAt;
-    private long exportDownloadId = -1L;
     private String exportSaveName;
-    private String lastFetchError;
 
     /** Polls DownloadManager and renders 0-100% inside the update popup. */
     private final Runnable updateProgressTask = new Runnable() {
@@ -337,59 +335,6 @@ public class MainActivity extends Activity {
                 }
             }
             handler.postDelayed(this, 400L);
-        }
-    };
-
-    /** Polls the export download (DownloadManager handles slow servers and retries). */
-    private final Runnable exportPollTask = new Runnable() {
-        @Override
-        public void run() {
-            if (exportDownloadId < 0L) return;
-            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) return;
-            DownloadManager.Query query = new DownloadManager.Query();
-            query.setFilterById(exportDownloadId);
-            Cursor cursor = dm.query(query);
-            if (cursor != null) {
-                try {
-                    if (cursor.moveToFirst()) {
-                        int status = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS));
-                        if (status == DownloadManager.STATUS_SUCCESSFUL) {
-                            Uri uri = dm.getUriForDownloadedFile(exportDownloadId);
-                            byte[] data = readAll(uri);
-                            exportDownloadId = -1L;
-                            final byte[] bytes = data;
-                            final String name = exportSaveName;
-                            runOnUiThread(() -> {
-                                if (bytes == null) {
-                                    Toast.makeText(MainActivity.this,
-                                            getString(R.string.diag_fetch_failed, "download failed"),
-                                            Toast.LENGTH_LONG).show();
-                                } else {
-                                    lastNativeExportAt = System.currentTimeMillis();
-                                    Toast.makeText(MainActivity.this,
-                                            getString(R.string.diag_export_ready, bytes.length / 1024),
-                                            Toast.LENGTH_SHORT).show();
-                                    launchSaveAs(name, bytes);
-                                }
-                            });
-                            return;
-                        }
-                        if (status == DownloadManager.STATUS_FAILED) {
-                            exportDownloadId = -1L;
-                            runOnUiThread(() -> Toast.makeText(MainActivity.this,
-                                    getString(R.string.diag_fetch_failed, "download failed"),
-                                    Toast.LENGTH_LONG).show());
-                            return;
-                        }
-                    }
-                } catch (Exception ignored) {
-                    // query failed - try again on the next tick
-                } finally {
-                    cursor.close();
-                }
-            }
-            handler.postDelayed(this, 600L);
         }
     };
 
@@ -514,37 +459,6 @@ public class MainActivity extends Activity {
                 return !allowNavigation(uri);
             }
 
-            /** Capture export responses at the network layer so the Android Save As sheet
-             *  opens no matter how the web app triggers the export (link, fetch or Blob). */
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view,
-                                                               WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                if (uri == null || !isExportRequest(uri)) return null;
-                long now = System.currentTimeMillis();
-                if (now - lastInterceptedExportAt < 1500L) return null;
-                lastInterceptedExportAt = now;
-
-                byte[] bytes = downloadBytes(uri.toString(), MOBILE_USER_AGENT);
-                if (bytes == null) return null;
-
-                String name = URLUtil.guessFileName(uri.toString(), null, null);
-                String lower = name.toLowerCase();
-                if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
-                        && !lower.endsWith(".csv")) {
-                    name = "hub_amp_temp_export.xlsx";
-                }
-                final String saveName = name;
-                runOnUiThread(() -> {
-                    lastNativeExportAt = System.currentTimeMillis();
-                    Toast.makeText(MainActivity.this,
-                            getString(R.string.diag_export_ready, bytes.length / 1024),
-                            Toast.LENGTH_SHORT).show();
-                    launchSaveAs(saveName, bytes);
-                });
-                return new WebResourceResponse(mimeFor(saveName), "UTF-8",
-                        new java.io.ByteArrayInputStream(bytes));
-            }
 
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
@@ -656,20 +570,52 @@ public class MainActivity extends Activity {
     }
 
     /** The dashboard opens exports as a navigation (e.g. /reports/export). Capture it here
-     *  before the WebView can start its own download, and open Android's Save As instead. */
+     *  and fetch from inside the WebView (JS fetch) so Tailscale / VPN session cookies work. */
     private void handleExportNavigation(Uri uri) {
         String url = uri.toString();
         long now = System.currentTimeMillis();
         if (now - lastInterceptedExportAt < 1500L) return;
         lastInterceptedExportAt = now;
-        Toast.makeText(this, R.string.diag_export_seen, Toast.LENGTH_SHORT).show();
         String name = URLUtil.guessFileName(url, null, null);
         String lower = name.toLowerCase();
         if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
                 && !lower.endsWith(".csv")) {
             name = "hub_amp_temp_export.xlsx";
         }
-        fetchAndSave(name, url, MOBILE_USER_AGENT);
+        exportSaveName = name;
+        inject(fetchExportJS(url, name));
+        Toast.makeText(MainActivity.this, R.string.diag_export_seen,
+                Toast.LENGTH_SHORT).show();
+    }
+
+    /** JS that runs inside the WebView where session cookies and Tailscale VPN work perfectly. */
+    private static String fetchExportJS(String url, String name) {
+        String safeUrl = url.replace("\\", "\\\\").replace("'", "\\'");
+        String safeName = name.replace("\\", "\\\\").replace("'", "\\'");
+        return "" +
+                "(function () {" +
+                "  try {" +
+                "    var u = '" + safeUrl + "';" +
+                "    fetch(u, { credentials: 'include', redirect: 'follow' })" +
+                "      .then(function (r) {" +
+                "        if (!r.ok) throw new Error('HTTP ' + r.status);" +
+                "        return r.blob();" +
+                "      })" +
+                "      .then(function (blob) {" +
+                "        var reader = new FileReader();" +
+                "        reader.onload = function () {" +
+                "          try {" +
+                "            var s = String(reader.result || '');" +
+                "            var i = s.indexOf(',');" +
+                "            var b64 = i >= 0 ? s.slice(i + 1) : s;" +
+                "            if (b64) window.HubAppNative.exportBlob('" + safeName + "', b64);" +
+                "          } catch (e) {}" +
+                "        };" +
+                "        reader.readAsDataURL(blob);" +
+                "      })" +
+                "      .catch(function (e) {});" +
+                "  } catch (e) {}" +
+                "})();";
     }
 
     private static boolean isExportRequest(Uri uri) {
@@ -808,99 +754,28 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- downloads
 
-    /** Every export (server-side or Blob) goes through Android's own Save As sheet.
-     *  Server-side downloads are fetched here with the session cookie so no browser
-     *  download UI or Downloads notification ever appears. */
+    /** Regular WebView downloads go through DownloadManager. Exports are handled separately
+     *  by the JS export hook and handleExportNavigation, so they are skipped here. */
     private void startDownload(String url, String userAgent, String contentDisposition,
                                String mimeType, long contentLength) {
         if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return;
-        // A Blob export was already handed to the native Save As sheet by the JS hook.
+        // Blob / navigation exports are already handled natively - skip DownloadManager.
         if (System.currentTimeMillis() - lastNativeExportAt < 1500L) return;
-        String name = URLUtil.guessFileName(url, contentDisposition, mimeType);
-        fetchAndSave(name, url, userAgent);
-    }
-
-    /** Synchronous GET with the current session cookie. Called from a background thread. */
-    private byte[] downloadBytes(String url, String userAgent) {
-        HttpURLConnection conn = null;
         try {
-            conn = (HttpURLConnection) new URL(url).openConnection();
-            conn.setConnectTimeout(20000);
-            conn.setReadTimeout(120000);
-            conn.setInstanceFollowRedirects(true);
-            conn.setRequestProperty("User-Agent",
-                    userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
-            conn.setRequestProperty("Accept", "*/*");
-            conn.setRequestProperty("Referer", TARGET_URL);
-            String cookies = CookieManager.getInstance().getCookie(url);
-            if (cookies != null && !cookies.isEmpty()) {
-                conn.setRequestProperty("Cookie", cookies);
-            }
-            int status = conn.getResponseCode();
-            if (status != HttpURLConnection.HTTP_OK) {
-                lastFetchError = "HTTP " + status;
-                return null;
-            }
-            String type = conn.getContentType();
-            if (type != null && type.toLowerCase().contains("text/html")) {
-                lastFetchError = "login page returned";
-                return null;
-            }
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            try (InputStream in = conn.getInputStream()) {
-                byte[] buf = new byte[16384];
-                int n, total = 0;
-                while ((n = in.read(buf)) > 0) {
-                    total += n;
-                    if (total > 60 * 1024 * 1024) return null;
-                    out.write(buf, 0, n);
-                }
-            }
-            byte[] result = out.toByteArray();
-            return result.length > 0 ? result : null;
+            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+            if (mimeType != null && !mimeType.isEmpty()) req.setMimeType(mimeType);
+            req.addRequestHeader("User-Agent", MOBILE_USER_AGENT);
+            String cookieHeader = CookieManager.getInstance().getCookie(url);
+            if (cookieHeader != null) req.addRequestHeader("Cookie", cookieHeader);
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,
+                    URLUtil.guessFileName(url, contentDisposition, mimeType));
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm != null) dm.enqueue(req);
+            Toast.makeText(this, R.string.download_started, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
-            lastFetchError = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-            return null;
-        } finally {
-            if (conn != null) conn.disconnect();
+            Toast.makeText(this, R.string.download_failed, Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private byte[] readAll(Uri uri) {
-        if (uri == null) return null;
-        try (InputStream in = getContentResolver().openInputStream(uri)) {
-            if (in == null) return null;
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[16384];
-            int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-            byte[] data = out.toByteArray();
-            return data.length > 0 ? data : null;
-        } catch (Exception ignored) {
-            return null;
-        }
-    }
-
-    /** Download through DownloadManager (it waits for slow reports and retries), then
-     *  hand the finished file to Android's Save As sheet. */
-    /** Fetch from inside the app process (works through Tailscale VPN) with a long timeout. */
-    private void fetchAndSave(String name, String url, String userAgent) {
-        new Thread(() -> {
-            lastFetchError = null;
-            final byte[] bytes = downloadBytes(url, userAgent);
-            runOnUiThread(() -> {
-                if (bytes == null) {
-                    String reason = lastFetchError == null ? "unknown" : lastFetchError;
-                    Toast.makeText(this, getString(R.string.diag_fetch_failed, reason),
-                            Toast.LENGTH_LONG).show();
-                } else {
-                    lastNativeExportAt = System.currentTimeMillis();
-                    Toast.makeText(this, getString(R.string.diag_export_ready, bytes.length / 1024),
-                            Toast.LENGTH_SHORT).show();
-                    launchSaveAs(name, bytes);
-                }
-            });
-        }, "hub-export-fetch").start();
     }
 
     private void enqueueDownload(String url, String name, String mimeType) {
@@ -1218,11 +1093,7 @@ public class MainActivity extends Activity {
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
                         ? "hub_amp_temp_export.xlsx" : name.trim();
-                runOnUiThread(() -> {
-                    Toast.makeText(MainActivity.this, R.string.diag_blob_seen,
-                            Toast.LENGTH_SHORT).show();
-                    launchSaveAs(safe, bytes);
-                });
+                runOnUiThread(() -> launchSaveAs(safe, bytes));
             } catch (Exception ignored) {
                 // invalid blob - nothing to save
             }
