@@ -289,6 +289,7 @@ public class MainActivity extends Activity {
     private long lastInterceptedExportAt;
     private long exportDownloadId = -1L;
     private String exportSaveName;
+    private String lastFetchError;
 
     /** Polls DownloadManager and renders 0-100% inside the update popup. */
     private final Runnable updateProgressTask = new Runnable() {
@@ -361,7 +362,8 @@ public class MainActivity extends Activity {
                             final String name = exportSaveName;
                             runOnUiThread(() -> {
                                 if (bytes == null) {
-                                    Toast.makeText(MainActivity.this, R.string.diag_fetch_failed,
+                                    Toast.makeText(MainActivity.this,
+                                            getString(R.string.diag_fetch_failed, "download failed"),
                                             Toast.LENGTH_LONG).show();
                                 } else {
                                     lastNativeExportAt = System.currentTimeMillis();
@@ -376,7 +378,8 @@ public class MainActivity extends Activity {
                         if (status == DownloadManager.STATUS_FAILED) {
                             exportDownloadId = -1L;
                             runOnUiThread(() -> Toast.makeText(MainActivity.this,
-                                    R.string.diag_fetch_failed, Toast.LENGTH_LONG).show());
+                                    getString(R.string.diag_fetch_failed, "download failed"),
+                                    Toast.LENGTH_LONG).show());
                             return;
                         }
                     }
@@ -822,22 +825,27 @@ public class MainActivity extends Activity {
         HttpURLConnection conn = null;
         try {
             conn = (HttpURLConnection) new URL(url).openConnection();
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(30000);
+            conn.setConnectTimeout(20000);
+            conn.setReadTimeout(120000);
             conn.setInstanceFollowRedirects(true);
             conn.setRequestProperty("User-Agent",
                     userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
             conn.setRequestProperty("Accept", "*/*");
             conn.setRequestProperty("Referer", TARGET_URL);
-            conn.setRequestProperty("X-Requested-With", "XMLHttpRequest");
             String cookies = CookieManager.getInstance().getCookie(url);
             if (cookies != null && !cookies.isEmpty()) {
                 conn.setRequestProperty("Cookie", cookies);
             }
             int status = conn.getResponseCode();
-            if (status != HttpURLConnection.HTTP_OK) return null;
+            if (status != HttpURLConnection.HTTP_OK) {
+                lastFetchError = "HTTP " + status;
+                return null;
+            }
             String type = conn.getContentType();
-            if (type != null && type.toLowerCase().contains("text/html")) return null;
+            if (type != null && type.toLowerCase().contains("text/html")) {
+                lastFetchError = "login page returned";
+                return null;
+            }
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             try (InputStream in = conn.getInputStream()) {
                 byte[] buf = new byte[16384];
@@ -850,7 +858,8 @@ public class MainActivity extends Activity {
             }
             byte[] result = out.toByteArray();
             return result.length > 0 ? result : null;
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            lastFetchError = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
             return null;
         } finally {
             if (conn != null) conn.disconnect();
@@ -874,25 +883,24 @@ public class MainActivity extends Activity {
 
     /** Download through DownloadManager (it waits for slow reports and retries), then
      *  hand the finished file to Android's Save As sheet. */
+    /** Fetch from inside the app process (works through Tailscale VPN) with a long timeout. */
     private void fetchAndSave(String name, String url, String userAgent) {
-        try {
-            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
-            if (dm == null) throw new Exception("no download manager");
-            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-            req.setMimeType(mimeFor(name));
-            req.addRequestHeader("User-Agent",
-                    userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
-            String cookies = CookieManager.getInstance().getCookie(url);
-            if (cookies != null && !cookies.isEmpty()) req.addRequestHeader("Cookie", cookies);
-            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
-            req.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, name);
-            exportSaveName = name;
-            exportDownloadId = dm.enqueue(req);
-            handler.removeCallbacks(exportPollTask);
-            handler.postDelayed(exportPollTask, 600L);
-        } catch (Exception ignored) {
-            Toast.makeText(this, R.string.diag_fetch_failed, Toast.LENGTH_LONG).show();
-        }
+        new Thread(() -> {
+            lastFetchError = null;
+            final byte[] bytes = downloadBytes(url, userAgent);
+            runOnUiThread(() -> {
+                if (bytes == null) {
+                    String reason = lastFetchError == null ? "unknown" : lastFetchError;
+                    Toast.makeText(this, getString(R.string.diag_fetch_failed, reason),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    lastNativeExportAt = System.currentTimeMillis();
+                    Toast.makeText(this, getString(R.string.diag_export_ready, bytes.length / 1024),
+                            Toast.LENGTH_SHORT).show();
+                    launchSaveAs(name, bytes);
+                }
+            });
+        }, "hub-export-fetch").start();
     }
 
     private void enqueueDownload(String url, String name, String mimeType) {
