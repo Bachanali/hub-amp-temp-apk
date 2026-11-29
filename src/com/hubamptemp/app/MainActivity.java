@@ -289,6 +289,15 @@ public class MainActivity extends Activity {
     private long lastInterceptedExportAt;
     private String exportSaveName;
 
+    /** Export in-progress overlay (center donut + percent). */
+    private View exportProgressOverlay;
+    private ProgressBar exportProgressDonut;
+    private TextView exportProgressText;
+    private TextView exportProgressStatus;
+    private boolean exportInProgress;
+    private final Handler exportProgressHandler = new Handler(Looper.getMainLooper());
+    private Runnable exportProgressAnimator;
+
     /** Polls DownloadManager and renders 0-100% inside the update popup. */
     private final Runnable updateProgressTask = new Runnable() {
         @Override
@@ -358,6 +367,11 @@ public class MainActivity extends Activity {
         loadingView = findViewById(R.id.loading_view);
         loadingStatus = findViewById(R.id.loading_status);
         loadingProgress = findViewById(R.id.loading_progress);
+
+        exportProgressOverlay = findViewById(R.id.export_progress_overlay);
+        exportProgressDonut = findViewById(R.id.export_progress_donut);
+        exportProgressText = findViewById(R.id.export_progress_text);
+        exportProgressStatus = findViewById(R.id.export_progress_status);
         errorView = findViewById(R.id.error_view);
         errorTitle = findViewById(R.id.error_title);
         errorDetail = findViewById(R.id.error_detail);
@@ -584,8 +598,7 @@ public class MainActivity extends Activity {
         }
         exportSaveName = name;
         inject(fetchExportJS(url, name));
-        Toast.makeText(MainActivity.this, R.string.diag_export_seen,
-                Toast.LENGTH_SHORT).show();
+        showExportOverlay();
     }
 
     /** JS that runs inside the WebView where session cookies and Tailscale VPN work perfectly. */
@@ -625,6 +638,54 @@ public class MainActivity extends Activity {
         return p.contains("export") || p.contains("download") || p.contains("excel")
                 || p.contains("xlsx") || p.contains("csv") || p.contains("generate")
                 || p.endsWith(".xlsx") || p.endsWith(".xls") || p.endsWith(".csv");
+    }
+
+    /** Show the center donut overlay and block taps on the browser until export finishes. */
+    private void showExportOverlay() {
+        if (exportInProgress) return;
+        exportInProgress = true;
+        if (exportProgressOverlay != null) exportProgressOverlay.setVisibility(View.VISIBLE);
+        exportProgressDonut.setProgress(0);
+        exportProgressText.setText("0%");
+        exportProgressStatus.setText("Exporting…");
+        startExportProgressAnimation();
+        // Safety net: never leave the overlay stuck if the fetch silently fails.
+        exportProgressHandler.postDelayed(() -> {
+            if (exportInProgress) hideExportOverlay();
+        }, 45000L);
+    }
+
+    /** Hide the overlay and re-enable the browser. */
+    private void hideExportOverlay() {
+        if (!exportInProgress) return;
+        exportInProgress = false;
+        exportProgressHandler.removeCallbacks(exportProgressAnimator);
+        if (exportProgressDonut != null) exportProgressDonut.setProgress(100);
+        if (exportProgressText != null) exportProgressText.setText("100%");
+        if (exportProgressOverlay != null) exportProgressOverlay.setVisibility(View.GONE);
+    }
+
+    /** Animate the donut 0→90% while the WebView fetch runs in the background. */
+    private void startExportProgressAnimation() {
+        exportProgressHandler.removeCallbacks(exportProgressAnimator);
+        final int[] p = {0};
+        exportProgressAnimator = new Runnable() {
+            @Override
+            public void run() {
+                if (!exportInProgress) return;
+                if (p[0] < 90) {
+                    p[0] += (p[0] < 40 ? 8 : 5);
+                    if (p[0] > 90) p[0] = 90;
+                    exportProgressDonut.setProgress(p[0]);
+                    exportProgressText.setText(p[0] + "%");
+                    exportProgressHandler.postDelayed(this, 260L);
+                } else {
+                    // Hold near-complete until the real fetch finishes.
+                    exportProgressHandler.postDelayed(this, 600L);
+                }
+            }
+        };
+        exportProgressHandler.post(exportProgressAnimator);
     }
 
     private void inject(String js) {
@@ -1087,15 +1148,25 @@ public class MainActivity extends Activity {
         @android.webkit.JavascriptInterface
         public void exportBlob(String name, String base64) {
             try {
-                if (System.currentTimeMillis() - lastNativeExportAt < 1500L) return;
+                if (System.currentTimeMillis() - lastNativeExportAt < 1500L) {
+                    // Debounced duplicate: still clear any stuck overlay.
+                    hideExportOverlay();
+                    return;
+                }
                 byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
-                if (bytes.length == 0) return;
+                if (bytes.length == 0) {
+                    hideExportOverlay();
+                    return;
+                }
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
                         ? "hub_amp_temp_export.xlsx" : name.trim();
-                runOnUiThread(() -> launchSaveAs(safe, bytes));
+                runOnUiThread(() -> {
+                    hideExportOverlay();
+                    launchSaveAs(safe, bytes);
+                });
             } catch (Exception ignored) {
-                // invalid blob - nothing to save
+                hideExportOverlay();
             }
         }
 
