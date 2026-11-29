@@ -439,13 +439,23 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !allowNavigation(request.getUrl());
+                Uri uri = request.getUrl();
+                if (uri != null && isExportRequest(uri)) {
+                    handleExportNavigation(uri);
+                    return true;
+                }
+                return !allowNavigation(uri);
             }
 
             @Override
             @SuppressWarnings("deprecation")
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return !allowNavigation(Uri.parse(url));
+                Uri uri = Uri.parse(url);
+                if (isExportRequest(uri)) {
+                    handleExportNavigation(uri);
+                    return true;
+                }
+                return !allowNavigation(uri);
             }
 
             /** Capture export responses at the network layer so the Android Save As sheet
@@ -584,6 +594,22 @@ public class MainActivity extends Activity {
             return false;
         }
         return true;
+    }
+
+    /** The dashboard opens exports as a navigation (e.g. /reports/export). Capture it here
+     *  before the WebView can start its own download, and open Android's Save As instead. */
+    private void handleExportNavigation(Uri uri) {
+        String url = uri.toString();
+        long now = System.currentTimeMillis();
+        if (now - lastInterceptedExportAt < 1500L) return;
+        lastInterceptedExportAt = now;
+        String name = URLUtil.guessFileName(url, null, null);
+        String lower = name.toLowerCase();
+        if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
+                && !lower.endsWith(".csv")) {
+            name = "hub_amp_temp_export.xlsx";
+        }
+        fetchAndSave(name, url, MOBILE_USER_AGENT);
     }
 
     private static boolean isExportRequest(Uri uri) {
