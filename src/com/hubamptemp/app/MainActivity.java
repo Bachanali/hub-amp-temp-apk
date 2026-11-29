@@ -481,6 +481,9 @@ public class MainActivity extends Activity {
                 final String saveName = name;
                 runOnUiThread(() -> {
                     lastNativeExportAt = System.currentTimeMillis();
+                    Toast.makeText(MainActivity.this,
+                            getString(R.string.diag_export_ready, bytes.length / 1024),
+                            Toast.LENGTH_SHORT).show();
                     launchSaveAs(saveName, bytes);
                 });
                 return new WebResourceResponse(mimeFor(saveName), "UTF-8",
@@ -603,6 +606,7 @@ public class MainActivity extends Activity {
         long now = System.currentTimeMillis();
         if (now - lastInterceptedExportAt < 1500L) return;
         lastInterceptedExportAt = now;
+        Toast.makeText(this, R.string.diag_export_seen, Toast.LENGTH_SHORT).show();
         String name = URLUtil.guessFileName(url, null, null);
         String lower = name.toLowerCase();
         if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
@@ -802,6 +806,8 @@ public class MainActivity extends Activity {
                     Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                 } else {
                     lastNativeExportAt = System.currentTimeMillis();
+                    Toast.makeText(this, getString(R.string.diag_export_ready, bytes.length / 1024),
+                            Toast.LENGTH_SHORT).show();
                     launchSaveAs(name, bytes);
                 }
             });
@@ -851,6 +857,7 @@ public class MainActivity extends Activity {
     /** Android's built-in Save As (system document picker), same as Hub Cargolift. */
     private void launchSaveAs(String name, byte[] bytes) {
         if (isFinishing() || isDestroyed()) return;
+        Toast.makeText(this, R.string.diag_save_open, Toast.LENGTH_SHORT).show();
         pendingExportName = name;
         pendingExportBytes = bytes;
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -1121,8 +1128,12 @@ public class MainActivity extends Activity {
                 if (bytes.length == 0) return;
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
-                        ? "hub_amp_temp_export" : name.trim();
-                runOnUiThread(() -> launchSaveAs(safe, bytes));
+                        ? "hub_amp_temp_export.xlsx" : name.trim();
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, R.string.diag_export_seen,
+                            Toast.LENGTH_SHORT).show();
+                    launchSaveAs(safe, bytes);
+                });
             } catch (Exception ignored) {
                 // invalid blob - nothing to save
             }

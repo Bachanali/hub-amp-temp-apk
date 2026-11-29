@@ -21,6 +21,9 @@
     <string name="download_failed">Download couldn\'t start</string>
     <string name="export_failed">Couldn\'t save the export</string>
     <string name="export_saved_system">Saved: %1$s</string>
+    <string name="diag_export_seen">Export request detected</string>
+    <string name="diag_export_ready">File ready (%1$d KB) — opening Save As</string>
+    <string name="diag_save_open">Opening Android Save As…</string>
     <string name="update_title">Update required</string>
     <string name="update_download">Download update</string>
     <string name="update_install">Install now</string>
