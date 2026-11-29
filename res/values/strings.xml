@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hub Amp-Temp</string>
+    <string name="splash_tagline">Amp &amp; Temperature Monitoring</string>
+    <string name="loading_text">Loading Hub Amp-Temp…</string>
+    <string name="loading_status">Connecting to server…</string>
+    <string name="loading_retry">Connection lost — retrying…</string>
+    <string name="error_hint">Check your connection, then try again.</string>
+    <string name="error_title">Couldn\'t load Hub Amp-Temp</string>
+    <string name="error_no_internet">No internet connection</string>
+    <string name="error_internet_detail">Hub Amp-Temp needs an internet connection to open your dashboard. Check your Wi‑Fi or mobile data, then try again.</string>
+    <string name="error_generic_detail">We couldn\'t reach the Hub Amp-Temp server. Please check your connection and try again.</string>
+    <string name="error_server_detail">The Hub Amp-Temp server did not respond. Check your internet connection — and make sure Tailscale is connected on this device — then tap Retry.</string>
+    <string name="error_secure_detail">The secure connection to the Hub Amp-Temp server could not be verified. Please try again later.</string>
+    <string name="error_timeout_detail">The server is taking too long to respond. Check your connection and tap Retry.</string>
+    <string name="error_http_detail">The Hub Amp-Temp server returned an error (HTTP %1$d). Please try again in a moment.</string>
+    <string name="retry">Retry</string>
+    <string name="exit_hint">Press back again to exit</string>
+    <string name="blocked_link">Only the Hub Amp-Temp app is available inside this app.</string>
+    <string name="download_started">Download started</string>
+    <string name="download_failed">Download couldn\'t start</string>
+    <string name="export_failed">Couldn\'t save the export</string>
+    <string name="export_saved_system">Saved: %1$s</string>
+    <string name="update_title">Update required</string>
+    <string name="update_download">Download update</string>
+    <string name="update_install">Install now</string>
+    <string name="update_required">This update is required. Please install it to continue.</string>
+    <string name="update_failed">Couldn\'t download the update</string>
+    <string name="update_current_new">Version %1$s → %2$s</string>
+    <string name="update_status_ready">Ready to download</string>
+    <string name="update_status_downloading">Downloading… %1$d%%</string>
+    <string name="update_status_done">Download complete — ready to install</string>
+    <string name="update_status_failed">Download failed. Tap Download to retry.</string>
+</resources>
