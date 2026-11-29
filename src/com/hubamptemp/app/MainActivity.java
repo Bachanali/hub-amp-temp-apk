@@ -253,6 +253,7 @@ public class MainActivity extends Activity {
     private String pendingExportName;
     private byte[] pendingExportBytes;
     private long lastNativeExportAt;
+    private long lastInterceptedExportAt;
 
     /** Polls DownloadManager and renders 0-100% inside the update popup. */
     private final Runnable updateProgressTask = new Runnable() {
@@ -414,6 +415,35 @@ public class MainActivity extends Activity {
                 return !allowNavigation(Uri.parse(url));
             }
 
+            /** Capture export responses at the network layer so the Android Save As sheet
+             *  opens no matter how the web app triggers the export (link, fetch or Blob). */
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view,
+                                                               WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (uri == null || !isExportRequest(uri)) return null;
+                long now = System.currentTimeMillis();
+                if (now - lastInterceptedExportAt < 1500L) return null;
+                lastInterceptedExportAt = now;
+
+                byte[] bytes = downloadBytes(uri.toString(), MOBILE_USER_AGENT);
+                if (bytes == null) return null;
+
+                String name = URLUtil.guessFileName(uri.toString(), null, null);
+                String lower = name.toLowerCase();
+                if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
+                        && !lower.endsWith(".csv")) {
+                    name = "hub_amp_temp_export.xlsx";
+                }
+                final String saveName = name;
+                runOnUiThread(() -> {
+                    lastNativeExportAt = System.currentTimeMillis();
+                    launchSaveAs(saveName, bytes);
+                });
+                return new WebResourceResponse(mimeFor(saveName), "UTF-8",
+                        new java.io.ByteArrayInputStream(bytes));
+            }
+
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 pageLoaded = false;
@@ -521,6 +551,15 @@ public class MainActivity extends Activity {
             return false;
         }
         return true;
+    }
+
+    private static boolean isExportRequest(Uri uri) {
+        String path = uri.getPath();
+        if (path == null) return false;
+        String p = path.toLowerCase();
+        return p.contains("export") || p.contains("download") || p.contains("excel")
+                || p.contains("xlsx") || p.contains("csv") || p.contains("generate")
+                || p.endsWith(".xlsx") || p.endsWith(".xls") || p.endsWith(".csv");
     }
 
     private void inject(String js) {
@@ -662,41 +701,45 @@ public class MainActivity extends Activity {
         fetchAndSave(name, url, userAgent);
     }
 
+    /** Synchronous GET with the current session cookie. Called from a background thread. */
+    private byte[] downloadBytes(String url, String userAgent) {
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(30000);
+            conn.setInstanceFollowRedirects(true);
+            conn.setRequestProperty("User-Agent",
+                    userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
+            String cookies = CookieManager.getInstance().getCookie(url);
+            if (cookies != null && !cookies.isEmpty()) {
+                conn.setRequestProperty("Cookie", cookies);
+            }
+            if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) return null;
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            try (InputStream in = conn.getInputStream()) {
+                byte[] buf = new byte[16384];
+                int n, total = 0;
+                while ((n = in.read(buf)) > 0) {
+                    total += n;
+                    if (total > 60 * 1024 * 1024) return null;
+                    out.write(buf, 0, n);
+                }
+            }
+            byte[] result = out.toByteArray();
+            return result.length > 0 ? result : null;
+        } catch (Exception ignored) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
     private void fetchAndSave(String name, String url, String userAgent) {
         new Thread(() -> {
-            byte[] data = null;
-            HttpURLConnection conn = null;
-            try {
-                conn = (HttpURLConnection) new URL(url).openConnection();
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(30000);
-                conn.setInstanceFollowRedirects(true);
-                conn.setRequestProperty("User-Agent",
-                        userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
-                String cookies = CookieManager.getInstance().getCookie(url);
-                if (cookies != null && !cookies.isEmpty()) {
-                    conn.setRequestProperty("Cookie", cookies);
-                }
-                if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("http");
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                try (InputStream in = conn.getInputStream()) {
-                    byte[] buf = new byte[16384];
-                    int n, total = 0;
-                    while ((n = in.read(buf)) > 0) {
-                        total += n;
-                        if (total > 60 * 1024 * 1024) throw new IOException("too large");
-                        out.write(buf, 0, n);
-                    }
-                }
-                data = out.toByteArray();
-            } catch (Exception ignored) {
-                data = null;
-            } finally {
-                if (conn != null) conn.disconnect();
-            }
-            final byte[] bytes = data;
+            final byte[] bytes = downloadBytes(url, userAgent);
             runOnUiThread(() -> {
-                if (bytes == null || bytes.length == 0) {
+                if (bytes == null) {
                     Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                 } else {
                     lastNativeExportAt = System.currentTimeMillis();
@@ -1014,6 +1057,7 @@ public class MainActivity extends Activity {
         @android.webkit.JavascriptInterface
         public void exportBlob(String name, String base64) {
             try {
+                if (System.currentTimeMillis() - lastNativeExportAt < 1500L) return;
                 byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
                 if (bytes.length == 0) return;
                 lastNativeExportAt = System.currentTimeMillis();
