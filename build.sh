@@ -54,7 +54,7 @@ cat > version.json <<EOF
 {
   "versionCode": $VERSION_CODE,
   "versionName": "$VERSION_NAME",
-  "apkUrl": "https://raw.githubusercontent.com/$REPO/main/$OUT",
+  "apkUrl": "https://raw.githubusercontent.com/$REPO/main/$OUT?v=$VERSION_NAME",
   "notes": "$NOTES"
 }
 EOF
