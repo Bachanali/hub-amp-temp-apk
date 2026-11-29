@@ -48,7 +48,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -430,6 +433,7 @@ public class MainActivity extends Activity {
                 webView.setVisibility(View.VISIBLE);
                 inject(PAGE_JS);
                 inject(EXPORT_HOOK_JS);
+                handler.postDelayed(() -> inject(EXPORT_HOOK_JS), 400L);
                 saveSessionCookie();
             }
 
@@ -646,21 +650,60 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- downloads
 
+    /** Every export (server-side or Blob) goes through Android's own Save As sheet.
+     *  Server-side downloads are fetched here with the session cookie so no browser
+     *  download UI or Downloads notification ever appears. */
     private void startDownload(String url, String userAgent, String contentDisposition,
                                String mimeType, long contentLength) {
         if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return;
-        // Blob exports are saved natively; ignore the WebView's copy of the same download.
-        if (System.currentTimeMillis() - lastNativeExportAt < 6000L) return;
+        // A Blob export was already handed to the native Save As sheet by the JS hook.
+        if (System.currentTimeMillis() - lastNativeExportAt < 1500L) return;
         String name = URLUtil.guessFileName(url, contentDisposition, mimeType);
-        if (Build.VERSION.SDK_INT < 29
-                && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                != PackageManager.PERMISSION_GRANTED) {
-            pendingDownload = new String[]{url, name, mimeType};
-            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE},
-                    REQ_STORAGE);
-            return;
-        }
-        enqueueDownload(url, name, mimeType);
+        fetchAndSave(name, url, userAgent);
+    }
+
+    private void fetchAndSave(String name, String url, String userAgent) {
+        new Thread(() -> {
+            byte[] data = null;
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(url).openConnection();
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(30000);
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestProperty("User-Agent",
+                        userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null && !cookies.isEmpty()) {
+                    conn.setRequestProperty("Cookie", cookies);
+                }
+                if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("http");
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                try (InputStream in = conn.getInputStream()) {
+                    byte[] buf = new byte[16384];
+                    int n, total = 0;
+                    while ((n = in.read(buf)) > 0) {
+                        total += n;
+                        if (total > 60 * 1024 * 1024) throw new IOException("too large");
+                        out.write(buf, 0, n);
+                    }
+                }
+                data = out.toByteArray();
+            } catch (Exception ignored) {
+                data = null;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            final byte[] bytes = data;
+            runOnUiThread(() -> {
+                if (bytes == null || bytes.length == 0) {
+                    Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
+                } else {
+                    lastNativeExportAt = System.currentTimeMillis();
+                    launchSaveAs(name, bytes);
+                }
+            });
+        }, "hub-export-fetch").start();
     }
 
     private void enqueueDownload(String url, String name, String mimeType) {
