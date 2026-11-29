@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
+  "versionCode": 6,
+  "versionName": "1.5",
   "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk",
-  "notes": "Cargolift-style native export, mandatory update with reliable installer"
+  "notes": "Mandatory update: installer permission flow hardened"
 }

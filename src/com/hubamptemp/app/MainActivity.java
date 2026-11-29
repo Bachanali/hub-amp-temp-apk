@@ -737,8 +737,11 @@ public class MainActivity extends Activity {
             saveToUri(data.getData(), name, bytes);
             return;
         }
-        if (requestCode == REQ_INSTALL_PERMISSION && resultCode == RESULT_OK) {
-            if (pendingInstallUri != null) installApk(pendingInstallUri);
+        if (requestCode == REQ_INSTALL_PERMISSION) {
+            if (pendingInstallUri != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    && getPackageManager().canRequestPackageInstalls()) {
+                installApk(pendingInstallUri);
+            }
         }
     }
 
