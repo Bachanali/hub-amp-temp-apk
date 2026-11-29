@@ -188,33 +188,66 @@ public class MainActivity extends Activity {
                 window.__hubExportHook = 1;
                 var origCreate = URL.createObjectURL;
                 var origClick = HTMLAnchorElement.prototype.click;
+                var origDispatch = EventTarget.prototype.dispatchEvent;
                 var pending = null;
+
+                function send(blob, name) {
+                  try {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                      try {
+                        var s = String(reader.result || '');
+                        var i = s.indexOf(',');
+                        var b64 = i >= 0 ? s.slice(i + 1) : s;
+                        if (b64) window.HubAppNative.exportBlob(
+                            name || 'hub_amp_temp_export.xlsx', b64);
+                      } catch (e) {}
+                    };
+                    reader.readAsDataURL(blob);
+                  } catch (e) {}
+                }
+
                 URL.createObjectURL = function (blob) {
+                  var url = origCreate.call(URL, blob);
                   try {
                     if (blob && typeof blob.size === 'number' && blob.size > 0
-                        && blob.size < 60 * 1024 * 1024) pending = blob;
-                  } catch (e) {}
-                  return origCreate.call(URL, blob);
-                };
-                HTMLAnchorElement.prototype.click = function () {
-                  try {
-                    if (pending && this.href && String(this.href).indexOf('blob:') === 0) {
-                      var blob = pending;
-                      pending = null;
-                      var name = this.download || 'hub_amp_temp_export';
-                      var reader = new FileReader();
-                      reader.onload = function () {
-                        try {
-                          var s = String(reader.result || '');
-                          var i = s.indexOf(',');
-                          var b64 = i >= 0 ? s.slice(i + 1) : s;
-                          if (b64) window.HubAppNative.exportBlob(name, b64);
-                        } catch (e) {}
-                      };
-                      reader.readAsDataURL(blob);
+                        && blob.size < 60 * 1024 * 1024) {
+                      var t = String(blob.type || '').toLowerCase();
+                      if (t.indexOf('spreadsheet') >= 0 || t.indexOf('excel') >= 0
+                          || t.indexOf('csv') >= 0 || t.indexOf('octet-stream') >= 0 || t === '') {
+                        pending = blob;
+                        var token = blob;
+                        // Fallback for libraries that click via dispatchEvent or window.open.
+                        setTimeout(function () {
+                          if (pending === token) {
+                            pending = null;
+                            send(token, 'hub_amp_temp_export.xlsx');
+                          }
+                        }, 700);
+                      }
                     }
                   } catch (e) {}
+                  return url;
+                };
+
+                function take(anchor) {
+                  try {
+                    if (pending && anchor && anchor.tagName === 'A' && anchor.href
+                        && String(anchor.href).indexOf('blob:') === 0) {
+                      var blob = pending;
+                      pending = null;
+                      send(blob, anchor.download);
+                    }
+                  } catch (e) {}
+                }
+
+                HTMLAnchorElement.prototype.click = function () {
+                  take(this);
                   return origClick.apply(this, arguments);
+                };
+                EventTarget.prototype.dispatchEvent = function (ev) {
+                  if (ev && (ev.type === 'click' || ev.type === 'mousedown')) take(this);
+                  return origDispatch.apply(this, arguments);
                 };
               } catch (e) {}
             })();
