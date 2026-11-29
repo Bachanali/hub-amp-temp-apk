@@ -1150,20 +1150,21 @@ public class MainActivity extends Activity {
             try {
                 if (System.currentTimeMillis() - lastNativeExportAt < 1500L) {
                     // Debounced duplicate: still clear any stuck overlay.
-                    hideExportOverlay();
+                    MainActivity.this.hideExportOverlay();
                     return;
                 }
                 byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
                 if (bytes.length == 0) {
-                    hideExportOverlay();
+                    MainActivity.this.hideExportOverlay();
                     return;
                 }
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
                         ? "hub_amp_temp_export.xlsx" : name.trim();
                 runOnUiThread(() -> {
-                    hideExportOverlay();
                     launchSaveAs(safe, bytes);
+                    // Keep dim + donut visible until the Save As dialog covers the screen.
+                    exportProgressHandler.postDelayed(MainActivity.this::hideExportOverlay, 150L);
                 });
             } catch (Exception ignored) {
                 hideExportOverlay();
