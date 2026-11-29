@@ -774,11 +774,17 @@ public class MainActivity extends Activity {
             conn.setInstanceFollowRedirects(true);
             conn.setRequestProperty("User-Agent",
                     userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
+            conn.setRequestProperty("Accept", "*/*");
+            conn.setRequestProperty("Referer", TARGET_URL);
+            conn.setRequestProperty("X-Requested-With", "XMLHttpRequest");
             String cookies = CookieManager.getInstance().getCookie(url);
             if (cookies != null && !cookies.isEmpty()) {
                 conn.setRequestProperty("Cookie", cookies);
             }
-            if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) return null;
+            int status = conn.getResponseCode();
+            if (status != HttpURLConnection.HTTP_OK) return null;
+            String type = conn.getContentType();
+            if (type != null && type.toLowerCase().contains("text/html")) return null;
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             try (InputStream in = conn.getInputStream()) {
                 byte[] buf = new byte[16384];
@@ -803,7 +809,7 @@ public class MainActivity extends Activity {
             final byte[] bytes = downloadBytes(url, userAgent);
             runOnUiThread(() -> {
                 if (bytes == null) {
-                    Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, R.string.diag_fetch_failed, Toast.LENGTH_LONG).show();
                 } else {
                     lastNativeExportAt = System.currentTimeMillis();
                     Toast.makeText(this, getString(R.string.diag_export_ready, bytes.length / 1024),
@@ -1130,7 +1136,7 @@ public class MainActivity extends Activity {
                 String safe = (name == null || name.trim().isEmpty())
                         ? "hub_amp_temp_export.xlsx" : name.trim();
                 runOnUiThread(() -> {
-                    Toast.makeText(MainActivity.this, R.string.diag_export_seen,
+                    Toast.makeText(MainActivity.this, R.string.diag_blob_seen,
                             Toast.LENGTH_SHORT).show();
                     launchSaveAs(safe, bytes);
                 });
