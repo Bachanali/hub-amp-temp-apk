@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.14",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=1.14",
-  "notes": "Export fetch with session headers and clearer diagnostics"
+  "versionCode": 17,
+  "versionName": "1.16",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=1.16",
+  "notes": "Export via DownloadManager then Save As - slow report handling"
 }

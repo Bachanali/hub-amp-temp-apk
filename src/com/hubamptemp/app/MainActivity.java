@@ -287,6 +287,8 @@ public class MainActivity extends Activity {
     private byte[] pendingExportBytes;
     private long lastNativeExportAt;
     private long lastInterceptedExportAt;
+    private long exportDownloadId = -1L;
+    private String exportSaveName;
 
     /** Polls DownloadManager and renders 0-100% inside the update popup. */
     private final Runnable updateProgressTask = new Runnable() {
@@ -334,6 +336,57 @@ public class MainActivity extends Activity {
                 }
             }
             handler.postDelayed(this, 400L);
+        }
+    };
+
+    /** Polls the export download (DownloadManager handles slow servers and retries). */
+    private final Runnable exportPollTask = new Runnable() {
+        @Override
+        public void run() {
+            if (exportDownloadId < 0L) return;
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) return;
+            DownloadManager.Query query = new DownloadManager.Query();
+            query.setFilterById(exportDownloadId);
+            Cursor cursor = dm.query(query);
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        int status = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS));
+                        if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                            Uri uri = dm.getUriForDownloadedFile(exportDownloadId);
+                            byte[] data = readAll(uri);
+                            exportDownloadId = -1L;
+                            final byte[] bytes = data;
+                            final String name = exportSaveName;
+                            runOnUiThread(() -> {
+                                if (bytes == null) {
+                                    Toast.makeText(MainActivity.this, R.string.diag_fetch_failed,
+                                            Toast.LENGTH_LONG).show();
+                                } else {
+                                    lastNativeExportAt = System.currentTimeMillis();
+                                    Toast.makeText(MainActivity.this,
+                                            getString(R.string.diag_export_ready, bytes.length / 1024),
+                                            Toast.LENGTH_SHORT).show();
+                                    launchSaveAs(name, bytes);
+                                }
+                            });
+                            return;
+                        }
+                        if (status == DownloadManager.STATUS_FAILED) {
+                            exportDownloadId = -1L;
+                            runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                                    R.string.diag_fetch_failed, Toast.LENGTH_LONG).show());
+                            return;
+                        }
+                    }
+                } catch (Exception ignored) {
+                    // query failed - try again on the next tick
+                } finally {
+                    cursor.close();
+                }
+            }
+            handler.postDelayed(this, 600L);
         }
     };
 
@@ -804,20 +857,42 @@ public class MainActivity extends Activity {
         }
     }
 
+    private byte[] readAll(Uri uri) {
+        if (uri == null) return null;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            byte[] data = out.toByteArray();
+            return data.length > 0 ? data : null;
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    /** Download through DownloadManager (it waits for slow reports and retries), then
+     *  hand the finished file to Android's Save As sheet. */
     private void fetchAndSave(String name, String url, String userAgent) {
-        new Thread(() -> {
-            final byte[] bytes = downloadBytes(url, userAgent);
-            runOnUiThread(() -> {
-                if (bytes == null) {
-                    Toast.makeText(this, R.string.diag_fetch_failed, Toast.LENGTH_LONG).show();
-                } else {
-                    lastNativeExportAt = System.currentTimeMillis();
-                    Toast.makeText(this, getString(R.string.diag_export_ready, bytes.length / 1024),
-                            Toast.LENGTH_SHORT).show();
-                    launchSaveAs(name, bytes);
-                }
-            });
-        }, "hub-export-fetch").start();
+        try {
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) throw new Exception("no download manager");
+            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+            req.setMimeType(mimeFor(name));
+            req.addRequestHeader("User-Agent",
+                    userAgent != null && !userAgent.isEmpty() ? userAgent : MOBILE_USER_AGENT);
+            String cookies = CookieManager.getInstance().getCookie(url);
+            if (cookies != null && !cookies.isEmpty()) req.addRequestHeader("Cookie", cookies);
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_HIDDEN);
+            req.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, name);
+            exportSaveName = name;
+            exportDownloadId = dm.enqueue(req);
+            handler.removeCallbacks(exportPollTask);
+            handler.postDelayed(exportPollTask, 600L);
+        } catch (Exception ignored) {
+            Toast.makeText(this, R.string.diag_fetch_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void enqueueDownload(String url, String name, String mimeType) {
