@@ -1,6 +1,6 @@
 {
-  "versionCode": 42,
-  "versionName": "4.2",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.2",
-  "notes": "Clean Hub Energy leftover user-agent strings; v4.1 clone"
+  "versionCode": 43,
+  "versionName": "4.3",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.3",
+  "notes": "Hub Energy exact login flow: fresh login screen each launch with tap-to-fill"
 }

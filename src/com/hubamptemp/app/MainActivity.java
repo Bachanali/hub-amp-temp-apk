@@ -249,23 +249,6 @@ public class MainActivity extends Activity {
                     window.addEventListener('resize', position);
                   }
                 } catch (e) {}
-
-                // Auto sign-in: saved credentials are filled and submitted silently.
-                try {
-                  if (!u.__hubAutoHooked) {
-                    u.__hubAutoHooked = 1;
-                    if (!u.value && !p.value && location.pathname.toLowerCase().indexOf('/login') >= 0) {
-                      var su2 = window.HubAppNative.getSavedUsername();
-                      var sp2 = window.HubAppNative.getSavedPassword();
-                      if (su2 && sp2 && window.HubAppNative.allowAutoLogin()) {
-                        u.value = su2;
-                        p.value = sp2;
-                        window.HubAppNative.markAutoLogin();
-                        if (form.requestSubmit) form.requestSubmit(); else form.submit();
-                      }
-                    }
-                  }
-                } catch (e) {}
               } catch (e) {}
             })();
             """;
