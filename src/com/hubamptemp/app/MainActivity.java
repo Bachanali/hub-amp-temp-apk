@@ -1075,7 +1075,7 @@ public class MainActivity extends Activity {
                     conn.setReadTimeout(12000);
                     conn.setInstanceFollowRedirects(true);
                     conn.setRequestProperty("Accept", "application/vnd.github+json");
-                    conn.setRequestProperty("User-Agent", "HubEnergy-App");
+                    conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
                     if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("http");
                     String body;
                     try (BufferedReader reader = new BufferedReader(
@@ -1167,7 +1167,7 @@ public class MainActivity extends Activity {
                 conn.setConnectTimeout(15000);
                 conn.setReadTimeout(20000);
                 conn.setInstanceFollowRedirects(true);
-                conn.setRequestProperty("User-Agent", "HubEnergy-App");
+                conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
                 if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + conn.getResponseCode());
 
                 File dir = new File(getFilesDir(), "updates");

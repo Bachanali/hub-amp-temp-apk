@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "4.1",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.1",
-  "notes": "Cloned Hub Energy v3.9 base: encrypted credentials, robust export/update; ours address, icon, credentials"
+  "versionCode": 42,
+  "versionName": "4.2",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.2",
+  "notes": "Clean Hub Energy leftover user-agent strings; v4.1 clone"
 }
