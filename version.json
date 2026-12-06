@@ -1,6 +1,6 @@
 {
-  "versionCode": 21,
-  "versionName": "1.20",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=1.20",
-  "notes": "Export overlay: darker dim background, bigger donut, stays until Save As opens"
+  "versionCode": 41,
+  "versionName": "4.1",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.1",
+  "notes": "Cloned Hub Energy v3.9 base: encrypted credentials, robust export/update; ours address, icon, credentials"
 }

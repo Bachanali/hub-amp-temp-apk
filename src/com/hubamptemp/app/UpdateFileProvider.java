@@ -17,10 +17,11 @@ import java.io.FileNotFoundException;
 public class UpdateFileProvider extends ContentProvider {
 
     private static final String AUTHORITY = "com.hubamptemp.app.fileprovider";
+    private static final int UPDATE_APK = 1;
     private static final UriMatcher MATCHER = new UriMatcher(UriMatcher.NO_MATCH);
 
     static {
-        MATCHER.addURI(AUTHORITY, "updates/*", 1);
+        MATCHER.addURI(AUTHORITY, "updates/*", UPDATE_APK);
     }
 
     @Override
@@ -30,14 +31,18 @@ public class UpdateFileProvider extends ContentProvider {
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        if (MATCHER.match(uri) != 1) throw new FileNotFoundException(uri.toString());
+        if (MATCHER.match(uri) != UPDATE_APK) {
+            throw new FileNotFoundException(uri.toString());
+        }
         String name = uri.getLastPathSegment();
         if (name == null || name.isEmpty() || name.contains("/") || name.contains("..")) {
             throw new FileNotFoundException(uri.toString());
         }
         File dir = new File(getContext().getFilesDir(), "updates");
         File file = new File(dir, name);
-        if (!file.exists() || !file.isFile()) throw new FileNotFoundException(file.toString());
+        if (!file.exists() || !file.isFile()) {
+            throw new FileNotFoundException(file.toString());
+        }
         int flags = mode != null && mode.contains("w")
                 ? ParcelFileDescriptor.MODE_READ_WRITE
                 : ParcelFileDescriptor.MODE_READ_ONLY;

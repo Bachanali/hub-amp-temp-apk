@@ -10,7 +10,7 @@
     <string name="error_no_internet">No internet connection</string>
     <string name="error_internet_detail">Hub Amp-Temp needs an internet connection to open your dashboard. Check your Wi‑Fi or mobile data, then try again.</string>
     <string name="error_generic_detail">We couldn\'t reach the Hub Amp-Temp server. Please check your connection and try again.</string>
-    <string name="error_server_detail">The Hub Amp-Temp server did not respond. Check your internet connection — and make sure Tailscale is connected on this device — then tap Retry.</string>
+    <string name="error_server_detail">The Hub Amp-Temp server did not respond. Check your internet connection, then tap Retry.</string>
     <string name="error_secure_detail">The secure connection to the Hub Amp-Temp server could not be verified. Please try again later.</string>
     <string name="error_timeout_detail">The server is taking too long to respond. Check your connection and tap Retry.</string>
     <string name="error_http_detail">The Hub Amp-Temp server returned an error (HTTP %1$d). Please try again in a moment.</string>
