@@ -1147,8 +1147,9 @@ public class MainActivity extends Activity {
             try {
                 URL url = new URL(apkUrl);
                 conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(15000);
-                conn.setReadTimeout(20000);
+                // Generous timeouts so the APK also downloads on slow mobile data.
+                conn.setConnectTimeout(20000);
+                conn.setReadTimeout(60000);
                 conn.setInstanceFollowRedirects(true);
                 conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
                 if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + conn.getResponseCode());

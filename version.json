@@ -1,6 +1,6 @@
 {
-  "versionCode": 43,
-  "versionName": "4.3",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.3",
-  "notes": "Hub Energy exact login flow: fresh login screen each launch with tap-to-fill"
+  "versionCode": 44,
+  "versionName": "4.4",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.4",
+  "notes": "Update download timeouts raised for slow mobile data (read 60s, connect 20s)"
 }
