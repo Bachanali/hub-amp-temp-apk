@@ -136,29 +136,32 @@ public final class LocalServer {
             Request req = readRequest(in);
             if (req == null) return;
 
-            // Amp &amp; Temp pages reference css/, js/, img/ and fonts/ directly (no /static/).
-            // Serve any path that looks like a bundled static file from the APK assets.
-            if (isStaticPath(req.path)) {
+            boolean readOnly = "GET".equals(req.method) || "HEAD".equals(req.method);
+
+            // Bundled static files and local pages are for GET/HEAD only.
+            // POST/PUT/DELETE must always reach the live server (login form, saves, exports).
+            if (readOnly && isStaticPath(req.path)) {
                 String asset = "www/" + req.path.substring(1);
                 if (serveAsset(asset, req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
-            if ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path)) {
+            if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
                 if (serveAsset("www/favicon.ico", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            String page = PAGE_ROUTES.get(req.path);
-            if (page != null) {
-                if (serveAsset("www/" + page, req, out)) return;
-                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                return;
+            if (readOnly) {
+                String page = PAGE_ROUTES.get(req.path);
+                if (page != null) {
+                    if (serveAsset("www/" + page, req, out)) return;
+                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
             }
 
-
-            // Data, exports and any other dynamic endpoint: live server.
+            // Data, exports, login POST and every other write endpoint: live server.
             proxy(req, out);
         } catch (Exception e) {
             Log.w(TAG, "connection failed", e);
