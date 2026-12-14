@@ -7,6 +7,7 @@ import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
@@ -86,6 +87,7 @@ public class MainActivity extends Activity {
     private static final String KEY_LAST_AUTO = "last_auto_login";
     private static final String KEY_COOKIES = "cookies";
     private static final String KEY_LAST_WEB_CLEAR = "last_web_clear";
+    private static final String KEY_UPDATE_ATTEMPT = "last_update_attempt";
     private static final long WEB_CLEAR_INTERVAL_MS = 30L * 24L * 60L * 60L * 1000L;
 
     private static final int MAX_AUTO_LOGIN = 3;
@@ -338,6 +340,7 @@ public class MainActivity extends Activity {
     private Uri updateDownloadedUri;
     private Uri pendingInstallUri;
     private boolean updateCheckRunning;
+    private int remoteVersionCode;
     private AlertDialog updateDialog;
     private ProgressBar updateBar;
     private TextView updateStatusText;
@@ -1058,6 +1061,10 @@ public class MainActivity extends Activity {
      *  a newer version actually exists. */
     private void checkForUpdate() {
         if (updateCheckRunning || (updateDialog != null && updateDialog.isShowing())) return;
+        // Do not re-prompt for 10 minutes after an install attempt: the running process
+        // still carries the old version until Android restarts it with the new APK.
+        long last = prefs.getLong(KEY_UPDATE_ATTEMPT, 0L);
+        if (last > 0L && System.currentTimeMillis() - last < 10L * 60L * 1000L) return;
         updateCheckRunning = true;
         new Thread(() -> {
             int tries = 0;
@@ -1098,6 +1105,8 @@ public class MainActivity extends Activity {
                     final String notes = json.optString("notes", "");
                     final String apk = json.optString("apkUrl", "");
                     if (apk.isEmpty()) return;
+                    remoteVersionCode = remote;
+                    prefs.edit().putLong(KEY_UPDATE_ATTEMPT, System.currentTimeMillis()).apply();
                     runOnUiThread(() -> showUpdateDialog(name, notes, apk));
                     return;
                 } catch (Exception ignored) {
@@ -1196,6 +1205,12 @@ public class MainActivity extends Activity {
                         out.flush();
                     }
                     if (target.length() < 100000L) throw new IOException("short file");
+                    // Never offer a stale/wrong APK: check the real versionCode inside it.
+                    PackageInfo info = getPackageManager()
+                            .getPackageArchiveInfo(target.getAbsolutePath(), 0);
+                    if (info == null || info.versionCode < remoteVersionCode) {
+                        throw new IOException("stale apk");
+                    }
                     final Uri uri = Uri.parse("content://com.hubamptemp.app.fileprovider/updates/" + target.getName());
                     runOnUiThread(() -> {
                         updateBar.setProgress(100);
@@ -1280,6 +1295,10 @@ public class MainActivity extends Activity {
             intent.setDataAndType(prepared, "application/vnd.android.package-archive");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(intent);
+            // The running process still has the OLD version compiled in. Let Android
+            // finish the install, then die so the next launch uses the new APK.
+            handler.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()),
+                    2000L);
         } catch (Exception e) {
             Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
         }
