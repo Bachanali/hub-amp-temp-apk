@@ -1,6 +1,6 @@
 {
-  "versionCode": 52,
-  "versionName": "6.2",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=6.2",
-  "notes": "Local pages + API proxy build; raw APK URL for updater"
+  "versionCode": 53,
+  "versionName": "6.3",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=6.3",
+  "notes": "Login diagnostic: show upstream sign-in response code"
 }

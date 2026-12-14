@@ -2,8 +2,11 @@ package com.hubamptemp.app;
 
 import android.content.Context;
 import android.content.res.AssetManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
+import android.widget.Toast;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -247,8 +250,19 @@ public final class LocalServer {
             int code;
             try {
                 code = conn.getResponseCode();
+                if ("POST".equals(req.method) && "/login".equals(req.path)) {
+                    final int shown = code;
+                    new Handler(Looper.getMainLooper()).post(() ->
+                            Toast.makeText(context, "Sign-in response: HTTP " + shown,
+                                    Toast.LENGTH_LONG).show());
+                }
             } catch (IOException e) {
                 // Server band / internet nahi: pages render rehte hain, sirf data nahi aata.
+                if ("POST".equals(req.method) && "/login".equals(req.path)) {
+                    new Handler(Looper.getMainLooper()).post(() ->
+                            Toast.makeText(context, "Sign-in failed: server unreachable",
+                                    Toast.LENGTH_LONG).show());
+                }
                 writeSimple(out, 503, "application/json; charset=utf-8",
                         "{\"error\":\"server unreachable\"}".getBytes(StandardCharsets.UTF_8));
                 return;
