@@ -35,6 +35,7 @@ echo "[3/6] Linking manifest and resources..."
 aapt2 link -o build/base.apk -I "$JAR" \
   --manifest AndroidManifest.xml \
   --java build/gen \
+  -A assets \
   --min-sdk-version 23 --target-sdk-version 34 \
   --auto-add-overlay build/res.zip
 
@@ -54,7 +55,7 @@ cat > version.json <<EOF
 {
   "versionCode": $VERSION_CODE,
   "versionName": "$VERSION_NAME",
-  "apkUrl": "https://raw.githubusercontent.com/$REPO/main/$OUT?v=$VERSION_NAME",
+  "apkUrl": "https://github.com/$REPO/releases/latest/download/$OUT?v=$VERSION_NAME",
   "notes": "$NOTES"
 }
 EOF

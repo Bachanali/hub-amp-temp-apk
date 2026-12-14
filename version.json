@@ -1,6 +1,6 @@
 {
-  "versionCode": 44,
-  "versionName": "4.4",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=4.4",
-  "notes": "Update download timeouts raised for slow mobile data (read 60s, connect 20s)"
+  "versionCode": 51,
+  "versionName": "6.1",
+  "apkUrl": "https://github.com/Bachanali/hub-amp-temp-apk/releases/latest/download/HubAmpTemp.apk?v=6.1",
+  "notes": "Cargolift structure: local loopback server, bundled pages, API proxy to :8443"
 }

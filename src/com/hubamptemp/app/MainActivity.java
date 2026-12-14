@@ -72,18 +72,11 @@ import org.json.JSONObject;
  */
 public class MainActivity extends Activity {
 
-    // Encoded at build time: no dashboard address appears in source, Git or APK strings.
-    private static final String TARGET_URL = decode(
-            "Mi4uKilgdXVrKS53MzQpLjs0OT90LjszNm84Y2htY3QuKXQ0Py51Ei84BTs3KgUuPzcqdQ==");
-    private static final String ALLOWED_HOST = decode(
-            "aykudzM0KS47NDk/dC47MzZvOGNobWN0Lil0ND8u");
+    // Pages are served by LocalServer from the APK assets; data is proxied to the
+    // real dashboard server (its address is encoded inside LocalServer).
+    private static final String ALLOWED_HOST = "127.0.0.1";
+    private String targetUrl;
 
-    private static String decode(String encoded) {
-        byte[] raw = android.util.Base64.decode(encoded, android.util.Base64.NO_WRAP);
-        byte[] out = new byte[raw.length];
-        for (int i = 0; i < raw.length; i++) out[i] = (byte) (raw[i] ^ 0x5A);
-        return new String(out, java.nio.charset.StandardCharsets.UTF_8);
-    }
     private static final long LOAD_TIMEOUT_MS = 25000L;
     private static final long AUTO_RETRY_GAP_MS = 1500L;
 
@@ -103,8 +96,7 @@ public class MainActivity extends Activity {
 
     private static final String[] UPDATE_URLS = {
             "https://api.github.com/repos/Bachanali/hub-amp-temp-apk/contents/version.json",
-            "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/version.json",
-            "https://cdn.jsdelivr.net/gh/Bachanali/hub-amp-temp-apk@main/version.json"
+            "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/version.json"
     };
 
     private static final String MOBILE_USER_AGENT =
@@ -118,7 +110,7 @@ public class MainActivity extends Activity {
     private static final String PAGE_JS = """
             (function () {
               try {
-                var c = 'width=device-width, initial-scale=1, minimum-scale=0.2, maximum-scale=6';
+                var c = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
                 function viewport() {
                   var m = null;
                   try { m = document.querySelector('meta[name="viewport"]'); } catch (e) {}
@@ -277,7 +269,7 @@ public class MainActivity extends Activity {
                         var i = s.indexOf(',');
                         var b64 = i >= 0 ? s.slice(i + 1) : s;
                         if (b64) window.HubAppNative.exportBlob(
-                            name || 'hub_amp_temp_export.xlsx', b64);
+                            name || 'hub_cargolift_export.xlsx', b64);
                       } catch (e) {}
                     };
                     reader.readAsDataURL(blob);
@@ -297,7 +289,7 @@ public class MainActivity extends Activity {
                         setTimeout(function () {
                           if (pending === token) {
                             pending = null;
-                            send(token, 'hub_amp_temp_export.xlsx');
+                            send(token, 'hub_cargolift_export.xlsx');
                           }
                         }, 700);
                       }
@@ -329,6 +321,7 @@ public class MainActivity extends Activity {
             })();
             """;
 
+    private LocalServer localServer;
     private WebView webView;
     private View splashOverlay;
     private View loadingView;
@@ -412,9 +405,21 @@ public class MainActivity extends Activity {
         retryButton.setOnClickListener(v -> attemptLoad());
 
         applyFullscreen();
-        clearSessionOnLaunch();
-        maybeClearWebData();
+
+        // Local loopback server: serves the bundled pages and proxies only the data
+        // API to the real dashboard server.
+        try {
+            localServer = new LocalServer(this);
+            localServer.start();
+            // Direct login page — no cached dashboard flash.
+            targetUrl = "http://127.0.0.1:" + localServer.getPort() + "/login";
+        } catch (Exception e) {
+            targetUrl = null;
+        }
+
         configureWebView();
+        clearSessionOnLaunch();
+        clearWebDataAlways();
         attemptLoad();
         fadeSplash();
         handler.postDelayed(this::checkForUpdate, 1200L);   // silent background check
@@ -635,7 +640,9 @@ public class MainActivity extends Activity {
     private static boolean isTargetUrl(String url) {
         if (url == null || url.startsWith("chrome-error:")) return false;
         Uri uri = Uri.parse(url);
-        if (uri == null || !"https".equalsIgnoreCase(uri.getScheme())) return false;
+        if (uri == null) return false;
+        String scheme = uri.getScheme();
+        if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) return false;
         String host = uri.getHost();
         return host != null && host.equalsIgnoreCase(ALLOWED_HOST);
     }
@@ -666,7 +673,7 @@ public class MainActivity extends Activity {
         String lower = name.toLowerCase();
         if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
                 && !lower.endsWith(".csv")) {
-            name = "hub_amp_temp_export.xlsx";
+            name = "hub_cargolift_export.xlsx";
         }
         exportSaveName = name;
         Toast.makeText(this, R.string.diag_export_seen, Toast.LENGTH_SHORT).show();
@@ -835,8 +842,13 @@ public class MainActivity extends Activity {
             return;
         }
 
+        if (targetUrl == null) {
+            showError(getString(R.string.error_title), getString(R.string.error_generic_detail));
+            return;
+        }
+
         webView.stopLoading();
-        webView.loadUrl(TARGET_URL);
+        webView.loadUrl(targetUrl);
         handler.postDelayed(timeoutTask, LOAD_TIMEOUT_MS);
     }
 
@@ -862,17 +874,19 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) { }
     }
 
-    /** Cache/history/storage sirf 30 din me ek baar clear karo — warna preserve rakho. */
-    private void maybeClearWebData() {
+    /** Har launch par cache/history/storage sab clear — direct login page dikhe. */
+    private void clearWebDataAlways() {
         try {
-            long last = prefs.getLong(KEY_LAST_WEB_CLEAR, 0L);
-            long now = System.currentTimeMillis();
-            if (last != 0L && now - last < WEB_CLEAR_INTERVAL_MS) return;
-            webView.clearCache(true);
-            webView.clearHistory();
-            webView.clearFormData();
-            android.webkit.WebStorage.getInstance().deleteAllData();
-            prefs.edit().putLong(KEY_LAST_WEB_CLEAR, now).apply();
+            if (webView != null) {
+                webView.clearCache(true);
+                webView.clearHistory();
+                webView.clearFormData();
+                android.webkit.WebStorage.getInstance().deleteAllData();
+            }
+            CookieManager cm = CookieManager.getInstance();
+            cm.removeAllCookies(null);
+            cm.flush();
+            prefs.edit().remove(KEY_LAST_WEB_CLEAR).apply();
         } catch (Exception ignored) {
             // best effort
         }
@@ -904,7 +918,7 @@ public class MainActivity extends Activity {
             String lower = name.toLowerCase();
             if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
                     && !lower.endsWith(".csv")) {
-                name = "hub_amp_temp_export.xlsx";
+                name = "hub_cargolift_export.xlsx";
             }
             exportSaveName = name;
             inject(fetchExportJS(url, name));
@@ -965,7 +979,7 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- native export
 
-    /** Android's built-in Save As (system document picker), same as Hub Cargolift. */
+    /** Android's built-in Save As (system document picker), same as Hub Amp-Temp. */
     private void launchSaveAs(String name, byte[] bytes) {
         if (isFinishing() || isDestroyed()) return;
         Toast.makeText(this, R.string.diag_save_open, Toast.LENGTH_SHORT).show();
@@ -1142,62 +1156,68 @@ public class MainActivity extends Activity {
         updateDownloadBtn.setEnabled(false);
         updateStatusText.setText(getString(R.string.update_status_downloading, 0));
         new Thread(() -> {
-            HttpURLConnection conn = null;
-            boolean ok = false;
-            try {
-                URL url = new URL(apkUrl);
-                conn = (HttpURLConnection) url.openConnection();
-                // Generous timeouts so the APK also downloads on slow mobile data.
-                conn.setConnectTimeout(20000);
-                conn.setReadTimeout(60000);
-                conn.setInstanceFollowRedirects(true);
-                conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
-                if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + conn.getResponseCode());
-
-                File dir = new File(getFilesDir(), "updates");
-                if (!dir.exists() && !dir.mkdirs()) throw new IOException("dir");
-                File target = new File(dir, "update.apk");
-                long total = conn.getContentLength();
-                try (InputStream in = new BufferedInputStream(conn.getInputStream());
-                     OutputStream out = new FileOutputStream(target)) {
-                    byte[] buf = new byte[64 * 1024];
-                    long soFar = 0;
-                    int n;
-                    while ((n = in.read(buf)) != -1) {
-                        out.write(buf, 0, n);
-                        soFar += n;
-                        final int pct = total > 0 ? (int) Math.min(100L, soFar * 100L / total) : -1;
-                        runOnUiThread(() -> {
-                            if (updateBar != null && updateStatusText != null) {
-                                if (pct >= 0) {
+            String[] mirrors = {
+                    apkUrl,
+                    "https://cdn.jsdelivr.net/gh/Bachanali/hub-amp-temp-apk@main/HubAmpTemp.apk",
+                    "https://github.com/Bachanali/hub-amp-temp-apk/raw/main/HubAmpTemp.apk"
+            };
+            File dir = new File(getFilesDir(), "updates");
+            if (!dir.exists() && !dir.mkdirs()) {
+                updateDownloading = false;
+                return;
+            }
+            File target = new File(dir, "update.apk");
+            for (String mirror : mirrors) {
+                HttpURLConnection conn = null;
+                try {
+                    conn = (HttpURLConnection) new URL(mirror).openConnection();
+                    conn.setConnectTimeout(30000);
+                    conn.setReadTimeout(60000);
+                    conn.setInstanceFollowRedirects(true);
+                    conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
+                    if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) throw new IOException("HTTP");
+                    long total = conn.getContentLength();
+                    try (InputStream in = new BufferedInputStream(conn.getInputStream());
+                         OutputStream out = new FileOutputStream(target)) {
+                        byte[] buf = new byte[64 * 1024];
+                        long soFar = 0;
+                        int n;
+                        while ((n = in.read(buf)) != -1) {
+                            out.write(buf, 0, n);
+                            soFar += n;
+                            final int pct = total > 0 ? (int) Math.min(100L, soFar * 100L / total) : -1;
+                            runOnUiThread(() -> {
+                                if (updateBar != null && updateStatusText != null && pct >= 0) {
                                     updateBar.setProgress(pct);
                                     updateStatusText.setText(getString(R.string.update_status_downloading, pct));
                                 }
-                            }
-                        });
+                            });
+                        }
+                        out.flush();
                     }
-                    out.flush();
+                    if (target.length() < 100000L) throw new IOException("short file");
+                    final Uri uri = Uri.parse("content://com.hubamptemp.app.fileprovider/updates/" + target.getName());
+                    runOnUiThread(() -> {
+                        updateBar.setProgress(100);
+                        updateStatusText.setText(R.string.update_status_done);
+                        updateDownloadBtn.setVisibility(View.GONE);
+                        updateInstallBtn.setVisibility(View.VISIBLE);
+                        updateDownloadedUri = uri;
+                        handler.postDelayed(() -> promptInstall(uri), 350L);
+                    });
+                    updateDownloading = false;
+                    return;
+                } catch (Exception ignored) {
+                    // try next mirror
+                } finally {
+                    if (conn != null) conn.disconnect();
                 }
-                if (target.length() < 100000L) throw new IOException("short file");
-                final Uri uri = Uri.parse("content://com.hubamptemp.app.fileprovider/updates/" + target.getName());
-                runOnUiThread(() -> {
-                    updateBar.setProgress(100);
-                    updateStatusText.setText(R.string.update_status_done);
-                    updateDownloadBtn.setVisibility(View.GONE);
-                    updateInstallBtn.setVisibility(View.VISIBLE);
-                    updateDownloadedUri = uri;
-                    handler.postDelayed(() -> promptInstall(uri), 350L);
-                });
-                ok = true;
-            } catch (Exception e) {
-                runOnUiThread(() -> {
-                    updateStatusText.setText(R.string.update_status_failed);
-                    updateDownloadBtn.setEnabled(true);
-                });
-            } finally {
-                if (conn != null) conn.disconnect();
-                updateDownloading = false;
             }
+            updateDownloading = false;
+            runOnUiThread(() -> {
+                updateStatusText.setText(R.string.update_status_failed);
+                updateDownloadBtn.setEnabled(true);
+            });
         }, "hub-update-download").start();
     }
 
@@ -1318,7 +1338,7 @@ public class MainActivity extends Activity {
                 }
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
-                        ? "hub_amp_temp_export.xlsx" : name.trim();
+                        ? "hub_cargolift_export.xlsx" : name.trim();
                 runOnUiThread(() -> {
                     Toast.makeText(MainActivity.this, R.string.diag_blob_seen, Toast.LENGTH_SHORT).show();
                     launchSaveAs(safe, bytes);
@@ -1407,6 +1427,10 @@ public class MainActivity extends Activity {
             }
         }
         updateDialog = null;
+        if (localServer != null) {
+            localServer.stop();
+            localServer = null;
+        }
         if (webView != null) {
             webView.destroy();
             webView = null;

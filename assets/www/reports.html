@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<title>Reports</title>
+<link rel="icon" type="image/png" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<script>
+// Runs before the page paints: the sidebar is hidden on EVERY page load.
+// It only opens when the user clicks the arrow button.
+document.documentElement.classList.add('sidebar-hidden-init');
+</script>
+
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        
+        <i class="bi bi-speedometer2"></i>
+        
+      </div>
+      <div>
+        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-subtitle">Monitoring System</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link ">
+        <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+      </a>
+      <a href="/reports" class="nav-link active">
+        <i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span>
+      </a>
+
+      
+      <div class="nav-section-label">Manage Records</div>
+      <a href="/units" class="nav-link ">
+        <i class="bi bi-building"></i><span>Units</span>
+      </a>
+      <a href="/departments" class="nav-link ">
+        <i class="bi bi-diagram-3-fill"></i><span>Departments</span>
+      </a>
+      <a href="/machines" class="nav-link ">
+        <i class="bi bi-gear-fill"></i><span>Machines</span>
+      </a>
+      <a href="/devices" class="nav-link ">
+        <i class="bi bi-lightning-charge-fill"></i><span>VFDs &amp; Motors</span>
+      </a>
+      <a href="/technicians" class="nav-link ">
+        <i class="bi bi-person-badge"></i><span>Technicians</span>
+      </a>
+      <a href="/templates" class="nav-link ">
+        <i class="bi bi-diagram-3"></i><span>Machine Templates</span>
+      </a>
+      
+
+      
+      <div class="nav-section-label">Administration</div>
+      <a href="/users" class="nav-link ">
+        <i class="bi bi-people-fill"></i><span>Users</span>
+      </a>
+      <a href="/settings" class="nav-link ">
+        <i class="bi bi-sliders"></i><span>Settings</span>
+      </a>
+      
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Administrator</div>
+          <div class="user-role role-admin">Admin</div>
+        </div>
+      </div>
+      <a href="/logout" class="logout-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <button type="button" class="sidebar-toggle" id="sidebarToggle" title="Show/hide sidebar">
+    <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+  </button>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar d-lg-none">
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+    </div>
+
+    <div class="content-inner">
+      
+        
+      
+
+      
+
+<div class="form-page-header">
+  <div class="form-page-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+  <div>
+    <h1 class="page-title mb-0">Reports</h1>
+    <div class="page-subtitle">Export a professional Amp &amp; Temp readings report to Excel, grouped by department</div>
+  </div>
+</div>
+
+<div class="form-card form-card-wide">
+  <form method="GET" action="/reports/export" id="reportForm">
+    <div class="form-grid-2">
+
+      <div class="form-col">
+        <div class="form-subsection">
+          <div class="form-section-title">Scope</div>
+          <div class="form-hint mb-3 mt-n2">
+            Tick one or more at any level, or leave everything blank for a full company-wide report.
+            Only the export actually reflects what you tick — nothing extra gets included.
+          </div>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <label class="form-label">Unit</label>
+              <div class="dropdown filter-dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start" type="button"
+                        id="unitFilterBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                  <span id="unitFilterLabel">All Units</span>
+                </button>
+                <div class="dropdown-menu p-2 filter-checklist-menu" id="unitFilterMenu" aria-labelledby="unitFilterBtn"></div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <label class="form-label">Department</label>
+              <div class="dropdown filter-dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start" type="button"
+                        id="deptFilterBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                  <span id="deptFilterLabel">All Departments</span>
+                </button>
+                <div class="dropdown-menu p-2 filter-checklist-menu" id="deptFilterMenu" aria-labelledby="deptFilterBtn"></div>
+              </div>
+            </div>
+            <div class="col-6 mb-1">
+              <label class="form-label">Machine</label>
+              <div class="dropdown filter-dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start" type="button"
+                        id="machineFilterBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                  <span id="machineFilterLabel">All Machines</span>
+                </button>
+                <div class="dropdown-menu p-2 filter-checklist-menu" id="machineFilterMenu" aria-labelledby="machineFilterBtn"></div>
+              </div>
+            </div>
+            <div class="col-6 mb-1">
+              <label class="form-label">Device</label>
+              <div class="dropdown filter-dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start" type="button"
+                        id="deviceFilterBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                  <span id="deviceFilterLabel">All Devices</span>
+                </button>
+                <div class="dropdown-menu p-2 filter-checklist-menu" id="deviceFilterMenu" aria-labelledby="deviceFilterBtn"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-subsection">
+          <div class="form-section-title">Period</div>
+          <div class="row">
+            <div class="col-6 mb-1">
+              <label class="form-label">Month <span class="text-muted small">(optional)</span></label>
+              <select name="month" class="form-select">
+                <option value="">Whole Year</option>
+                
+                
+                <option value="1" >January</option>
+                
+                <option value="2" >February</option>
+                
+                <option value="3" >March</option>
+                
+                <option value="4" >April</option>
+                
+                <option value="5" >May</option>
+                
+                <option value="6" >June</option>
+                
+                <option value="7" >July</option>
+                
+                <option value="8" >August</option>
+                
+                <option value="9" >September</option>
+                
+                <option value="10" >October</option>
+                
+                <option value="11" >November</option>
+                
+                <option value="12" selected>December</option>
+                
+              </select>
+            </div>
+            <div class="col-6 mb-1">
+              <label class="form-label">Year</label>
+              <select name="year" class="form-select">
+                
+                <option value="2027" >2027</option>
+                
+                <option value="2026" selected>2026</option>
+                
+                <option value="2025" >2025</option>
+                
+                <option value="2024" >2024</option>
+                
+              </select>
+            </div>
+          </div>
+          <div class="form-hint mt-2 mb-3">Leave Month blank to include the whole year — Jan-Dec as columns, Amp &amp; Temp as separate rows, like the device table.</div>
+
+          <label class="form-label">Metrics <span class="text-muted small">(whole-year export only)</span></label>
+          <div class="dropdown filter-dropdown">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle w-100 text-start" type="button"
+                    id="metricsFilterBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+              <span id="metricsFilterLabel">Amp &amp; Temp</span>
+            </button>
+            <div class="dropdown-menu p-2 filter-checklist-menu" id="metricsFilterMenu" aria-labelledby="metricsFilterBtn">
+              <label class="dropdown-item-check">
+                <input type="checkbox" name="metrics[]" value="amp" id="metricAmpCb" checked>
+                <span>Amp (A)</span>
+              </label>
+              <label class="dropdown-item-check">
+                <input type="checkbox" name="metrics[]" value="temp" id="metricTempCb" checked>
+                <span>Temp (°C)</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-hint mt-2">Fewer devices × fewer metrics = fewer rows — pick just Amp or just Temp to keep a big export shorter.</div>
+        </div>
+      </div>
+
+      <div class="form-col">
+        <div class="form-subsection report-preview-box">
+          <div class="form-section-title">What's in the export</div>
+          <ul class="report-feature-list">
+            <li><i class="bi bi-file-earmark-excel-fill"></i> Native <strong>.xlsx</strong> spreadsheet — opens directly in Excel</li>
+            <li><i class="bi bi-buildings-fill"></i> Company letterhead with your name/branding from Settings</li>
+            <li><i class="bi bi-diagram-3-fill"></i> A <strong>separate sheet per department</strong>, plus an interactive Summary sheet grouped by unit</li>
+            <li><i class="bi bi-calendar-week"></i> Whole-year exports lay out <strong>Jan–Dec as columns</strong>, with Amp and Temp as separate rows — like the device table</li>
+            <li><i class="bi bi-gear-fill"></i> Within each sheet, devices are grouped <strong>machine by machine</strong></li>
+            <li><i class="bi bi-sliders"></i> Choose <strong>Amp only, Temp only, or both</strong> to keep a large whole-year export shorter</li>
+            <li><i class="bi bi-person-badge"></i> Technician name(s) are shown alongside every Amp/Temp reading</li>
+            <li><i class="bi bi-check2-square"></i> Pick <strong>multiple</strong> units, departments, machines or devices — only what you tick is exported</li>
+            <li><i class="bi bi-exclamation-triangle-fill" style="color:var(--red);"></i> Readings over their target limit are <strong>highlighted in red</strong></li>
+            <li><i class="bi bi-clipboard-data-fill"></i> A summary line — total devices, readings found, and alerts</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <button type="submit" id="exportBtn" class="btn btn-excel px-4 mt-2"><i class="bi bi-file-earmark-excel-fill me-2"></i> Export Excel Report</button>
+    <div id="exportNote" class="form-hint mt-2" style="display:none;">
+      <i class="bi bi-hourglass-split"></i> Building your report - a whole-plant,
+      whole-year export covers a lot of ground and can take a little while.
+      The file downloads automatically when it's ready.
+    </div>
+  </form>
+</div>
+
+
+    </div>
+  </main>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Shared helper: fills a <select> with options from an array of {id, name, ...}
+window.CascadeUtil = {
+  fill: function(selectEl, items, opts) {
+    if (!selectEl) return;
+    opts = opts || {};
+    var html = '<option value="">' + (opts.placeholder || 'All') + '</option>';
+    items.forEach(function(item) {
+      var label = opts.label ? opts.label(item) : item.name;
+      var selected = (opts.selectedId != null && String(item.id) === String(opts.selectedId)) ? ' selected' : '';
+      html += '<option value="' + item.id + '"' + selected + '>' + label + '</option>';
+    });
+    selectEl.innerHTML = html;
+  }
+};
+</script>
+
+<script>
+(function() {
+  const shell = document.getElementById('appShell');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  const toggleIcon = document.getElementById('sidebarToggleIcon');
+  const overlay = document.getElementById('sidebarOverlay');
+  const mainContent = document.getElementById('mainContent');
+  const STORAGE_KEY = 'vfdMonitorSidebarHidden';
+
+  function isHidden() { return shell.classList.contains('sidebar-hidden'); }
+
+  function applyState(hidden) {
+    if (hidden) {
+      shell.classList.add('sidebar-hidden');
+      document.documentElement.classList.add('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-right';
+    } else {
+      shell.classList.remove('sidebar-hidden');
+      document.documentElement.classList.remove('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-left';
+    }
+  }
+
+  function showSidebar() {
+    applyState(false);
+    try { localStorage.setItem(STORAGE_KEY, 'false'); } catch (e) {}
+  }
+
+  function hideSidebar() {
+    applyState(true);
+    try { localStorage.setItem(STORAGE_KEY, 'true'); } catch (e) {}
+  }
+
+  function toggleSidebar() {
+    isHidden() ? showSidebar() : hideSidebar();
+    // let any width-dependent content (tables, etc.) recalculate after the transition finishes
+    setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 250);
+  }
+
+  // Every page (and every reload) starts with the sidebar hidden.
+  applyState(true);
+
+  toggleBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleSidebar();
+  });
+
+  // On mobile, tapping the dimmed overlay behind the open drawer closes it.
+  overlay.addEventListener('click', hideSidebar);
+
+  // Escape also closes the open sidebar.
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc') hideSidebar();
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  var data = {"departments": [], "devices": [], "machines": [], "units": []};
+  // The device list is NOT embedded in this page - on a large plant that is
+  // megabytes of JSON. It's fetched from /api/devices once machines are chosen.
+  data.devices = [];
+
+  var levels = {
+    unit: { items: data.units, selected: [], btn: 'unitFilterBtn', label: 'unitFilterLabel', menu: 'unitFilterMenu', name: 'unit_ids[]', all: 'All Units', labelFn: function(u) { return u.name; } },
+    dept: { items: data.departments, selected: [], btn: 'deptFilterBtn', label: 'deptFilterLabel', menu: 'deptFilterMenu', name: 'department_ids[]', all: 'All Departments', labelFn: function(d) { return d.name; } },
+    machine: { items: data.machines, selected: [], btn: 'machineFilterBtn', label: 'machineFilterLabel', menu: 'machineFilterMenu', name: 'machine_ids[]', all: 'All Machines', labelFn: function(m) { return m.name; } },
+    device: { items: data.devices, selected: [], btn: 'deviceFilterBtn', label: 'deviceFilterLabel', menu: 'deviceFilterMenu', name: 'device_ids[]', all: 'All Devices', labelFn: function(d) { return d.name + ' (' + d.type + ')'; } }
+  };
+
+  function visibleItems(levelKey) {
+    if (levelKey === 'dept') {
+      var unitSel = levels.unit.selected;
+      return unitSel.length ? data.departments.filter(function(d) { return unitSel.indexOf(d.unit_id) !== -1; }) : data.departments;
+    }
+    if (levelKey === 'machine') {
+      var deptSel = levels.dept.selected;
+      return deptSel.length ? data.machines.filter(function(m) { return deptSel.indexOf(m.department_id) !== -1; }) : data.machines;
+    }
+    if (levelKey === 'device') {
+      // Only whatever has been fetched for the currently selected machines.
+      return data.devices;
+    }
+    return data.units;
+  }
+
+  function updateLabel(levelKey) {
+    var lvl = levels[levelKey];
+    var el = document.getElementById(lvl.label);
+    if (lvl.selected.length === 0) el.textContent = lvl.all;
+    else if (lvl.selected.length === 1) {
+      var found = lvl.items.find(function(i) { return i.id === lvl.selected[0]; });
+      el.textContent = found ? lvl.labelFn(found) : '1 selected';
+    } else {
+      el.textContent = lvl.selected.length + ' selected';
+    }
+  }
+
+  function renderChecklist(levelKey) {
+    var lvl = levels[levelKey];
+    var items = visibleItems(levelKey);
+    // Drop any selections that are no longer valid given the current cascade
+    var validIds = items.map(function(i) { return i.id; });
+    lvl.selected = lvl.selected.filter(function(id) { return validIds.indexOf(id) !== -1; });
+
+    var menu = document.getElementById(lvl.menu);
+    menu.innerHTML = '';
+    if (items.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'px-2 py-1 text-muted small';
+      empty.textContent = (levelKey === 'device' && !levels.machine.selected.length)
+        ? 'Pick a machine first to list its devices.'
+        : 'Nothing to pick from here yet.';
+      menu.appendChild(empty);
+    }
+    items.forEach(function(item) {
+      var label = document.createElement('label');
+      label.className = 'dropdown-item-check';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.name = lvl.name;
+      cb.value = item.id;
+      cb.checked = lvl.selected.indexOf(item.id) !== -1;
+      cb.addEventListener('change', function() {
+        if (cb.checked) {
+          if (lvl.selected.indexOf(item.id) === -1) lvl.selected.push(item.id);
+        } else {
+          lvl.selected = lvl.selected.filter(function(id) { return id !== item.id; });
+        }
+        updateLabel(levelKey);
+        cascadeFrom(levelKey);
+      });
+      var span = document.createElement('span');
+      span.textContent = lvl.labelFn(item);
+      label.appendChild(cb);
+      label.appendChild(span);
+      menu.appendChild(label);
+    });
+    updateLabel(levelKey);
+  }
+
+  // Fetch the devices for whichever machines are ticked, then redraw that list.
+  // Nothing is fetched until a machine is chosen, which keeps this page small
+  // however many devices the plant has.
+  function loadDevicesForSelectedMachines() {
+    var machineSel = levels.machine.selected;
+    if (!machineSel.length) {
+      data.devices = [];
+      renderChecklist('device');
+      return;
+    }
+    var qs = machineSel.map(function(id) { return 'machine_ids[]=' + encodeURIComponent(id); }).join('&');
+    var menu = document.getElementById(levels.device.menu);
+    menu.innerHTML = '<div class="px-2 py-1 text-muted small">Loading devices...</div>';
+    fetch('/api/devices?' + qs, { credentials: 'same-origin' })
+      .then(function(res) { return res.ok ? res.json() : { devices: [] }; })
+      .then(function(payload) {
+        data.devices = payload.devices || [];
+        levels.device.items = data.devices;
+        renderChecklist('device');
+      })
+      .catch(function() {
+        data.devices = [];
+        renderChecklist('device');
+      });
+  }
+
+  function cascadeFrom(levelKey) {
+    if (levelKey === 'unit') { renderChecklist('dept'); renderChecklist('machine'); loadDevicesForSelectedMachines(); }
+    else if (levelKey === 'dept') { renderChecklist('machine'); loadDevicesForSelectedMachines(); }
+    else if (levelKey === 'machine') { loadDevicesForSelectedMachines(); }
+  }
+
+  renderChecklist('unit');
+  renderChecklist('dept');
+  renderChecklist('machine');
+  renderChecklist('device');
+
+  // The export is a normal form POST that returns a file, so there's no natural
+  // "done" event - re-enable on a timer once the download has been handed off.
+  var exportBtn = document.getElementById('exportBtn');
+  var exportNote = document.getElementById('exportNote');
+  document.getElementById('reportForm').addEventListener('submit', function() {
+    exportBtn.disabled = true;
+    exportBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i> Preparing report...';
+    exportNote.style.display = '';
+    setTimeout(function() {
+      exportBtn.disabled = false;
+      exportBtn.innerHTML = '<i class="bi bi-file-earmark-excel-fill me-2"></i> Export Excel Report';
+      exportNote.style.display = 'none';
+    }, 4000);
+  });
+
+  // --- Metrics (Amp / Temp) label + guard against submitting with neither ticked ---
+  var ampCb = document.getElementById('metricAmpCb');
+  var tempCb = document.getElementById('metricTempCb');
+  var metricsLabel = document.getElementById('metricsFilterLabel');
+
+  function updateMetricsLabel() {
+    if (ampCb.checked && tempCb.checked) metricsLabel.textContent = 'Amp & Temp';
+    else if (ampCb.checked) metricsLabel.textContent = 'Amp only';
+    else if (tempCb.checked) metricsLabel.textContent = 'Temp only';
+    else metricsLabel.textContent = 'Amp & Temp';
+  }
+  ampCb.addEventListener('change', updateMetricsLabel);
+  tempCb.addEventListener('change', updateMetricsLabel);
+
+  document.getElementById('reportForm').addEventListener('submit', function() {
+    // If someone unticks both, fall back to both rather than exporting nothing.
+    if (!ampCb.checked && !tempCb.checked) {
+      ampCb.checked = true;
+      tempCb.checked = true;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

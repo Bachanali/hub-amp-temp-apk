@@ -1,0 +1,303 @@
+/* ==================================================================
+   VFD & MOTOR MONITOR (Amp & Temp) — Sign in screen
+   Two-pane layout: dark hero (left) + sign-in card (right)
+   Loaded AFTER style.css / bootstrap via the base.html extra_head block.
+   Theme colours come from the project (--brand #2563eb family).
+   ================================================================== */
+
+/* ------------------------- design tokens -------------------------- */
+.auth-main {
+  /* dark hero pane (left) */
+  --ink:        #070d15;
+  --ink-2:      #0d1826;
+  --ink-line:   #1e3149;
+  --ink-text:   #eef4fa;
+  --ink-dim:    #93a8bc;
+
+  /* light sign-in pane (right) */
+  --paper:            #ffffff;
+  --paper-line:       #e4e7ec;
+  --paper-field:      #f8fafc;
+  --ink-on-paper:     #101828;
+  --dim-on-paper:     #667085;
+  --label-on-paper:   #667085;
+  --caption-on-paper: #98a2b3;
+  --placeholder-on-paper: #98a2b3;
+
+  /* shared status colours */
+  --ok:   #079455;
+  --warn: #d92d20;
+
+  /* brand accent — the project's own azure */
+  --accent:        #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-ink:    #ffffff;
+}
+
+/* Neutralise the app shell while the login screen is showing */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #ffffff;
+  background-attachment: scroll;
+  font-family: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #101828;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body > .auth-main { display: block; }
+
+.mono, .auth-main .clock-time { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* ------------------------- the shell ----------------------------- */
+main.auth-main {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  box-shadow: inset 1px 0 0 var(--ink-line);
+  font-family: 'IBM Plex Sans', 'Inter', sans-serif;
+}
+
+/* ================= LEFT: hero / control-room pane ================= */
+.auth-main .hero-pane {
+  position: relative;
+  color: var(--ink-text);
+  display: flex;
+  flex-direction: column;
+  padding: 2.2rem 3rem;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(59, 130, 246, .28), transparent),
+    radial-gradient(800px 500px at 90% 100%, rgba(37, 99, 235, .22), transparent),
+    linear-gradient(160deg, #101a33 0%, #0b1224 58%, #080d1c 100%);
+}
+.auth-main .hero-pane::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--ink-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: .55;
+  -webkit-mask-image: radial-gradient(circle at 20% 20%, #000, transparent 70%);
+          mask-image: radial-gradient(circle at 20% 20%, #000, transparent 70%);
+}
+.auth-main .hero-pane::after {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+  background: linear-gradient(to top, rgba(8, 13, 28, .7), transparent);
+  pointer-events: none;
+}
+
+.auth-main .hero-top {
+  position: relative;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+
+.auth-main .brand-lockup { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+
+.auth-main .logo {
+  width: 42px; height: 42px; border-radius: 10px; flex: 0 0 auto;
+  display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .45);
+  font-size: 20px; line-height: 1; color: #fff;
+}
+.auth-main .logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; background: #fff; display: block; }
+.auth-main .logo svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.auth-main .logo .logo-fallback { color: #fff; font-size: 20px; line-height: 1; }
+
+.auth-main .brand-name {
+  font-size: 1.05rem; font-weight: 700; line-height: 1.15;
+  color: var(--ink-text); word-break: break-word;
+}
+.auth-main .brand-label {
+  font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-dim); margin-top: .2rem;
+}
+
+.auth-main .clock-block { text-align: right; flex-shrink: 0; }
+.auth-main .clock-time {
+  font-size: 1.35rem; font-weight: 600; letter-spacing: .02em; color: var(--ink-text);
+}
+.auth-main .clock-date {
+  font-size: .68rem; color: var(--ink-dim); margin-top: .15rem; letter-spacing: .03em;
+}
+
+.auth-main .hero-mid {
+  position: relative; flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 640px; padding: 30px 0;
+}
+.auth-main .hero-mid h1 {
+  font-size: 2.5rem; line-height: 1.12; font-weight: 700; letter-spacing: -.02em;
+  margin: 0 0 .9rem; color: var(--ink-text);
+}
+.auth-main .hero-mid h1 em {
+  font-style: normal; color: #60a5fa;
+  text-shadow: 0 0 20px rgba(96, 165, 250, .45);
+}
+.auth-main .hero-mid .lede {
+  font-size: .98rem; line-height: 1.55; color: var(--ink-dim);
+  max-width: 34rem; margin: 0 0 1.8rem;
+}
+
+.auth-main .feature-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: .6rem;
+}
+.auth-main .feature-list li {
+  display: flex; align-items: center; gap: .7rem;
+  font-size: .87rem; color: var(--ink-text);
+}
+.auth-main .feature-list .fi {
+  width: 28px; height: 28px; border-radius: 8px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  background: var(--ink-2); border: 1px solid var(--ink-line);
+  transition: background .15s, border-color .15s;
+}
+.auth-main .feature-list .fi svg { width: 15px; height: 15px; stroke: #60a5fa; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.auth-main .feature-list li:hover .fi {
+  background: rgba(59, 130, 246, .16);
+  border-color: rgba(96, 165, 250, .45);
+}
+
+.auth-main .hero-foot {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 1.1rem; margin-top: 1.6rem;
+  border-top: 1px solid var(--ink-line);
+  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim);
+}
+.auth-main .status-dot {
+  width: 7px; height: 7px; border-radius: 999px; background: var(--ok);
+  display: inline-block; margin-right: .45rem;
+}
+.auth-main .pulse { animation: vfdPulse 2.2s infinite; }
+@keyframes vfdPulse { 0% { opacity: 1 } 50% { opacity: .35 } 100% { opacity: 1 } }
+
+/* ================= RIGHT: sign-in pane =========================== */
+.auth-main .signin-pane {
+  background:
+    radial-gradient(500px 400px at 50% 20%, rgba(37, 99, 235, .06), transparent),
+    var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem; overflow: auto;
+}
+
+.auth-main .signin-box { width: 320px; max-width: 100%; }
+
+.auth-main .accent-bar {
+  width: 36px; height: 3px; border-radius: 2px; margin-bottom: 1.2rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+}
+.auth-main .signin-box h2 {
+  margin: 0 0 .35rem; font-size: 1.5rem; font-weight: 700;
+  color: var(--ink-on-paper); letter-spacing: -.01em;
+}
+.auth-main .signin-box .sub {
+  margin: 0 0 1.7rem; font-size: .86rem; line-height: 1.5; color: var(--dim-on-paper);
+}
+
+.auth-main .signin-field { margin-top: 1.1rem; }
+.auth-main .signin-field label {
+  display: block; font-size: .68rem; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--label-on-paper); margin-bottom: .4rem;
+}
+.auth-main .signin-input-wrap { position: relative; }
+.auth-main .signin-input-wrap svg {
+  position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; pointer-events: none;
+  stroke: var(--dim-on-paper); fill: none; stroke-width: 1.6;
+}
+.auth-main .signin-input-wrap input {
+  width: 100%;
+  background: var(--paper-field);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  padding: .68rem .8rem .68rem 2.35rem;
+  color: var(--ink-on-paper);
+  outline: none; font-size: .9rem;
+  font-family: inherit;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.auth-main .signin-input-wrap input::placeholder { color: var(--placeholder-on-paper); }
+.auth-main .signin-input-wrap input:focus {
+  border-color: var(--accent);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .16);
+}
+
+.auth-main .signin-btn {
+  width: 100%; margin-top: 1.5rem; padding: .78rem;
+  border: none; border-radius: 8px; cursor: pointer;
+  font-weight: 600; font-size: .9rem; letter-spacing: .01em; font-family: inherit;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--accent-ink);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .34);
+  transition: filter .15s, transform .08s, box-shadow .15s;
+}
+.auth-main .signin-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, .42);
+}
+.auth-main .signin-btn:active { transform: translateY(1px); }
+.auth-main .signin-btn:disabled { opacity: .55; cursor: not-allowed; }
+.auth-main .signin-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.auth-main .signin-err {
+  margin-top: .85rem; font-size: .8rem; color: var(--warn);
+  min-height: 1rem; text-align: center;
+}
+.auth-main .signin-caption {
+  margin-top: 1.4rem; font-size: .72rem; color: var(--caption-on-paper);
+  text-align: center; line-height: 1.5;
+}
+
+/* Flask flash messages rendered above the form */
+.auth-main .signin-flash:empty { display: none; }
+.auth-main .signin-flash {
+  margin-bottom: 1.1rem; padding: .6rem .75rem;
+  font-size: .8rem; line-height: 1.45; text-align: center;
+  border-radius: 8px; border: 1px solid rgba(217, 45, 32, .28);
+  background: #fef3f2; color: #b42318;
+}
+
+/* ================= mobile brand (hero hidden) ==================== */
+.auth-main .mobile-brand { display: none; }
+
+/* ================= responsive ==================================== */
+/* Mobile portrait / tablet: exactly like the reference — the dark hero
+   pane stays visible in the TOP half, the sign-in form sits BELOW it.
+   Both panes are 50vh; the form scrolls inside its own pane. */
+@media (max-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+  main.auth-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    box-shadow: none;
+  }
+  .auth-main .hero-pane { display: flex; }
+  .auth-main .signin-pane {
+    background:
+      radial-gradient(500px 380px at 50% 8%, rgba(37, 99, 235, .07), transparent),
+      var(--paper);
+    align-items: center;
+    padding: 2rem;
+    overflow: auto;
+  }
+  .auth-main .mobile-brand { display: none; }
+  .auth-main .signin-box { width: 320px; }
+}
+
+@media (max-width: 400px) {
+  .auth-main .signin-pane { padding: 1.5rem; }
+  .auth-main .signin-box { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-main .pulse { animation: none; }
+  .auth-main * { transition: none !important; }
+}

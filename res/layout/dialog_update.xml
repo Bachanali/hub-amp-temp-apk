@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:text="@string/update_title"
-        android:textColor="@color/energy_white"
+        android:textColor="@color/cargo_white"
         android:textSize="21sp"
         android:textStyle="bold" />
 
@@ -31,7 +31,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:textColor="@color/energy_muted"
+        android:textColor="@color/cargo_muted"
         android:textSize="14sp" />
 
     <TextView
@@ -40,7 +40,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center"
-        android:textColor="@color/energy_white"
+        android:textColor="@color/cargo_white"
         android:textSize="13sp" />
 
     <ProgressBar
@@ -58,7 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:text="@string/update_status_ready"
-        android:textColor="@color/energy_muted"
+        android:textColor="@color/cargo_muted"
         android:textSize="13sp" />
 
     <LinearLayout
@@ -74,7 +74,7 @@
             android:layout_weight="1"
             android:background="@drawable/retry_button"
             android:text="@string/update_download"
-            android:textColor="@color/energy_navy"
+            android:textColor="@color/cargo_navy"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -85,7 +85,7 @@
             android:layout_weight="1"
             android:background="@drawable/retry_button"
             android:text="@string/update_install"
-            android:textColor="@color/energy_navy"
+            android:textColor="@color/cargo_navy"
             android:textSize="14sp"
             android:textStyle="bold"
             android:visibility="gone" />
@@ -97,7 +97,7 @@
         android:layout_marginTop="10dp"
         android:alpha="0.75"
         android:text="@string/update_required"
-        android:textColor="@color/energy_muted"
+        android:textColor="@color/cargo_muted"
         android:textSize="12sp"
         android:gravity="center" />
 </LinearLayout>
