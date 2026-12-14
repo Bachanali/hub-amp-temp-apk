@@ -1,6 +1,6 @@
 {
-  "versionCode": 55,
-  "versionName": "6.5",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=6.5",
-  "notes": "Fix sign-in: POST /login now proxied to live server (local pages served only for GET)"
+  "versionCode": 56,
+  "versionName": "6.6",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=6.6",
+  "notes": "Fix update popup: cooldown only after install attempt, 2 min, reset check flag"
 }
