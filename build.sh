@@ -35,7 +35,7 @@ echo "[3/6] Linking manifest and resources..."
 aapt2 link -o build/base.apk -I "$JAR" \
   --manifest AndroidManifest.xml \
   --java build/gen \
-  -A assets \
+  -A web \
   --min-sdk-version 23 --target-sdk-version 34 \
   --auto-add-overlay build/res.zip
 

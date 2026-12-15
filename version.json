@@ -1,6 +1,6 @@
 {
-  "versionCode": 56,
-  "versionName": "6.6",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=6.6",
-  "notes": "Fix update popup: cooldown only after install attempt, 2 min, reset check flag"
+  "versionCode": 71,
+  "versionName": "7.1",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=7.1",
+  "notes": "Exact Hub Solar structure: web assets, local server, login POST proxy, update fixes"
 }

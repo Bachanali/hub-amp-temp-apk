@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render the Hub Amp-Temp web app (hub-amp-temp-web repo) into the APK's local web assets.
+"""Render the Hub Amp-Temp web app (solar-monitor repo) into the APK's local web assets.
 
 Usage:
-    python3 tools/prepare_web.py /path/to/hub-amp-temp-web [output-dir]
+    python3 tools/prepare_web.py /path/to/solar-monitor [output-dir]
 
 The output directory becomes the APK assets root (passed to aapt2 with -A):
 pages are served locally by LocalServer while /api/* is proxied to the server.
@@ -24,6 +24,11 @@ THEME = {
 TEMPLATES = [
     "index.html",
     "login.html",
+    "weather.html",
+    "department.html",
+    "inverter.html",
+    "report.html",
+    "data_editor.html",
 ]
 
 
@@ -41,8 +46,8 @@ def main():
     src = os.path.abspath(sys.argv[1])
     out = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(BASE, "web")
 
-    templates = os.path.join(src, "public")
-    static = os.path.join(src, "public")
+    templates = os.path.join(src, "templates")
+    static = os.path.join(src, "static")
     if not os.path.isdir(templates) or not os.path.isdir(static):
         print("ERROR: %s me templates/ ya static/ nahi mila." % src)
         sys.exit(1)
@@ -62,7 +67,7 @@ def main():
             fh.write(html)
         print("rendered", name)
 
-    shutil.copytree(static, os.path.join(out, "static"), dirs_exist_ok=True)
+    shutil.copytree(static, os.path.join(out, "static"))
 
     # Local favicon / branding icon: the app's own splash artwork.
     appicon = os.path.join(BASE, "res", "drawable", "splash_logo.png")

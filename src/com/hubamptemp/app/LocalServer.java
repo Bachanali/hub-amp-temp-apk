@@ -141,13 +141,13 @@ public final class LocalServer {
             // Bundled static files and local pages are for GET/HEAD only.
             // POST/PUT/DELETE must always reach the live server (login form, saves, exports).
             if (readOnly && isStaticPath(req.path)) {
-                String asset = "www/" + req.path.substring(1);
+                String asset = req.path.substring(1);
                 if (serveAsset(asset, req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
             if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
-                if (serveAsset("www/favicon.ico", req, out)) return;
+                if (serveAsset("appicon.png", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
@@ -155,7 +155,7 @@ public final class LocalServer {
             if (readOnly) {
                 String page = PAGE_ROUTES.get(req.path);
                 if (page != null) {
-                    if (serveAsset("www/" + page, req, out)) return;
+                    if (serveAsset(page, req, out)) return;
                     writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                     return;
                 }

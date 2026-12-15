@@ -6,7 +6,7 @@ compiled into the app in encoded form and is deliberately not documented here.
 ## What it does
 
 - Full-screen immersive shell — no address bar or browser chrome. Navigation is locked to the app's own loopback server.
-- **Pages render locally:** the whole web UI (templates + static files from the `hub-amp-temp-web` project) is bundled in the APK assets and served by a tiny loopback HTTP server (`LocalServer`). Only the data API is proxied to the real dashboard server, so the UI still renders when the server is down (data simply doesn't arrive).
+- **Pages render locally:** the whole web UI (templates + static files from the `solar-monitor` project) is bundled in the APK assets and served by a tiny loopback HTTP server (`LocalServer`). Only the data API is proxied to the real dashboard server, so the UI still renders when the server is down (data simply doesn't arrive).
 - Branded splash, loading, native error and update screens.
 - Native error screens for network loss, DNS/server failure, timeout, SSL and HTTP errors; automatic retry on recovery.
 - Mobile view with pinch zoom.
@@ -28,7 +28,7 @@ compiled into the app in encoded form and is deliberately not documented here.
 | `web/` | Rendered web UI bundled as APK assets |
 | `res/` | Layouts, colours, strings, launcher/adaptive icons |
 | `tools/make_icons.py` | Regenerates launcher, adaptive and splash artwork |
-| `tools/prepare_web.py` | Renders `web/` from a hub-amp-temp-web checkout |
+| `tools/prepare_web.py` | Renders `web/` from a solar-monitor checkout |
 | `tools/{r8.jar,uber-apk-signer.jar}` | DEX conversion and APK signing |
 | `sdk/android-34/android.jar` | Android compile classpath |
 | `build.sh` | Full build pipeline (no Gradle needed) |

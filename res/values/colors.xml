@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="cargo_navy">#06131F</color>
-    <color name="cargo_blue">#0C3040</color>
-    <color name="cargo_gold">#FFD24A</color>
-    <color name="cargo_gold_dark">#E0B63A</color>
-    <color name="cargo_orange">#FF8A3D</color>
-    <color name="cargo_white">#FFFFFF</color>
-    <color name="cargo_muted">#A9C7D1</color>
+    <color name="solar_navy">#06131F</color>
+    <color name="solar_blue">#0C3040</color>
+    <color name="solar_gold">#FFD24A</color>
+    <color name="solar_gold_dark">#E0B63A</color>
+    <color name="solar_orange">#FF8A3D</color>
+    <color name="solar_white">#FFFFFF</color>
+    <color name="solar_muted">#A9C7D1</color>
 </resources>
