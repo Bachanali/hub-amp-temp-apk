@@ -2,11 +2,8 @@ package com.hubamptemp.app;
 
 import android.content.Context;
 import android.content.res.AssetManager;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
-import android.widget.Toast;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -57,8 +54,7 @@ public final class LocalServer {
     private static final Map<String, String> PAGE_ROUTES = new HashMap<>();
 
     static {
-        String[] indexRoutes = {"/", "/index.html", "/dashboard"};
-        for (String route : indexRoutes) PAGE_ROUTES.put(route, "index.html");
+        PAGE_ROUTES.put("/", "index.html");
         PAGE_ROUTES.put("/login", "login.html");
         PAGE_ROUTES.put("/units", "units.html");
         PAGE_ROUTES.put("/units/add", "unit_form.html");
@@ -70,13 +66,13 @@ public final class LocalServer {
         PAGE_ROUTES.put("/devices/add", "device_form.html");
         PAGE_ROUTES.put("/readings", "readings.html");
         PAGE_ROUTES.put("/readings/add", "reading_form.html");
+        PAGE_ROUTES.put("/reports", "reports.html");
         PAGE_ROUTES.put("/users", "users.html");
         PAGE_ROUTES.put("/users/add", "user_form.html");
         PAGE_ROUTES.put("/settings", "settings.html");
-        PAGE_ROUTES.put("/reports", "reports.html");
         PAGE_ROUTES.put("/technicians", "technicians.html");
         PAGE_ROUTES.put("/technicians/add", "technician_form.html");
-        PAGE_ROUTES.put("/templates", "templates_list.html");
+        PAGE_ROUTES.put("/templates", "templates.html");
         PAGE_ROUTES.put("/templates/add", "template_form.html");
     }
 
@@ -138,42 +134,35 @@ public final class LocalServer {
 
             boolean readOnly = "GET".equals(req.method) || "HEAD".equals(req.method);
 
-            // Bundled static files and local pages are for GET/HEAD only.
-            // POST/PUT/DELETE must always reach the live server (login form, saves, exports).
-            if (readOnly && isStaticPath(req.path)) {
-                String asset = req.path.substring(1);
-                if (serveAsset(asset, req, out)) return;
+            if (readOnly && req.path.startsWith("/static/")) {
+                if (serveAsset(req.path.substring(1), req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
+
+            // ID detail pages use one generic shell; the route comes from the URL.
+            if (readOnly && isDetailPath(req.path)) {
+                if (serveAsset("detail.html", req, out)) return;
+                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                return;
+            }
+
+            if (readOnly) {
+                String page = PAGE_ROUTES.get(req.path);
+                if (page != null) {
+                    if (serveAsset(page, req, out)) return;
+                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
+            }
+
             if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
                 if (serveAsset("appicon.png", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            // The shell fetches live page data from the server through /__page.
-            if (readOnly && req.path.startsWith("/__page")) {
-                Request live = new Request();
-                live.method = req.method;
-                String real = req.path.substring("/__page".length());
-                live.path = real.isEmpty() ? "/" : real;
-                live.query = req.query;
-                live.headers.putAll(req.headers);
-                live.body = req.body;
-                proxy(live, out);
-                return;
-            }
-
-            // Only a tiny local shell is bundled. Every app page renders that shell,
-            // then fills itself with live data fetched from the server.
-            if (readOnly && isPagePath(req.path)) {
-                if (serveAsset("shell.html", req, out)) return;
-                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                return;
-            }
-
-            // Data, exports, login POST and every other write endpoint: live server.
+            // Data, exports and any other dynamic endpoint: live server.
             proxy(req, out);
         } catch (Exception e) {
             Log.w(TAG, "connection failed", e);
@@ -181,72 +170,25 @@ public final class LocalServer {
     }
 
     // ---------------------------------------------------------------- static assets
-    /** Any HTML page path gets the local shell; data/API/export paths are proxied. */
-    private static boolean isPagePath(String path) {
-        if (path == null || path.isEmpty()) return false;
-        String p = path.toLowerCase(Locale.US);
-        if (p.startsWith("/api/") || p.startsWith("/__page")
-                || p.startsWith("/static/") || p.startsWith("/css/")
-                || p.startsWith("/js/") || p.startsWith("/fonts/") || p.startsWith("/img/")) {
-            return false;
-        }
-        if (p.contains("export") || p.contains("download") || p.contains("xlsx")
-                || p.contains("csv") || p.contains("generate")) return false;
-        String last = p.substring(p.lastIndexOf('/') + 1);
-        return !last.contains(".");
-    }
 
-    /** Resolve /?unit_id=...&department_id=...&machine_id=... to a bundled page. */
-    private static String drillPage(String query) {
-        if (query == null || query.isEmpty()) return null;
-        String unit = null, dept = null, machine = null;
-        for (String pair : query.split("&")) {
-            int i = pair.indexOf('=');
-            if (i <= 0) continue;
-            String key = pair.substring(0, i);
-            String value = pair.substring(i + 1);
-            if ("unit_id".equals(key)) unit = value;
-            else if ("department_id".equals(key)) dept = value;
-            else if ("machine_id".equals(key)) machine = value;
-        }
-        if (machine != null && machine.matches("\\d+")) return "m" + machine + ".html";
-        if (dept != null && dept.matches("\\d+")) return "d" + dept + ".html";
-        if (unit != null && unit.matches("\\d+")) return "u" + unit + ".html";
-        return null;
-    }
-
-    /** Resolve /units/12, /departments/3/edit, /machines/7 etc. to bundled pages. */
-    private static String detailPage(String path) {
-        if (path == null) return null;
+    private static boolean isDetailPath(String path) {
+        if (path == null) return false;
         String[] p = path.split("/");
-        if (p.length < 3) return null;
-        String resource = p[1];
-        if (!p[2].matches("\\d+")) return null;
-        String id = p[2];
-        boolean edit = p.length >= 4 && "edit".equals(p[3]);
-        switch (resource) {
-            case "units": return edit ? "unit_edit_" + id + ".html" : "unit_" + id + ".html";
-            case "departments": return edit ? "department_edit_" + id + ".html"
-                    : "department_" + id + ".html";
-            case "machines": return edit ? "machine_edit_" + id + ".html"
-                    : "machine_" + id + ".html";
-            case "readings": return edit ? "reading_edit_" + id + ".html" : null;
-            case "technicians": return edit ? "technician_edit_" + id + ".html" : null;
-            case "templates": return edit ? "template_edit_" + id + ".html" : null;
-            case "users": return edit ? "user_edit_" + id + ".html" : null;
-            default: return null;
+        if (p.length < 3 || !p[2].matches("\\d+")) return false;
+        switch (p[1]) {
+            case "units":
+            case "departments":
+            case "machines":
+            case "devices":
+            case "readings":
+            case "technicians":
+            case "templates":
+            case "users":
+                return true;
+            default:
+                return false;
         }
     }
-
-    private static boolean isStaticPath(String path) {
-        String p = path.toLowerCase(Locale.US);
-        return p.startsWith("/css/") || p.startsWith("/js/") || p.startsWith("/img/")
-                || p.startsWith("/fonts/") || p.startsWith("/static/")
-                || p.endsWith(".css") || p.endsWith(".js") || p.endsWith(".svg")
-                || p.endsWith(".png") || p.endsWith(".ico") || p.endsWith(".woff2")
-                || p.endsWith(".woff") || p.endsWith(".woff2?v=20261206g");
-    }
-
 
     private boolean serveAsset(String assetPath, Request req, OutputStream out) throws IOException {
         if (assetPath.contains("..")) return false;
@@ -322,19 +264,8 @@ public final class LocalServer {
             int code;
             try {
                 code = conn.getResponseCode();
-                if ("POST".equals(req.method) && "/login".equals(req.path)) {
-                    final int shown = code;
-                    new Handler(Looper.getMainLooper()).post(() ->
-                            Toast.makeText(context, "Sign-in response: HTTP " + shown,
-                                    Toast.LENGTH_LONG).show());
-                }
             } catch (IOException e) {
                 // Server band / internet nahi: pages render rehte hain, sirf data nahi aata.
-                if ("POST".equals(req.method) && "/login".equals(req.path)) {
-                    new Handler(Looper.getMainLooper()).post(() ->
-                            Toast.makeText(context, "Sign-in failed: server unreachable",
-                                    Toast.LENGTH_LONG).show());
-                }
                 writeSimple(out, 503, "application/json; charset=utf-8",
                         "{\"error\":\"server unreachable\"}".getBytes(StandardCharsets.UTF_8));
                 return;

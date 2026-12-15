@@ -7,7 +7,6 @@ import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
@@ -87,8 +86,6 @@ public class MainActivity extends Activity {
     private static final String KEY_LAST_AUTO = "last_auto_login";
     private static final String KEY_COOKIES = "cookies";
     private static final String KEY_LAST_WEB_CLEAR = "last_web_clear";
-    private static final String KEY_UPDATE_ATTEMPT = "last_update_attempt";
-    private static final String KEY_UPDATE_ATTEMPT_CODE = "last_update_attempt_code";
     private static final long WEB_CLEAR_INTERVAL_MS = 30L * 24L * 60L * 60L * 1000L;
 
     private static final int MAX_AUTO_LOGIN = 3;
@@ -244,16 +241,6 @@ public class MainActivity extends Activity {
                     window.addEventListener('resize', position);
                   }
                 } catch (e) {}
-
-                // Local pages hide the sidebar by default. Keep navigation visible.
-                function openSidebar() {
-                  try { localStorage.setItem('vfdMonitorSidebarHidden', 'false'); } catch (e) {}
-                  try { document.documentElement.classList.remove('sidebar-hidden-init'); } catch (e) {}
-                  var sh = document.getElementById('appShell');
-                  if (sh) sh.classList.remove('sidebar-hidden');
-                }
-                openSidebar();
-                setTimeout(openSidebar, 300);
               } catch (e) {}
             })();
             """;
@@ -282,7 +269,7 @@ public class MainActivity extends Activity {
                         var i = s.indexOf(',');
                         var b64 = i >= 0 ? s.slice(i + 1) : s;
                         if (b64) window.HubAppNative.exportBlob(
-                            name || 'hub_cargolift_export.xlsx', b64);
+                            name || 'hub_amp_temp_export.xlsx', b64);
                       } catch (e) {}
                     };
                     reader.readAsDataURL(blob);
@@ -302,7 +289,7 @@ public class MainActivity extends Activity {
                         setTimeout(function () {
                           if (pending === token) {
                             pending = null;
-                            send(token, 'hub_cargolift_export.xlsx');
+                            send(token, 'hub_amp_temp_export.xlsx');
                           }
                         }, 700);
                       }
@@ -351,7 +338,6 @@ public class MainActivity extends Activity {
     private Uri updateDownloadedUri;
     private Uri pendingInstallUri;
     private boolean updateCheckRunning;
-    private int remoteVersionCode;
     private AlertDialog updateDialog;
     private ProgressBar updateBar;
     private TextView updateStatusText;
@@ -687,7 +673,7 @@ public class MainActivity extends Activity {
         String lower = name.toLowerCase();
         if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
                 && !lower.endsWith(".csv")) {
-            name = "hub_cargolift_export.xlsx";
+            name = "hub_amp_temp_export.xlsx";
         }
         exportSaveName = name;
         Toast.makeText(this, R.string.diag_export_seen, Toast.LENGTH_SHORT).show();
@@ -932,7 +918,7 @@ public class MainActivity extends Activity {
             String lower = name.toLowerCase();
             if (!lower.endsWith(".xlsx") && !lower.endsWith(".xls")
                     && !lower.endsWith(".csv")) {
-                name = "hub_cargolift_export.xlsx";
+                name = "hub_amp_temp_export.xlsx";
             }
             exportSaveName = name;
             inject(fetchExportJS(url, name));
@@ -993,7 +979,7 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- native export
 
-    /** Android's built-in Save As (system document picker), same as Hub Amp-Temp. */
+    /** Android's built-in Save As (system document picker), same as Hub Cargolift. */
     private void launchSaveAs(String name, byte[] bytes) {
         if (isFinishing() || isDestroyed()) return;
         Toast.makeText(this, R.string.diag_save_open, Toast.LENGTH_SHORT).show();
@@ -1074,7 +1060,6 @@ public class MainActivity extends Activity {
         if (updateCheckRunning || (updateDialog != null && updateDialog.isShowing())) return;
         updateCheckRunning = true;
         new Thread(() -> {
-          try {
             int tries = 0;
             while (tries < 3 && !updateDialogShown()) {
                 tries++;
@@ -1113,12 +1098,6 @@ public class MainActivity extends Activity {
                     final String notes = json.optString("notes", "");
                     final String apk = json.optString("apkUrl", "");
                     if (apk.isEmpty()) return;
-                    // Only skip when we already tried to INSTALL this exact version recently.
-                    long last = prefs.getLong(KEY_UPDATE_ATTEMPT, 0L);
-                    int lastCode = prefs.getInt(KEY_UPDATE_ATTEMPT_CODE, -1);
-                    if (last > 0L && lastCode == remote
-                            && System.currentTimeMillis() - last < 2L * 60L * 1000L) return;
-                    remoteVersionCode = remote;
                     runOnUiThread(() -> showUpdateDialog(name, notes, apk));
                     return;
                 } catch (Exception ignored) {
@@ -1127,9 +1106,7 @@ public class MainActivity extends Activity {
                     if (conn != null) conn.disconnect();
                 }
             }
-          } finally {
             updateCheckRunning = false;
-          }
         }, "hub-update-check").start();
     }
 
@@ -1219,12 +1196,6 @@ public class MainActivity extends Activity {
                         out.flush();
                     }
                     if (target.length() < 100000L) throw new IOException("short file");
-                    // Never offer a stale/wrong APK: check the real versionCode inside it.
-                    PackageInfo info = getPackageManager()
-                            .getPackageArchiveInfo(target.getAbsolutePath(), 0);
-                    if (info == null || info.versionCode < remoteVersionCode) {
-                        throw new IOException("stale apk");
-                    }
                     final Uri uri = Uri.parse("content://com.hubamptemp.app.fileprovider/updates/" + target.getName());
                     runOnUiThread(() -> {
                         updateBar.setProgress(100);
@@ -1309,14 +1280,6 @@ public class MainActivity extends Activity {
             intent.setDataAndType(prepared, "application/vnd.android.package-archive");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(intent);
-            prefs.edit()
-                    .putLong(KEY_UPDATE_ATTEMPT, System.currentTimeMillis())
-                    .putInt(KEY_UPDATE_ATTEMPT_CODE, remoteVersionCode)
-                    .apply();
-            // The running process still has the OLD version compiled in. Let Android
-            // finish the install, then die so the next launch uses the new APK.
-            handler.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()),
-                    2000L);
         } catch (Exception e) {
             Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
         }
@@ -1375,7 +1338,7 @@ public class MainActivity extends Activity {
                 }
                 lastNativeExportAt = System.currentTimeMillis();
                 String safe = (name == null || name.trim().isEmpty())
-                        ? "hub_cargolift_export.xlsx" : name.trim();
+                        ? "hub_amp_temp_export.xlsx" : name.trim();
                 runOnUiThread(() -> {
                     Toast.makeText(MainActivity.this, R.string.diag_blob_seen, Toast.LENGTH_SHORT).show();
                     launchSaveAs(safe, bytes);

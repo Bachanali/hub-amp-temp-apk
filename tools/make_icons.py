@@ -1,115 +1,154 @@
 #!/usr/bin/env python3
-"""Generate launcher, adaptive and splash artwork from the project's favicon.
-
-The web app's favicon:
-  blue gradient rounded square (#2f6fed -> #6f9dff) with a white lightning bolt.
-We redraw that exact artwork at high resolution with PIL (no SVG renderer needed),
-then derive all Android icon sizes from it.
-
-Outputs:
-  tools/assets/logo.png                          source art (used by this script)
-  res/mipmap-{mdpi..xxxhdpi}/ic_launcher.png     legacy launcher icons
-  res/drawable-xxxhdpi/ic_launcher_foreground.png adaptive foreground (108dp @4x)
-  res/drawable-xxhdpi/splash_logo.png             splash / loading artwork
-"""
+"""Generate polished Hub Amp-Temp launcher, adaptive and splash artwork."""
 import math
 import os
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(BASE, "res")
-LOGO = os.path.join(BASE, "tools", "assets", "logo.png")
-
-CANVAS = 432            # adaptive icon layer = 108 dp at 4x
-MASK_R = CANVAS / 3.0   # launcher mask radius = 36 dp
+SUPER = 4  # draw at 4x, then downsample for smooth edges
 
 
-def draw_favicon(size=512):
-    """Redraw favicon.svg: diagonal blue gradient, rounded square, white bolt."""
-    S = size * 2                      # supersample for clean edges
-    grad = Image.new("RGB", (S, S))
-    px = grad.load()
-    c0 = (0x2F, 0x6F, 0xED)
-    c1 = (0x6F, 0x9D, 0xFF)
-    for y in range(S):
-        for x in range(S):
-            t = (x + y) / (2.0 * (S - 1))
-            px[x, y] = (
-                int(c0[0] + (c1[0] - c0[0]) * t),
-                int(c0[1] + (c1[1] - c0[1]) * t),
-                int(c0[2] + (c1[2] - c0[2]) * t),
-            )
-
-    mask = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(mask).rounded_rectangle(
-        (0, 0, S - 1, S - 1), radius=int(S * 14 / 64), fill=255)
-
-    art = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    art.paste(grad, (0, 0), mask)
-
-    k = S / 64.0
-    bolt = [(35, 8), (18, 34), (29, 34), (26, 56),
-            (47, 26), (35, 26), (38, 8)]
-    ImageDraw.Draw(art).polygon([(x * k, y * k) for x, y in bolt],
-                                fill=(255, 255, 255, 255))
-    return art.resize((size, size), Image.LANCZOS)
+def rgb(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def load_logo():
-    # Always regenerate from the project's favicon.svg artwork.
-    draw_favicon().save(LOGO, optimize=True)
-    return Image.open(LOGO).convert("RGBA")
+def mix(c1, c2, t):
+    return tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
 
 
-def art_radius(im):
-    """Largest distance from the centre, in logo pixels, of the white artwork."""
-    w, h = im.size
-    px = im.load()
-    cx, cy = w / 2.0, h / 2.0
-    best = 0.0
-    for y in range(h):
-        for x in range(w):
-            r, g, b, a = px[x, y]
-            if a > 200 and r > 190 and g > 190 and b > 190:
-                d = math.hypot(x - cx, y - cy)
-                if d > best:
-                    best = d
-    return best
+def gradient(size, top, bottom, diagonal=False):
+    img = Image.new("RGB", (size, size))
+    px = img.load()
+    top, bottom = rgb(top), rgb(bottom)
+    for y in range(size):
+        for x in range(size):
+            t = (x + y) / float(2 * (size - 1)) if diagonal else y / float(size - 1)
+            px[x, y] = mix(top, bottom, t)
+    return img
 
 
-def adaptive_foreground():
-    """Logo scaled so the bolt fits the mask while the blue body covers it."""
-    logo = load_logo()
-    r = art_radius(logo)
-    size_art = int(MASK_R * 0.93 * logo.size[0] / r)
-    size_cover = int(2 * MASK_R + 10)
-    size = max(size_cover, min(size_art, int(CANVAS * 0.78)))
-    size = min(size, CANVAS)
-    art = logo.resize((size, size), Image.LANCZOS)
-    canvas = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    off = (CANVAS - size) // 2
-    canvas.alpha_composite(art, (off, off))
-    return canvas
+def ray_points(cx, cy, angle, r1, r2, w1, w2):
+    ux, uy = math.cos(angle), math.sin(angle)
+    px, py = -uy, ux
+    return [
+        (cx + ux * r1 + px * w1, cy + uy * r1 + py * w1),
+        (cx + ux * r2 + px * w2, cy + uy * r2 + py * w2),
+        (cx + ux * r2 - px * w2, cy + uy * r2 - py * w2),
+        (cx + ux * r1 - px * w1, cy + uy * r1 - py * w1),
+    ]
 
 
-def splash_logo(size=768):
-    src = load_logo().resize((size, size), Image.LANCZOS)
-    return src.filter(ImageFilter.UnsharpMask(radius=size / 256.0 * 2.0,
-                                              percent=120,
-                                              threshold=1))
+def draw_sun(d, cx, cy, core, r1, r2, rays=12, color="#FFB13C"):
+    col = rgb(color)
+    for i in range(rays):
+        a = i * 2 * math.pi / rays
+        d.polygon(ray_points(cx, cy, a, r1, r2, core * 0.11, core * 0.045), fill=col)
+    outer, inner = rgb("#FF8A3D"), rgb("#FFE9A8")
+    r = int(core)
+    while r > 0:
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=mix(inner, outer, r / float(core)))
+        r -= 1
+    # small glossy highlight
+    h = core * 0.42
+    d.ellipse((cx - core * 0.45, cy - core * 0.52,
+               cx - core * 0.45 + h, cy - core * 0.52 + h),
+              fill=(255, 247, 214))
 
 
-def put(path, image):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    image.save(path, optimize=True)
-    print("   wrote", os.path.relpath(path, BASE))
+def draw_panel(d, cx, cy, w, h):
+    skew = h * 0.22
+    pts = [
+        (cx - w / 2 + skew, cy - h / 2),
+        (cx + w / 2 + skew, cy - h / 2),
+        (cx + w / 2 - skew, cy + h / 2),
+        (cx - w / 2 - skew, cy + h / 2),
+    ]
+    d.polygon(pts, fill=rgb("#1B5A8C"))
+    line = rgb("#7BB4DC")
+    width = max(1, int(h * 0.045))
+    for i in (1, 2):
+        x = cx - w / 2 + i * w / 3
+        d.line((x + skew, cy - h / 2, x - skew, cy + h / 2), fill=line, width=width)
+    d.line((cx - w / 2 + skew * 0.34, cy, cx + w / 2 - skew * 0.34, cy),
+           fill=line, width=width)
+    d.line(pts + [pts[0]], fill=rgb("#FFC93C"), width=max(1, int(h * 0.06)))
 
 
-os.makedirs(os.path.dirname(LOGO), exist_ok=True)
-print("[icons] drawing project favicon artwork")
-print("[icons] reading", os.path.relpath(LOGO, BASE))
-logo = load_logo()
+def with_shadow(base, body_fn, blur, offset):
+    hi = base.width
+    shadow = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    body_fn(ImageDraw.Draw(shadow), shadow=True)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(hi * blur))
+    shadow = ImageChops.offset(shadow, 0, int(hi * offset))
+    return Image.alpha_composite(base, shadow)
+
+
+def body(d, hi, shadow=False):
+    cx, cy = hi * 0.5, hi * 0.40
+    core, r1, r2 = hi * 0.145, hi * 0.205, hi * 0.30
+    panel_y, panel_w, panel_h = hi * 0.77, hi * 0.42, hi * 0.145
+    if shadow:
+        draw_sun(d, cx, cy, core, r1, r2, color="#000000")
+        draw_panel(d, hi * 0.5, panel_y, panel_w, panel_h)
+        return
+    draw_sun(d, cx, cy, core, r1, r2)
+    draw_panel(d, hi * 0.5, panel_y, panel_w, panel_h)
+
+
+def legacy_icon(size):
+    hi = size * SUPER
+    img = gradient(hi, "#103C66", "#041324", diagonal=True).convert("RGBA")
+
+    glow = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    cx, cy = hi * 0.5, hi * 0.40
+    g = hi * 0.30
+    gd.ellipse((cx - g, cy - g, cx + g, cy + g), fill=(255, 201, 60, 40))
+    glow = glow.filter(ImageFilter.GaussianBlur(hi * 0.055))
+    img = Image.alpha_composite(img, glow)
+
+    img = with_shadow(img, lambda d, shadow: body(d, hi, shadow), 0.014, 0.014)
+    d = ImageDraw.Draw(img)
+    body(d, hi)
+
+    # subtle inner rim
+    d.rounded_rectangle((hi * 0.012, hi * 0.012, hi * 0.988, hi * 0.988),
+                        radius=hi * 0.16, outline=(70, 130, 180, 90),
+                        width=max(1, int(hi * 0.008)))
+    return img.resize((size, size), Image.LANCZOS).convert("RGB")
+
+
+def splash_logo(size=512):
+    hi = size * SUPER
+    img = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    cx, cy = hi * 0.5, hi * 0.38
+    g = hi * 0.36
+    gd.ellipse((cx - g, cy - g, cx + g, cy + g), fill=(255, 201, 60, 26))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(hi * 0.05)))
+
+    def logo_body(d, shadow=False):
+        draw_sun(d, hi * 0.5, hi * 0.38, hi * 0.16, hi * 0.225, hi * 0.33,
+                 color="#000000" if shadow else "#FFB13C")
+        draw_panel(d, hi * 0.5, hi * 0.76, hi * 0.44, hi * 0.15)
+
+    img = with_shadow(img, lambda d, shadow: logo_body(d, shadow), 0.016, 0.018)
+    logo_body(ImageDraw.Draw(img))
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def adaptive_foreground(size=432):
+    hi = size * SUPER
+    img = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_sun(d, hi * 0.5, hi * 0.455, hi * 0.135, hi * 0.19, hi * 0.255)
+    draw_panel(d, hi * 0.5, hi * 0.70, hi * 0.34, hi * 0.11)
+    return img.resize((size, size), Image.LANCZOS)
+
 
 for folder, px in [
     ("mipmap-mdpi", 48),
@@ -118,11 +157,11 @@ for folder, px in [
     ("mipmap-xxhdpi", 144),
     ("mipmap-xxxhdpi", 192),
 ]:
-    put(os.path.join(RES, folder, "ic_launcher.png"),
-        logo.resize((px, px), Image.LANCZOS))
+    path = os.path.join(RES, folder, "ic_launcher.png")
+    legacy_icon(px).save(path, optimize=True)
+    print("wrote", path)
 
-put(os.path.join(RES, "drawable-xxxhdpi", "ic_launcher_foreground.png"),
-    adaptive_foreground())
-put(os.path.join(RES, "drawable-xxhdpi", "splash_logo.png"),
-    splash_logo())
-print("[icons] done")
+splash_logo().save(os.path.join(RES, "drawable", "splash_logo.png"), optimize=True)
+adaptive_foreground().save(os.path.join(RES, "drawable", "ic_launcher_foreground.png"),
+                           optimize=True)
+print("wrote splash_logo.png and ic_launcher_foreground.png")
