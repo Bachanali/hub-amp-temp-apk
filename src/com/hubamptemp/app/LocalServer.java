@@ -152,26 +152,25 @@ public final class LocalServer {
                 return;
             }
 
-            if (readOnly) {
-                // Dashboard drill-downs use query params: /?unit_id=1&department_id=2...
-                String drill = "/".equals(req.path) ? drillPage(req.query) : null;
-                if (drill != null) {
-                    if (serveAsset(drill, req, out)) return;
-                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
-                String detail = detailPage(req.path);
-                if (detail != null) {
-                    if (serveAsset(detail, req, out)) return;
-                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
-                String page = PAGE_ROUTES.get(req.path);
-                if (page != null) {
-                    if (serveAsset(page, req, out)) return;
-                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
+            // The shell fetches live page data from the server through /__page.
+            if (readOnly && req.path.startsWith("/__page")) {
+                Request live = new Request();
+                live.method = req.method;
+                String real = req.path.substring("/__page".length());
+                live.path = real.isEmpty() ? "/" : real;
+                live.query = req.query;
+                live.headers.putAll(req.headers);
+                live.body = req.body;
+                proxy(live, out);
+                return;
+            }
+
+            // Only a tiny local shell is bundled. Every app page renders that shell,
+            // then fills itself with live data fetched from the server.
+            if (readOnly && isPagePath(req.path)) {
+                if (serveAsset("shell.html", req, out)) return;
+                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                return;
             }
 
             // Data, exports, login POST and every other write endpoint: live server.
@@ -182,6 +181,21 @@ public final class LocalServer {
     }
 
     // ---------------------------------------------------------------- static assets
+    /** Any HTML page path gets the local shell; data/API/export paths are proxied. */
+    private static boolean isPagePath(String path) {
+        if (path == null || path.isEmpty()) return false;
+        String p = path.toLowerCase(Locale.US);
+        if (p.startsWith("/api/") || p.startsWith("/__page")
+                || p.startsWith("/static/") || p.startsWith("/css/")
+                || p.startsWith("/js/") || p.startsWith("/fonts/") || p.startsWith("/img/")) {
+            return false;
+        }
+        if (p.contains("export") || p.contains("download") || p.contains("xlsx")
+                || p.contains("csv") || p.contains("generate")) return false;
+        String last = p.substring(p.lastIndexOf('/') + 1);
+        return !last.contains(".");
+    }
+
     /** Resolve /?unit_id=...&department_id=...&machine_id=... to a bundled page. */
     private static String drillPage(String query) {
         if (query == null || query.isEmpty()) return null;
