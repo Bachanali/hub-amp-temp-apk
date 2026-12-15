@@ -1,6 +1,6 @@
 {
-  "versionCode": 72,
-  "versionName": "7.2",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=7.2",
-  "notes": "Refreshed local pages from updated GitHub project with full data (1665 devices)"
+  "versionCode": 73,
+  "versionName": "7.3",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=7.3",
+  "notes": "Keep sidebar/navigation visible so all local pages are reachable"
 }

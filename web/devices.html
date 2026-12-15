@@ -14,7 +14,7 @@
 <script>
 // Runs before the page paints: the sidebar is hidden on EVERY page load.
 // It only opens when the user clicks the arrow button.
-document.documentElement.classList.add('sidebar-hidden-init');
+document.documentElement.classList.remove('sidebar-hidden-init');
 </script>
 
 </head>
@@ -6031,7 +6031,7 @@ window.CascadeUtil = {
   function applyState(hidden) {
     if (hidden) {
       shell.classList.add('sidebar-hidden');
-      document.documentElement.classList.add('sidebar-hidden-init');
+      document.documentElement.classList.remove('sidebar-hidden-init');
       toggleIcon.className = 'bi bi-chevron-right';
     } else {
       shell.classList.remove('sidebar-hidden');

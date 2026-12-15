@@ -244,6 +244,16 @@ public class MainActivity extends Activity {
                     window.addEventListener('resize', position);
                   }
                 } catch (e) {}
+
+                // Local pages hide the sidebar by default. Keep navigation visible.
+                function openSidebar() {
+                  try { localStorage.setItem('vfdMonitorSidebarHidden', 'false'); } catch (e) {}
+                  try { document.documentElement.classList.remove('sidebar-hidden-init'); } catch (e) {}
+                  var sh = document.getElementById('appShell');
+                  if (sh) sh.classList.remove('sidebar-hidden');
+                }
+                openSidebar();
+                setTimeout(openSidebar, 300);
               } catch (e) {}
             })();
             """;
