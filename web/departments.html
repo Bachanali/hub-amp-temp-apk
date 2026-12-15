@@ -31,7 +31,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
         
       </div>
       <div>
-        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
         <div class="brand-subtitle">Monitoring System</div>
       </div>
     </div>
@@ -95,7 +95,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
   <main class="main-content" id="mainContent">
     <div class="topbar d-lg-none">
-      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
     </div>
 
     <div class="content-inner">
@@ -121,15 +121,916 @@ document.documentElement.classList.add('sidebar-hidden-init');
     <select name="unit_id" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
       <option value="">All Units</option>
       
+      <option value="1" >45Mtr</option>
+      
+      <option value="2" >D12 Phase-II</option>
+      
+      <option value="3" >D12 Phase-III</option>
+      
     </select>
   </form>
 </div>
 
 
-<div class="empty-state">
-  <i class="bi bi-diagram-3-fill"></i>
-  No departments found.
-  <div class="mt-2"><a href="/departments/add" class="btn btn-sm btn-primary">Add a Department</a></div>
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Unit</th>
+        <th>Machines</th>
+        <th>Order</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="fw-semibold">Autocone 21C</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=1" class="badge-soft badge-blue text-decoration-none">4</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/1/move/up">
+              <button type="submit" class="reorder-btn" disabled title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/1/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/1/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/1/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Ring</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=2" class="badge-soft badge-blue text-decoration-none">14</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/2/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/2/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/2/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/2/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=3" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/3/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/3/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/3/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/3/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Finisher</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=4" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/4/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/4/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/4/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/4/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Breaker</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=5" class="badge-soft badge-blue text-decoration-none">5</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/5/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/5/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/5/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/5/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Comber</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=6" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/6/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/6/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/6/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/6/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=7" class="badge-soft badge-blue text-decoration-none">10</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/7/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/7/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/7/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/7/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Blowroom</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=8" class="badge-soft badge-blue text-decoration-none">10</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/8/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/8/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/8/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/8/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Ring</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=9" class="badge-soft badge-blue text-decoration-none">14</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/9/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/9/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/9/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/9/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=10" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/10/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/10/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/10/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/10/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Finisher</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=11" class="badge-soft badge-blue text-decoration-none">3</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/11/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/11/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/11/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/11/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Breaker</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=12" class="badge-soft badge-blue text-decoration-none">3</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/12/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/12/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/12/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/12/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Comber</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=13" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/13/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/13/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/13/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/13/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=14" class="badge-soft badge-blue text-decoration-none">10</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/14/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/14/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/14/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/14/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Blowroom</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=15" class="badge-soft badge-blue text-decoration-none">8</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/15/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/15/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/15/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/15/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Autocone 21C AC-Plant</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=16" class="badge-soft badge-blue text-decoration-none">1</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/16/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/16/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/16/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/16/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Ring AC-Plant</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=17" class="badge-soft badge-blue text-decoration-none">4</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/17/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/17/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/17/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/17/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex AC-Plant</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=18" class="badge-soft badge-blue text-decoration-none">2</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/18/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/18/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/18/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/18/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding AC-Plant</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=19" class="badge-soft badge-blue text-decoration-none">1</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/19/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/19/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/19/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/19/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">RBT</td>
+        <td class="text-muted">45Mtr</td>
+        <td><a href="/machines?department_id=40" class="badge-soft badge-blue text-decoration-none">1</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/40/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/40/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/40/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/40/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Ring AC-Plant</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=23" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/23/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/23/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/23/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/23/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex AC-Plant</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=24" class="badge-soft badge-blue text-decoration-none">2</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/24/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/24/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/24/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/24/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding AC-Plant</td>
+        <td class="text-muted">D12 Phase-II</td>
+        <td><a href="/machines?department_id=25" class="badge-soft badge-blue text-decoration-none">2</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/25/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/25/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/25/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/25/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Autocone Q-PRO</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=29" class="badge-soft badge-blue text-decoration-none">14</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/29/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/29/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/29/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/29/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Ring</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=31" class="badge-soft badge-blue text-decoration-none">7</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/31/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/31/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/31/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/31/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=32" class="badge-soft badge-blue text-decoration-none">4</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/32/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/32/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/32/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/32/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Finisher</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=34" class="badge-soft badge-blue text-decoration-none">5</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/34/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/34/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/34/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/34/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Drawing Breaker</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=35" class="badge-soft badge-blue text-decoration-none">5</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/35/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/35/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/35/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/35/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Comber</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=39" class="badge-soft badge-blue text-decoration-none">6</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/39/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/39/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/39/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/39/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=36" class="badge-soft badge-blue text-decoration-none">10</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/36/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/36/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/36/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/36/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Blowroom</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=37" class="badge-soft badge-blue text-decoration-none">8</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/37/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/37/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/37/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/37/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Autocone Q-PRO AC-Plant</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=30" class="badge-soft badge-blue text-decoration-none">4</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/30/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/30/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/30/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/30/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Simplex AC-Plant</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=33" class="badge-soft badge-blue text-decoration-none">1</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/33/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/33/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/33/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/33/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Carding AC-Plant</td>
+        <td class="text-muted">D12 Phase-III</td>
+        <td><a href="/machines?department_id=38" class="badge-soft badge-blue text-decoration-none">1</a></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/departments/38/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/departments/38/move/down">
+              <button type="submit" class="reorder-btn" disabled title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/departments/38/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/departments/38/delete" class="d-inline" onsubmit="return confirm('Delete this department and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+        
+      </tr>
+      
+    </tbody>
+  </table>
 </div>
 
 

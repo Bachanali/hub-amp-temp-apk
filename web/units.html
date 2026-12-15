@@ -31,7 +31,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
         
       </div>
       <div>
-        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
         <div class="brand-subtitle">Monitoring System</div>
       </div>
     </div>
@@ -95,7 +95,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
   <main class="main-content" id="mainContent">
     <div class="topbar d-lg-none">
-      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
     </div>
 
     <div class="content-inner">
@@ -116,10 +116,112 @@ document.documentElement.classList.add('sidebar-hidden-init');
 </div>
 
 
-<div class="empty-state">
-  <i class="bi bi-building"></i>
-  No units added yet.
-  <div class="mt-2"><a href="/units/add" class="btn btn-sm btn-primary">Add your first Unit</a></div>
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Departments</th>
+        <th>Devices</th>
+        <th>Order</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+      <tr>
+        <td class="fw-semibold">45Mtr</td>
+        <td class="text-muted">Hub</td>
+        <td><a href="/departments?unit_id=1" class="badge-soft badge-blue text-decoration-none">13</a></td>
+        <td><span class="badge-soft badge-gray">527</span></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/units/1/move/up">
+              <button type="submit" class="reorder-btn" disabled title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/units/1/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/units/1/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          
+          <form method="POST" action="/units/1/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+          
+        </td>
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="fw-semibold">D12 Phase-II</td>
+        <td class="text-muted">Hub</td>
+        <td><a href="/departments?unit_id=2" class="badge-soft badge-blue text-decoration-none">10</a></td>
+        <td><span class="badge-soft badge-gray">622</span></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/units/2/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/units/2/move/down">
+              <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/units/2/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          
+          <form method="POST" action="/units/2/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+          
+        </td>
+        
+      </tr>
+      
+      
+      <tr>
+        <td class="fw-semibold">D12 Phase-III</td>
+        <td class="text-muted">Hub</td>
+        <td><a href="/departments?unit_id=3" class="badge-soft badge-blue text-decoration-none">11</a></td>
+        <td><span class="badge-soft badge-gray">516</span></td>
+        
+        <td>
+          <div class="reorder-controls">
+            <form method="POST" action="/units/3/move/up">
+              <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-up"></i></button>
+            </form>
+            <form method="POST" action="/units/3/move/down">
+              <button type="submit" class="reorder-btn" disabled title="Move down"><i class="bi bi-chevron-down"></i></button>
+            </form>
+          </div>
+        </td>
+        
+        
+        <td class="text-end">
+          <a href="/units/3/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          
+          <form method="POST" action="/units/3/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+          
+        </td>
+        
+      </tr>
+      
+    </tbody>
+  </table>
 </div>
 
 

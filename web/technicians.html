@@ -31,7 +31,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
         
       </div>
       <div>
-        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
         <div class="brand-subtitle">Monitoring System</div>
       </div>
     </div>
@@ -95,7 +95,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
   <main class="main-content" id="mainContent">
     <div class="topbar d-lg-none">
-      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
     </div>
 
     <div class="content-inner">
@@ -114,10 +114,187 @@ document.documentElement.classList.add('sidebar-hidden-init');
 </div>
 
 
-<div class="empty-state">
-  <i class="bi bi-person-badge"></i>
-  No technicians added yet.
-  <div class="mt-2"><a href="/technicians/add" class="btn btn-sm btn-primary">Add your first Technician</a></div>
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="fw-semibold">Abdul Rauf</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/4/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/4/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Afaq Ahmed</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/3/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/3/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Bahadur</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/9/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/9/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Faisal Khan</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/10/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/10/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Hafiz ur Rehman</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/11/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/11/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Irfan</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/8/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/8/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Mudassir</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/5/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/5/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Muhammad Ammar</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/6/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/6/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Muhammad Idrees</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/7/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/7/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Muhammad Makki</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/1/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/1/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Muhammad Mazhar</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/2/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/2/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="fw-semibold">Nazik Hussain</td>
+        <td>
+          <span class="badge-soft badge-green">Active</span>
+          
+        </td>
+        <td class="text-end">
+          <a href="/technicians/12/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+          <form method="POST" action="/technicians/12/delete" class="d-inline" onsubmit="return confirm('Remove this technician? Their name will stay on past readings, but they will no longer show up when logging new ones.');">
+            <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
 </div>
 
 

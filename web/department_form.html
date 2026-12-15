@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1224">
-<title>Dashboard - Amp &amp; Temp Monitor</title>
+<title>Add Department</title>
 <link rel="icon" type="image/png" href="/static/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,13 +31,13 @@ document.documentElement.classList.add('sidebar-hidden-init');
         
       </div>
       <div>
-        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
         <div class="brand-subtitle">Monitoring System</div>
       </div>
     </div>
 
     <nav class="sidebar-nav">
-      <a href="/" class="nav-link active">
+      <a href="/" class="nav-link ">
         <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
       </a>
       <a href="/reports" class="nav-link ">
@@ -49,7 +49,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
       <a href="/units" class="nav-link ">
         <i class="bi bi-building"></i><span>Units</span>
       </a>
-      <a href="/departments" class="nav-link ">
+      <a href="/departments" class="nav-link active">
         <i class="bi bi-diagram-3-fill"></i><span>Departments</span>
       </a>
       <a href="/machines" class="nav-link ">
@@ -95,90 +95,50 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
   <main class="main-content" id="mainContent">
     <div class="topbar d-lg-none">
-      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
     </div>
 
     <div class="content-inner">
       
         
-          
-            <div class="alert alert-warning alert-dismissible fade show" role="alert">
-              Please add a Unit first.
-              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-          
-        
       
 
       
 
-<div class="kpi-strip">
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-blue"><i class="bi bi-building"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Units</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-blue"><i class="bi bi-diagram-3-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Departments</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-blue"><i class="bi bi-gear-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Machines</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-blue"><i class="bi bi-lightning-charge-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">VFDs &amp; Motors</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-green"><i class="bi bi-check-circle-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Logged - December 2026</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-amber"><i class="bi bi-hourglass-split"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Pending This Month</div></div>
-  </div>
-  <div class="kpi-mini">
-    <div class="kpi-mini-icon icon-red"><i class="bi bi-exclamation-triangle-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Active Alerts</div></div>
-  </div>
+<div class="form-breadcrumb">
+  <a href="/departments"><i class="bi bi-arrow-left"></i> Departments</a> / Add New
 </div>
-
-<hr class="my-4" style="border-color: var(--border);">
-
-<div class="explore-breadcrumb">
-  <a href="/" class="active"><i class="bi bi-house-door-fill"></i> All Units</a>
-  
-  
-  
-</div>
-
-
-
-<div class="page-header">
+<div class="form-page-header">
+  <div class="form-page-icon"><i class="bi bi-diagram-3-fill"></i></div>
   <div>
-    <h1 class="page-title page-title-sm">
-      Browse by Unit
-      
-    </h1>
-    <div class="page-subtitle">
-      Select a unit to drill down into its departments, machines and devices
-      
-    </div>
+    <h1 class="page-title mb-0">Add Department</h1>
+    <div class="page-subtitle">Belongs to a Unit</div>
   </div>
 </div>
 
-
-
-
-<div class="empty-state">
-  
-    <i class="bi bi-building"></i> No units added yet.
-    <div class="mt-2"><a href="/units/add" class="btn btn-sm btn-primary">Add your first Unit</a></div>
-  
+<div class="form-card">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Department Name <span class="required-mark">*</span></label>
+      <input type="text" name="name" class="form-control" value="" placeholder="e.g. Spinning" required autofocus>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Unit <span class="required-mark">*</span></label>
+      <select name="unit_id" class="form-select" required>
+        <option value="">-- Select Unit --</option>
+        
+        <option value="1" >45Mtr</option>
+        
+        <option value="2" >D12 Phase-II</option>
+        
+        <option value="3" >D12 Phase-III</option>
+        
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Save Department</button>
+    <a href="/departments" class="btn btn-outline-secondary px-4">Cancel</a>
+  </form>
 </div>
-
-
-
 
 
     </div>
@@ -260,8 +220,6 @@ window.CascadeUtil = {
   });
 })();
 </script>
-
-
 
 
 </body>

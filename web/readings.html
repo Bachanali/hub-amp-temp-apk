@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1224">
-<title>Dashboard - Amp &amp; Temp Monitor</title>
+<title>Dashboard - Hub Amp &amp; Temp</title>
 <link rel="icon" type="image/png" href="/static/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
         
       </div>
       <div>
-        <div class="brand-title">Amp &amp; Temp Monitor</div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
         <div class="brand-subtitle">Monitoring System</div>
       </div>
     </div>
@@ -95,7 +95,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
   <main class="main-content" id="mainContent">
     <div class="topbar d-lg-none">
-      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Amp &amp; Temp Monitor</span>
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
     </div>
 
     <div class="content-inner">
@@ -108,19 +108,19 @@ document.documentElement.classList.add('sidebar-hidden-init');
 <div class="kpi-strip">
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-blue"><i class="bi bi-building"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Units</div></div>
+    <div><div class="kpi-mini-value">3</div><div class="kpi-mini-label">Units</div></div>
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-blue"><i class="bi bi-diagram-3-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Departments</div></div>
+    <div><div class="kpi-mini-value">34</div><div class="kpi-mini-label">Departments</div></div>
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-blue"><i class="bi bi-gear-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Machines</div></div>
+    <div><div class="kpi-mini-value">195</div><div class="kpi-mini-label">Machines</div></div>
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-blue"><i class="bi bi-lightning-charge-fill"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">VFDs &amp; Motors</div></div>
+    <div><div class="kpi-mini-value">1665</div><div class="kpi-mini-label">VFDs &amp; Motors</div></div>
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-green"><i class="bi bi-check-circle-fill"></i></div>
@@ -128,7 +128,7 @@ document.documentElement.classList.add('sidebar-hidden-init');
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-amber"><i class="bi bi-hourglass-split"></i></div>
-    <div><div class="kpi-mini-value">0</div><div class="kpi-mini-label">Pending This Month</div></div>
+    <div><div class="kpi-mini-value">1665</div><div class="kpi-mini-label">Pending This Month</div></div>
   </div>
   <div class="kpi-mini">
     <div class="kpi-mini-icon icon-red"><i class="bi bi-exclamation-triangle-fill"></i></div>
@@ -163,11 +163,145 @@ document.documentElement.classList.add('sidebar-hidden-init');
 
 
 
-<div class="empty-state">
+<div class="explore-grid explore-grid-lg">
+
   
-    <i class="bi bi-building"></i> No units added yet.
-    <div class="mt-2"><a href="/units/add" class="btn btn-sm btn-primary">Add your first Unit</a></div>
+    
+    
+    
+    <div class="explore-card explore-card-lg">
+      <a href="/?unit_id=1" class="explore-card-link-wrap">
+        <div class="explore-card-top">
+          <div class="explore-card-icon icon-blue">
+            <i class="bi bi-building"></i>
+            
+          </div>
+          <div class="explore-card-body">
+            <div class="explore-card-title">45Mtr</div>
+            <div class="explore-card-meta">Hub</div>
+            <div class="explore-card-badges">
+              <span class="badge-soft badge-blue">13 Depts</span>
+              <span class="badge-soft badge-gray">527 Devices</span>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right explore-card-arrow"></i>
+        </div>
+        <div class="explore-progress">
+          <div class="explore-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="explore-card-stats">
+          <div class="explore-stat"><div class="explore-stat-value">527</div><div class="explore-stat-label">Total</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-done">0</div><div class="explore-stat-label">Done</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-pending">527</div><div class="explore-stat-label">Pending</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
+        </div>
+      </a>
+      
+      <div class="card-reorder-row">
+        <span class="card-reorder-label">Reorder</span>
+        <div class="reorder-controls">
+          <form method="POST" action="/units/1/move/up">
+            <button type="submit" class="reorder-btn" disabled title="Move up"><i class="bi bi-chevron-left"></i></button>
+          </form>
+          <form method="POST" action="/units/1/move/down">
+            <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-right"></i></button>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+    
+    
+    
+    <div class="explore-card explore-card-lg">
+      <a href="/?unit_id=2" class="explore-card-link-wrap">
+        <div class="explore-card-top">
+          <div class="explore-card-icon icon-blue">
+            <i class="bi bi-building"></i>
+            
+          </div>
+          <div class="explore-card-body">
+            <div class="explore-card-title">D12 Phase-II</div>
+            <div class="explore-card-meta">Hub</div>
+            <div class="explore-card-badges">
+              <span class="badge-soft badge-blue">10 Depts</span>
+              <span class="badge-soft badge-gray">622 Devices</span>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right explore-card-arrow"></i>
+        </div>
+        <div class="explore-progress">
+          <div class="explore-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="explore-card-stats">
+          <div class="explore-stat"><div class="explore-stat-value">622</div><div class="explore-stat-label">Total</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-done">0</div><div class="explore-stat-label">Done</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-pending">622</div><div class="explore-stat-label">Pending</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
+        </div>
+      </a>
+      
+      <div class="card-reorder-row">
+        <span class="card-reorder-label">Reorder</span>
+        <div class="reorder-controls">
+          <form method="POST" action="/units/2/move/up">
+            <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-left"></i></button>
+          </form>
+          <form method="POST" action="/units/2/move/down">
+            <button type="submit" class="reorder-btn"  title="Move down"><i class="bi bi-chevron-right"></i></button>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+    
+    
+    
+    <div class="explore-card explore-card-lg">
+      <a href="/?unit_id=3" class="explore-card-link-wrap">
+        <div class="explore-card-top">
+          <div class="explore-card-icon icon-blue">
+            <i class="bi bi-building"></i>
+            
+          </div>
+          <div class="explore-card-body">
+            <div class="explore-card-title">D12 Phase-III</div>
+            <div class="explore-card-meta">Hub</div>
+            <div class="explore-card-badges">
+              <span class="badge-soft badge-blue">11 Depts</span>
+              <span class="badge-soft badge-gray">516 Devices</span>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right explore-card-arrow"></i>
+        </div>
+        <div class="explore-progress">
+          <div class="explore-progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="explore-card-stats">
+          <div class="explore-stat"><div class="explore-stat-value">516</div><div class="explore-stat-label">Total</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-done">0</div><div class="explore-stat-label">Done</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-pending">516</div><div class="explore-stat-label">Pending</div></div>
+          <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
+        </div>
+      </a>
+      
+      <div class="card-reorder-row">
+        <span class="card-reorder-label">Reorder</span>
+        <div class="reorder-controls">
+          <form method="POST" action="/units/3/move/up">
+            <button type="submit" class="reorder-btn"  title="Move up"><i class="bi bi-chevron-left"></i></button>
+          </form>
+          <form method="POST" action="/units/3/move/down">
+            <button type="submit" class="reorder-btn" disabled title="Move down"><i class="bi bi-chevron-right"></i></button>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+    
+
   
+
 </div>
 
 
