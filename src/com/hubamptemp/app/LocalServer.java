@@ -4,6 +4,9 @@ import android.content.Context;
 import android.content.res.AssetManager;
 import android.util.Base64;
 import android.util.Log;
+import android.webkit.CookieManager;
+
+import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -17,6 +20,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
 import java.net.URLDecoder;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,18 +58,27 @@ public final class LocalServer {
     private static final Map<String, String> PAGE_ROUTES = new HashMap<>();
 
     static {
-        String[] indexRoutes = {
-                "/", "/dashboard", "/dashboard2", "/plant-overview", "/departments",
-                "/alarms", "/setup", "/models", "/logging", "/reports",
-                "/connectivity", "/users"
-        };
+        String[] indexRoutes = {"/", "/dashboard"};
         for (String route : indexRoutes) PAGE_ROUTES.put(route, "index.html");
         PAGE_ROUTES.put("/login", "login.html");
-        PAGE_ROUTES.put("/weather", "weather.html");
-        PAGE_ROUTES.put("/department", "department.html");
-        PAGE_ROUTES.put("/inverter", "inverter.html");
-        PAGE_ROUTES.put("/report", "report.html");
-        PAGE_ROUTES.put("/data-editor", "data_editor.html");
+        PAGE_ROUTES.put("/units", "units.html");
+        PAGE_ROUTES.put("/units/add", "unit_form.html");
+        PAGE_ROUTES.put("/departments", "departments.html");
+        PAGE_ROUTES.put("/departments/add", "department_form.html");
+        PAGE_ROUTES.put("/machines", "machines.html");
+        PAGE_ROUTES.put("/machines/add", "machine_form.html");
+        PAGE_ROUTES.put("/devices", "devices.html");
+        PAGE_ROUTES.put("/devices/add", "device_form.html");
+        PAGE_ROUTES.put("/readings", "readings.html");
+        PAGE_ROUTES.put("/readings/add", "reading_form.html");
+        PAGE_ROUTES.put("/reports", "reports.html");
+        PAGE_ROUTES.put("/users", "users.html");
+        PAGE_ROUTES.put("/users/add", "user_form.html");
+        PAGE_ROUTES.put("/settings", "settings.html");
+        PAGE_ROUTES.put("/technicians", "technicians.html");
+        PAGE_ROUTES.put("/technicians/add", "technician_form.html");
+        PAGE_ROUTES.put("/templates", "templates.html");
+        PAGE_ROUTES.put("/templates/add", "template_form.html");
     }
 
     private final Context context;
@@ -124,33 +137,186 @@ public final class LocalServer {
             Request req = readRequest(in);
             if (req == null) return;
 
-            if (req.path.startsWith("/static/")) {
+            boolean readOnly = "GET".equals(req.method) || "HEAD".equals(req.method);
+
+            if (readOnly && req.path.startsWith("/static/")) {
                 if (serveAsset(req.path.substring(1), req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            String page = PAGE_ROUTES.get(req.path);
-            if (page != null) {
-                if (serveAsset(page, req, out)) return;
+            // /api/login → translate to the live server's form POST /login.
+            if ("/api/login".equals(req.path) && "POST".equals(req.method)) {
+                handleApiLogin(req, out);
+                return;
+            }
+
+            // /api/branding → return local defaults (no server call needed).
+            if ("/api/branding".equals(req.path) && readOnly) {
+                writeSimple(out, 200, "application/json; charset=utf-8",
+                        ("{\"name\":\"Hub Amp-Temp\",\"label\":\"Amp & Temperature Monitoring\",\"logo\":null}")
+                                .getBytes(StandardCharsets.UTF_8));
+                return;
+            }
+
+            // /api/page?route=X → fetch the real rendered page from the live server.
+            if ("/api/page".equals(req.path) && readOnly) {
+                handleApiPage(req, out);
+                return;
+            }
+
+            // ID detail pages use the generic shell; the route comes from the URL.
+            if (readOnly && isDetailPath(req.path)) {
+                if (serveAsset("detail.html", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            if ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path)) {
+            if (readOnly) {
+                String page = PAGE_ROUTES.get(req.path);
+                if (page != null) {
+                    if (serveAsset(page, req, out)) return;
+                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
+            }
+
+            if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
                 if (serveAsset("appicon.png", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            // Data, exports and any other dynamic endpoint: live server.
+            // Data, exports, login form POST and every other endpoint: live server.
             proxy(req, out);
         } catch (Exception e) {
             Log.w(TAG, "connection failed", e);
         }
     }
 
+    /** Translate /api/login (JSON) → /login (form POST) on the live server,
+     *  then relay the session cookie back as a JSON response. */
+    private void handleApiLogin(Request req, OutputStream out) {
+        HttpURLConnection conn = null;
+        try {
+            // Parse the JSON body the local page sent.
+            String body = req.body != null ? new String(req.body, StandardCharsets.UTF_8) : "{}";
+            JSONObject json = new JSONObject(body);
+            String username = json.optString("username", "");
+            String password = json.optString("password", "");
+            String formData = "username=" + URLEncoder.encode(username, "UTF-8")
+                    + "&password=" + URLEncoder.encode(password, "UTF-8");
+
+            conn = (HttpURLConnection) new URL(UPSTREAM + "/login").openConnection();
+            conn.setConnectTimeout(12000);
+            conn.setReadTimeout(15000);
+            conn.setInstanceFollowRedirects(false);
+            conn.setRequestMethod("POST");
+            conn.setDoOutput(true);
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            conn.setRequestProperty("User-Agent", "HubAmpTemp-App");
+            String cookies = CookieManager.getInstance().getCookie(UPSTREAM);
+            if (cookies != null && !cookies.isEmpty()) {
+                conn.setRequestProperty("Cookie", cookies);
+            }
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(formData.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int code = conn.getResponseCode();
+            String setCookie = null;
+            for (Map.Entry<String, List<String>> h : conn.getHeaderFields().entrySet()) {
+                if (h.getKey() != null && h.getKey().equalsIgnoreCase("set-cookie")) {
+                    for (String v : h.getValue()) setCookie = v;
+                }
+            }
+
+            if (code == 302 && setCookie != null) {
+                // Success: store the session cookie and tell the page.
+                CookieManager cm = CookieManager.getInstance();
+                cm.setCookie("http://127.0.0.1", setCookie);
+                cm.flush();
+                writeSimple(out, 200, "application/json; charset=utf-8",
+                        ("{\"ok\":true,\"username\":" + JSONObject.quote(username) + "}")
+                                .getBytes(StandardCharsets.UTF_8));
+            } else if (code == 302) {
+                // Redirect but no cookie — treat as failure.
+                writeSimple(out, 401, "application/json; charset=utf-8",
+                        "{\"error\":\"Invalid username or password.\"}".getBytes(StandardCharsets.UTF_8));
+            } else {
+                // 200 = login page again (bad credentials) or server error.
+                writeSimple(out, 401, "application/json; charset=utf-8",
+                        "{\"error\":\"Invalid username or password.\"}".getBytes(StandardCharsets.UTF_8));
+            }
+        } catch (Exception e) {
+            try {
+                writeSimple(out, 503, "application/json; charset=utf-8",
+                        "{\"error\":\"server unreachable\"}".getBytes(StandardCharsets.UTF_8));
+            } catch (IOException ignored) {
+                // client gone
+            }
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    /** /api/page?route=X → fetch upstream route X and return the rendered HTML. */
+    private void handleApiPage(Request req, OutputStream out) throws IOException {
+        String route = null;
+        if (req.query != null) {
+            for (String pair : req.query.split("&")) {
+                int i = pair.indexOf('=');
+                if (i > 0 && "route".equals(pair.substring(0, i))) {
+                    try {
+                        route = URLDecoder.decode(pair.substring(i + 1).replace("+", "%2B"), "UTF-8");
+                    } catch (Exception ignored) {
+                        route = pair.substring(i + 1);
+                    }
+                }
+            }
+        }
+        if (route == null || !route.startsWith("/") || route.startsWith("//")) {
+            writeSimple(out, 400, "text/plain", "bad route".getBytes(StandardCharsets.UTF_8));
+            return;
+        }
+        // Build a proxy request for the real route.
+        Request live = new Request();
+        live.method = "GET";
+        live.path = route;
+        // Drop the route param from the query, keep the rest.
+        StringBuilder q = new StringBuilder();
+        if (req.query != null) {
+            for (String pair : req.query.split("&")) {
+                if (pair.startsWith("route=")) continue;
+                if (q.length() > 0) q.append('&');
+                q.append(pair);
+            }
+        }
+        live.query = q.toString();
+        live.headers.putAll(req.headers);
+        proxy(live, out);
+    }
+
     // ---------------------------------------------------------------- static assets
+
+    private static boolean isDetailPath(String path) {
+        if (path == null) return false;
+        String[] p = path.split("/");
+        if (p.length < 3 || !p[2].matches("\\d+")) return false;
+        switch (p[1]) {
+            case "units":
+            case "departments":
+            case "machines":
+            case "devices":
+            case "readings":
+            case "technicians":
+            case "templates":
+            case "users":
+                return true;
+            default:
+                return false;
+        }
+    }
 
     private boolean serveAsset(String assetPath, Request req, OutputStream out) throws IOException {
         if (assetPath.contains("..")) return false;

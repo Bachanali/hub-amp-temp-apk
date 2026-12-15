@@ -1,278 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/appicon">
-  <title>HUB Amp-Temp · Sign in</title>
-  <link rel="stylesheet" href="/static/vendor/tailwind.css?v=20260714a" />
-  <link rel="stylesheet" href="/static/vendor/fonts.css?v=20260714a" />
-  <style>
-    .hidden{display:none!important}
-    :root{
-      /* dark hero pane (left) */
-      --ink:#070d15; --ink-2:#0d1826; --ink-line:#1e3149;
-      --ink-text:#eef4fa; --ink-dim:#93a8bc; --ink-dim2:#5f7284;
-      /* light sign-in pane (right) */
-      --paper:#ffffff; --paper-line:#e0e6ec; --paper-field:#f8fafc;
-      --ink-on-paper:#10151c; --dim-on-paper:#5b6b7c; --label-on-paper:#5f7284;
-      --caption-on-paper:#657686; --placeholder-on-paper:#8695a4;
-      /* shared status colors (same vocabulary as the rest of the app) */
-      --ok:#22c55e; --warn:#f2b134;
-      /* brand accent (admin-configurable, wired below) */
-      --accent:#3b82f6; --accent-strong:#2f66c4; --accent-ink:#ffffff;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;font-family:'IBM Plex Sans',sans-serif;overflow:hidden}
-    .mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
-
-    main{height:100vh;display:grid;grid-template-columns:1.4fr 1fr;
-      box-shadow:inset 1px 0 0 var(--ink-line)}
-    @media (max-width:900px){
-      main{grid-template-columns:1fr}
-      .hero-pane{display:none}
-      body{background:var(--paper)}
-    }
-
-    /* ================= LEFT: hero / control-room pane ================= */
-    .hero-pane{position:relative;background:
-        radial-gradient(1100px 620px at 12% -8%, rgba(59,130,246,.12), transparent),
-        radial-gradient(800px 500px at 90% 100%, rgba(34,197,94,.06), transparent),
-        var(--ink);
-      color:var(--ink-text);display:flex;flex-direction:column;
-      padding:2.2rem 3rem;overflow:hidden}
-    .hero-pane::before{content:"";position:absolute;inset:0;pointer-events:none;
-      background-image:linear-gradient(var(--ink-line) 1px,transparent 1px),linear-gradient(90deg,var(--ink-line) 1px,transparent 1px);
-      background-size:42px 42px;opacity:.08;
-      mask-image:radial-gradient(circle at 20% 20%,#000,transparent 70%)}
-    .hero-pane::after{content:"";position:absolute;bottom:0;left:0;right:0;height:180px;
-      background:linear-gradient(to top, rgba(7,13,21,.6), transparent);pointer-events:none}
-
-    .hero-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between}
-    .brand-lockup{display:flex;align-items:center;gap:.7rem}
-    .logo{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:20px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-strong));flex:0 0 auto}
-    #brandNameSide{font-size:1.05rem;font-weight:700;line-height:1.1;color:var(--ink-text)}
-    #brandLabelSide{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-top:.2rem}
-    .clock-block{text-align:right}
-    #clockReadout{font-size:1.35rem;font-weight:600;letter-spacing:.02em;color:var(--ink-text)}
-    #dateReadout{font-size:.68rem;color:var(--ink-dim);margin-top:.15rem;letter-spacing:.03em}
-
-    .hero-mid{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;
-      max-width:640px}
-    .hero-mid h1{font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing:-.02em;
-      margin:0 0 .9rem;color:var(--ink-text)}
-    .hero-mid h1 em{font-style:normal;color:var(--accent);
-      text-shadow:0 0 20px color-mix(in srgb, var(--accent) 30%, transparent)}
-    .hero-mid p.lede{font-size:.98rem;line-height:1.55;color:var(--ink-dim);max-width:34rem;margin:0 0 1.8rem}
-
-    .feature-list{list-style:none;margin:0 0 1.9rem;padding:0;display:flex;flex-direction:column;gap:.6rem}
-    .feature-list li{display:flex;align-items:center;gap:.7rem;font-size:.87rem;color:var(--ink-text)}
-    .fi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;
-      flex:0 0 auto;background:var(--ink-2);border:1px solid var(--ink-line);
-      transition:background .15s, border-color .15s}
-    .feature-list li:hover .fi{background:color-mix(in srgb, var(--accent) 12%, var(--ink-2));
-      border-color:color-mix(in srgb, var(--accent) 30%, var(--ink-line))}
-
-    .gauge-row{display:flex;gap:1.9rem}
-    .gauge-cell{text-align:center}
-    .gauge-cell .val{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1rem;margin-top:.4rem}
-    .gauge-cell .lbl{font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-dim);margin-top:.15rem}
-
-    .hero-foot{position:relative;display:flex;align-items:center;justify-content:space-between;
-      padding-top:1.1rem;margin-top:1.6rem;border-top:1px solid var(--ink-line);
-      font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
-    .status-dot{width:7px;height:7px;border-radius:999px;background:var(--ok);display:inline-block;margin-right:.45rem}
-    .pulse{animation:pulse 2.2s infinite}
-    @keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){ .pulse{animation:none} }
-
-    /* ================= RIGHT: sign-in pane ================= */
-    .signin-pane{background:
-      radial-gradient(500px 400px at 50% 20%, color-mix(in srgb, var(--accent) 5%, transparent), transparent),
-      var(--paper);
-      display:flex;align-items:center;justify-content:center;
-      padding:2rem;overflow:auto}
-    .signin-box{width:320px;max-width:100%}
-    .accent-bar{width:36px;height:3px;border-radius:2px;margin-bottom:1.2rem;
-      background:linear-gradient(90deg,var(--accent),var(--accent-strong))}
-    .signin-box h2{margin:0 0 .35rem;font-size:1.5rem;font-weight:700;color:var(--ink-on-paper);letter-spacing:-.01em}
-    .signin-box .sub{margin:0 0 1.7rem;font-size:.86rem;line-height:1.5;color:var(--dim-on-paper)}
-
-    .field{margin-top:1.1rem}
-    .field label{display:block;font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
-      color:var(--label-on-paper);margin-bottom:.4rem}
-    .input-wrap{position:relative}
-    .input-wrap svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);
-      width:15px;height:15px;stroke:var(--dim-on-paper);fill:none;stroke-width:1.6;pointer-events:none}
-    input{width:100%;background:var(--paper-field);border:1px solid var(--paper-line);border-radius:8px;
-      padding:.68rem .8rem .68rem 2.35rem;color:var(--ink-on-paper);outline:none;font-size:.9rem;
-      font-family:'IBM Plex Sans',sans-serif;transition:border-color .15s,box-shadow .15s,background .15s}
-    input::placeholder{color:var(--placeholder-on-paper)}
-    input:focus{border-color:var(--accent);background:var(--paper);
-      box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
-
-    #btn{width:100%;margin-top:1.5rem;padding:.78rem;border:none;border-radius:8px;cursor:pointer;
-      font-weight:600;font-size:.9rem;letter-spacing:.01em;
-      background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:var(--accent-ink);
-      box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 30%, transparent);
-      transition:filter .15s,transform .08s,box-shadow .15s;font-family:'IBM Plex Sans',sans-serif}
-    #btn:hover{filter:brightness(1.08);box-shadow:0 6px 20px color-mix(in srgb, var(--accent) 38%, transparent)}
-    #btn:active{transform:translateY(1px)}
-    #btn:disabled{opacity:.55;cursor:not-allowed}
-    #btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-    .err{margin-top:.85rem;font-size:.8rem;color:#dc2626;min-height:1rem;text-align:center}
-    .caption{margin-top:1.4rem;font-size:.72rem;color:var(--caption-on-paper);text-align:center}
-  </style>
-  <link rel="stylesheet" href="/static/css/brand.css?v=20260902a" />
-  <style id="themeVars">:root{--accent:#0062ff;--accent-strong:#004cc7;--accent-ink:#ffffff}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<title>Hub Amp-Temp</title>
 </head>
 <body>
-  <main>
-    <!-- LEFT: hero / control-room pane -->
-    <div class="hero-pane">
-      <div class="hero-top">
-        <div class="brand-lockup">
-          <div class="logo" id="brandIcon" style="overflow:hidden">☀</div>
-          <div>
-            <div id="brandNameSide">HUB Amp-Temp</div>
-            <div id="brandLabelSide">Plant Monitoring</div>
-          </div>
-        </div>
-        <div class="clock-block">
-          <div id="clockReadout" class="mono">--:--:--</div>
-          <div id="dateReadout"></div>
-        </div>
-      </div>
-
-      <div class="hero-mid">
-        <h1>Real-time amptemp monitoring,<br><em>unified.</em></h1>
-        <p class="lede">Live inverter output, department-level generation, and automated
-          reporting — all in one control room view.</p>
-
-        <ul class="feature-list">
-          <li><span class="fi">⚡</span> Live data from every connected inverter</li>
-          <li><span class="fi">▤</span> Department &amp; plant-wide generation analytics</li>
-          <li><span class="fi">🔔</span> Automated email reports</li>
-          <li><span class="fi">🔒</span> Secure, role-based access control</li>
-        </ul>
-
-        <div class="gauge-row">
-          <div class="gauge-cell">
-            <svg width="72" height="68" viewBox="0 0 72 68">
-              <path d="M19.0,57.0 A24,24 0 1 1 53.0,57.0" fill="none" stroke="var(--ink-line)" stroke-width="5" stroke-linecap="round"/>
-              <path d="M19.0,57.0 A24,24 0 0 1 48.9,19.7" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
-              <line x1="36" y1="40" x2="45.6" y2="24.8" stroke="var(--ink-text)" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="36" cy="40" r="3" fill="var(--ink-text)"/>
-            </svg>
-            <div class="val" style="color:var(--accent)">842 kW</div>
-            <div class="lbl">Active power</div>
-          </div>
-          <div class="gauge-cell">
-            <svg width="72" height="68" viewBox="0 0 72 68">
-              <path d="M19.0,57.0 A24,24 0 1 1 53.0,57.0" fill="none" stroke="var(--ink-line)" stroke-width="5" stroke-linecap="round"/>
-              <path d="M19.0,57.0 A24,24 0 1 1 58.8,47.4" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-              <line x1="36" y1="40" x2="53.1" y2="45.6" stroke="var(--ink-text)" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="36" cy="40" r="3" fill="var(--ink-text)"/>
-            </svg>
-            <div class="val" style="color:#22c55e">96.4%</div>
-            <div class="lbl">Efficiency</div>
-          </div>
-          <div class="gauge-cell">
-            <svg width="72" height="68" viewBox="0 0 72 68">
-              <path d="M19.0,57.0 A24,24 0 1 1 53.0,57.0" fill="none" stroke="var(--ink-line)" stroke-width="5" stroke-linecap="round"/>
-              <path d="M19.0,57.0 A24,24 0 0 1 31.5,16.4" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-              <line x1="36" y1="40" x2="32.6" y2="22.3" stroke="var(--ink-text)" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="36" cy="40" r="3" fill="var(--ink-text)"/>
-            </svg>
-            <div class="val" style="color:#38bdf8">2,140 kWh</div>
-            <div class="lbl">Today's yield</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-foot">
-        <span><span class="status-dot pulse"></span>System online</span>
-        <span>Secure local connection</span>
-      </div>
-    </div>
-
-    <!-- RIGHT: sign-in pane -->
-    <div class="signin-pane">
-      <form class="signin-box" id="loginForm" autocomplete="on">
-        <div class="accent-bar"></div>
-        <h2>Sign in</h2>
-        <p class="sub">Enter your credentials to access the dashboard.</p>
-
-        <div class="field">
-          <label for="u">Username</label>
-          <div class="input-wrap">
-            <svg viewBox="0 0 20 20"><circle cx="10" cy="6.8" r="3.2"/><path d="M3.5,17 a6.5,6.2 0 0 1 13,0"/></svg>
-            <input id="u" name="username" autofocus autocomplete="username" placeholder="Enter your username" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="p">Password</label>
-          <div class="input-wrap">
-            <svg viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8.5" rx="1.6"/><path d="M6.5,9 V6 a3.5,3.5 0 0 1 7,0 v3"/></svg>
-            <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" />
-          </div>
-        </div>
-
-        <button id="btn" type="submit">Sign in →</button>
-        <div class="err" id="err"></div>
-        <div class="caption" id="caption">HUB Amp-Temp · Authorized personnel only</div>
-      </form>
-    </div>
-  </main>
-
-  <script>
-    const form = document.getElementById("loginForm");
-    const btn = document.getElementById("btn");
-    const err = document.getElementById("err");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      err.textContent = "";
-      btn.disabled = true; btn.textContent = "Signing in…";
-      try {
-        const r = await fetch("/api/login", {
-          method: "POST", headers: {"Content-Type":"application/json"},
-          body: JSON.stringify({ username: document.getElementById("u").value, password: document.getElementById("p").value })
-        });
-        const d = await r.json();
-        if (!r.ok) { err.textContent = d.error || "Login failed"; btn.disabled=false; btn.textContent="Sign in →"; return; }
-        window.location.href = "/";
-      } catch (ex) {
-        err.textContent = "Network error"; btn.disabled=false; btn.textContent="Sign in →";
-      }
+<div id="boot" style="min-height:100vh;background:#06131F;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter,Arial,sans-serif;font-size:15px">Loading…</div>
+<script>
+(function () {
+  var route = '/login';
+  if (route === 'AUTO') route = location.pathname + location.search;
+  var key = 'amp_page_' + route;
+  fetch('/api/page?route=' + encodeURIComponent(route), { credentials: 'include' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (html) {
+      try { localStorage.setItem(key, html); } catch (e) {}
+      document.open(); document.write(html); document.close();
+    })
+    .catch(function () {
+      var cached = null;
+      try { cached = localStorage.getItem(key); } catch (e) {}
+      if (cached) { document.open(); document.write(cached); document.close(); }
+      else { var b = document.getElementById('boot'); if (b) b.textContent = 'Connection lost — retrying…'; }
     });
-  </script>
-  <script>
-    /* company branding on login screen */
-    (async function(){try{
-      const b=await (await fetch("/api/branding")).json();
-      const n=document.getElementById("brandNameSide"); if(n) n.textContent=b.name||"HUB Amp-Temp";
-      const l=document.getElementById("brandLabelSide"); if(l) l.textContent=b.label||"Plant Monitoring";
-      const ic=document.getElementById("brandIcon");
-      if(ic&&b.logo) ic.innerHTML=`<img src="${b.logo}" style="width:100%;height:100%;object-fit:cover">`;
-      const cap=document.getElementById("caption"); if(cap) cap.textContent=`${b.name||"HUB Amp-Temp"} · Authorized personnel only`;
-      document.title=`${b.name||"HUB Amp-Temp"} · Sign in`;
-    }catch(e){}})();
-  </script>
-  <script>
-    /* live clock in the hero pane (local time; purely cosmetic, no data leak) */
-    (function(){
-      const c=document.getElementById("clockReadout"), d=document.getElementById("dateReadout");
-      function tick(){
-        const n=new Date();
-        if(c) c.textContent=n.toLocaleTimeString([], {hour12:false});
-        if(d) d.textContent=n.toLocaleDateString([], {weekday:"short", day:"2-digit", month:"short", year:"numeric"});
-      }
-      tick(); setInterval(tick, 1000);
-    })();
-  </script>
-  <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
+})();
+</script>
 </body>
 </html>
