@@ -10,7 +10,7 @@
 <div id="boot" style="min-height:100vh;background:#06131F;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter,Arial,sans-serif;font-size:15px">Loading…</div>
 <script>
 (function () {
-  var route = '/machines';
+  var route = 'AUTO';
   if (route === 'AUTO') route = location.pathname + location.search;
   var key = 'amp_page_' + route;
   fetch('/api/page?route=' + encodeURIComponent(route), { credentials: 'include' })

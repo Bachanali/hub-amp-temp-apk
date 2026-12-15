@@ -279,20 +279,20 @@ public final class LocalServer {
             writeSimple(out, 400, "text/plain", "bad route".getBytes(StandardCharsets.UTF_8));
             return;
         }
+        // Split the route into path and query so drill-down URLs work:
+        // route "/?unit_id=1&department_id=2" → path "/" + query "unit_id=1&department_id=2".
+        String livePath = route;
+        String liveQuery = "";
+        int qi = route.indexOf('?');
+        if (qi >= 0) {
+            livePath = route.substring(0, qi);
+            liveQuery = route.substring(qi + 1);
+        }
         // Build a proxy request for the real route.
         Request live = new Request();
         live.method = "GET";
-        live.path = route;
-        // Drop the route param from the query, keep the rest.
-        StringBuilder q = new StringBuilder();
-        if (req.query != null) {
-            for (String pair : req.query.split("&")) {
-                if (pair.startsWith("route=")) continue;
-                if (q.length() > 0) q.append('&');
-                q.append(pair);
-            }
-        }
-        live.query = q.toString();
+        live.path = livePath;
+        live.query = liveQuery;
         live.headers.putAll(req.headers);
         proxy(live, out);
     }

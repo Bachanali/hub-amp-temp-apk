@@ -1,6 +1,6 @@
 {
-  "versionCode": 85,
-  "versionName": "8.5",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.5",
-  "notes": "Live server API: /api/login translated to form POST, /api/page proxies real routes, all data from live :8443"
+  "versionCode": 86,
+  "versionName": "8.6",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.6",
+  "notes": "Fix drill-down: AUTO route mode + query params split for unit/department/machine ID pages"
 }
