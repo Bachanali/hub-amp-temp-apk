@@ -153,6 +153,13 @@ public final class LocalServer {
             }
 
             if (readOnly) {
+                // Dashboard drill-downs use query params: /?unit_id=1&department_id=2...
+                String drill = "/".equals(req.path) ? drillPage(req.query) : null;
+                if (drill != null) {
+                    if (serveAsset(drill, req, out)) return;
+                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
                 String page = PAGE_ROUTES.get(req.path);
                 if (page != null) {
                     if (serveAsset(page, req, out)) return;
@@ -169,6 +176,25 @@ public final class LocalServer {
     }
 
     // ---------------------------------------------------------------- static assets
+    /** Resolve /?unit_id=...&department_id=...&machine_id=... to a bundled page. */
+    private static String drillPage(String query) {
+        if (query == null || query.isEmpty()) return null;
+        String unit = null, dept = null, machine = null;
+        for (String pair : query.split("&")) {
+            int i = pair.indexOf('=');
+            if (i <= 0) continue;
+            String key = pair.substring(0, i);
+            String value = pair.substring(i + 1);
+            if ("unit_id".equals(key)) unit = value;
+            else if ("department_id".equals(key)) dept = value;
+            else if ("machine_id".equals(key)) machine = value;
+        }
+        if (machine != null && machine.matches("\\d+")) return "m" + machine + ".html";
+        if (dept != null && dept.matches("\\d+")) return "d" + dept + ".html";
+        if (unit != null && unit.matches("\\d+")) return "u" + unit + ".html";
+        return null;
+    }
+
     private static boolean isStaticPath(String path) {
         String p = path.toLowerCase(Locale.US);
         return p.startsWith("/css/") || p.startsWith("/js/") || p.startsWith("/img/")

@@ -1,6 +1,6 @@
 {
-  "versionCode": 73,
-  "versionName": "7.3",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=7.3",
-  "notes": "Keep sidebar/navigation visible so all local pages are reachable"
+  "versionCode": 74,
+  "versionName": "7.4",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=7.4",
+  "notes": "Local drill-down pages for unit/department/machine IDs with query routing"
 }
