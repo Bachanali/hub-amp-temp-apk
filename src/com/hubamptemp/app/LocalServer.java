@@ -160,6 +160,12 @@ public final class LocalServer {
                     writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                     return;
                 }
+                String detail = detailPage(req.path);
+                if (detail != null) {
+                    if (serveAsset(detail, req, out)) return;
+                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
+                    return;
+                }
                 String page = PAGE_ROUTES.get(req.path);
                 if (page != null) {
                     if (serveAsset(page, req, out)) return;
@@ -193,6 +199,29 @@ public final class LocalServer {
         if (dept != null && dept.matches("\\d+")) return "d" + dept + ".html";
         if (unit != null && unit.matches("\\d+")) return "u" + unit + ".html";
         return null;
+    }
+
+    /** Resolve /units/12, /departments/3/edit, /machines/7 etc. to bundled pages. */
+    private static String detailPage(String path) {
+        if (path == null) return null;
+        String[] p = path.split("/");
+        if (p.length < 3) return null;
+        String resource = p[1];
+        if (!p[2].matches("\\d+")) return null;
+        String id = p[2];
+        boolean edit = p.length >= 4 && "edit".equals(p[3]);
+        switch (resource) {
+            case "units": return edit ? "unit_edit_" + id + ".html" : "unit_" + id + ".html";
+            case "departments": return edit ? "department_edit_" + id + ".html"
+                    : "department_" + id + ".html";
+            case "machines": return edit ? "machine_edit_" + id + ".html"
+                    : "machine_" + id + ".html";
+            case "readings": return edit ? "reading_edit_" + id + ".html" : null;
+            case "technicians": return edit ? "technician_edit_" + id + ".html" : null;
+            case "templates": return edit ? "template_edit_" + id + ".html" : null;
+            case "users": return edit ? "user_edit_" + id + ".html" : null;
+            default: return null;
+        }
     }
 
     private static boolean isStaticPath(String path) {

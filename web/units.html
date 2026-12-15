@@ -14,7 +14,7 @@
 <script>
 // Runs before the page paints: the sidebar is hidden on EVERY page load.
 // It only opens when the user clicks the arrow button.
-document.documentElement.classList.remove('sidebar-hidden-init');
+document.documentElement.classList.add('sidebar-hidden-init');
 </script>
 
 </head>
@@ -132,7 +132,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       
       
       <tr>
-        <td class="fw-semibold">45Mtr</td>
+        <td class="fw-semibold"><a href="/units/1" class="text-decoration-none">45Mtr</a></td>
         <td class="text-muted">Hub</td>
         <td><a href="/departments?unit_id=1" class="badge-soft badge-blue text-decoration-none">13</a></td>
         <td><span class="badge-soft badge-gray">527</span></td>
@@ -150,6 +150,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/units/1" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/units/1/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           
           <form method="POST" action="/units/1/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
@@ -162,7 +163,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       
       
       <tr>
-        <td class="fw-semibold">D12 Phase-II</td>
+        <td class="fw-semibold"><a href="/units/2" class="text-decoration-none">D12 Phase-II</a></td>
         <td class="text-muted">Hub</td>
         <td><a href="/departments?unit_id=2" class="badge-soft badge-blue text-decoration-none">10</a></td>
         <td><span class="badge-soft badge-gray">622</span></td>
@@ -180,6 +181,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/units/2" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/units/2/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           
           <form method="POST" action="/units/2/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
@@ -192,7 +194,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       
       
       <tr>
-        <td class="fw-semibold">D12 Phase-III</td>
+        <td class="fw-semibold"><a href="/units/3" class="text-decoration-none">D12 Phase-III</a></td>
         <td class="text-muted">Hub</td>
         <td><a href="/departments?unit_id=3" class="badge-soft badge-blue text-decoration-none">11</a></td>
         <td><span class="badge-soft badge-gray">516</span></td>
@@ -210,6 +212,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/units/3" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/units/3/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           
           <form method="POST" action="/units/3/delete" class="d-inline" onsubmit="return confirm('Delete this unit and everything under it?');">
@@ -263,7 +266,7 @@ window.CascadeUtil = {
   function applyState(hidden) {
     if (hidden) {
       shell.classList.add('sidebar-hidden');
-      document.documentElement.classList.remove('sidebar-hidden-init');
+      document.documentElement.classList.add('sidebar-hidden-init');
       toggleIcon.className = 'bi bi-chevron-right';
     } else {
       shell.classList.remove('sidebar-hidden');

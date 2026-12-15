@@ -14,7 +14,7 @@
 <script>
 // Runs before the page paints: the sidebar is hidden on EVERY page load.
 // It only opens when the user clicks the arrow button.
-document.documentElement.classList.remove('sidebar-hidden-init');
+document.documentElement.classList.add('sidebar-hidden-init');
 </script>
 
 </head>
@@ -196,6 +196,9 @@ document.documentElement.classList.remove('sidebar-hidden-init');
           <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
         </div>
       </a>
+      <div class="card-reorder-row">
+        <a href="/units/1" class="btn btn-sm btn-outline-secondary"><i class="bi bi-info-circle me-1"></i> Details</a>
+      </div>
       
       <div class="card-reorder-row">
         <span class="card-reorder-label">Reorder</span>
@@ -240,6 +243,9 @@ document.documentElement.classList.remove('sidebar-hidden-init');
           <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
         </div>
       </a>
+      <div class="card-reorder-row">
+        <a href="/units/2" class="btn btn-sm btn-outline-secondary"><i class="bi bi-info-circle me-1"></i> Details</a>
+      </div>
       
       <div class="card-reorder-row">
         <span class="card-reorder-label">Reorder</span>
@@ -284,6 +290,9 @@ document.documentElement.classList.remove('sidebar-hidden-init');
           <div class="explore-stat"><div class="explore-stat-value stat-alert">0</div><div class="explore-stat-label">Alerts</div></div>
         </div>
       </a>
+      <div class="card-reorder-row">
+        <a href="/units/3" class="btn btn-sm btn-outline-secondary"><i class="bi bi-info-circle me-1"></i> Details</a>
+      </div>
       
       <div class="card-reorder-row">
         <span class="card-reorder-label">Reorder</span>
@@ -345,7 +354,7 @@ window.CascadeUtil = {
   function applyState(hidden) {
     if (hidden) {
       shell.classList.add('sidebar-hidden');
-      document.documentElement.classList.remove('sidebar-hidden-init');
+      document.documentElement.classList.add('sidebar-hidden-init');
       toggleIcon.className = 'bi bi-chevron-right';
     } else {
       shell.classList.remove('sidebar-hidden');

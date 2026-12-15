@@ -14,7 +14,7 @@
 <script>
 // Runs before the page paints: the sidebar is hidden on EVERY page load.
 // It only opens when the user clicks the arrow button.
-document.documentElement.classList.remove('sidebar-hidden-init');
+document.documentElement.classList.add('sidebar-hidden-init');
 </script>
 
 </head>
@@ -143,7 +143,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
     <tbody>
       
       <tr>
-        <td class="fw-semibold">lifter no 1</td>
+        <td class="fw-semibold"><a href="/machines/201" class="text-decoration-none">lifter no 1</a></td>
         <td class="text-muted">901</td>
         <td class="text-muted">RBT</td>
         <td class="text-muted">45Mtr</td>
@@ -162,6 +162,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/201" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/201/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/201/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -171,7 +172,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/202" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -190,6 +191,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/202" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/202/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/202/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -199,7 +201,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/2" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -218,6 +220,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/2" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/2/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/2/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -227,7 +230,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/3" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -246,6 +249,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/3" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/3/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/3/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -255,7 +259,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/4" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -274,6 +278,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/4" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/4/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/4/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -283,7 +288,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/5" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -302,6 +307,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/5" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/5/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/5/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -311,7 +317,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/6" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">K45</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -330,6 +336,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/6" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/6/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/6/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -339,7 +346,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/7" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -358,6 +365,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/7" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/7/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/7/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -367,7 +375,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/8" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -386,6 +394,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/8" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/8/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/8/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -395,7 +404,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 09</td>
+        <td class="fw-semibold"><a href="/machines/9" class="text-decoration-none">Machine 09</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -414,6 +423,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/9" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/9/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/9/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -423,7 +433,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 10</td>
+        <td class="fw-semibold"><a href="/machines/10" class="text-decoration-none">Machine 10</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -442,6 +452,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/10" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/10/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/10/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -451,7 +462,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 11</td>
+        <td class="fw-semibold"><a href="/machines/11" class="text-decoration-none">Machine 11</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -470,6 +481,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/11" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/11/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/11/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -479,7 +491,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 12</td>
+        <td class="fw-semibold"><a href="/machines/12" class="text-decoration-none">Machine 12</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -498,6 +510,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/12" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/12/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/12/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -507,7 +520,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 13</td>
+        <td class="fw-semibold"><a href="/machines/13" class="text-decoration-none">Machine 13</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -526,6 +539,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/13" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/13/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/13/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -535,7 +549,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 14</td>
+        <td class="fw-semibold"><a href="/machines/14" class="text-decoration-none">Machine 14</a></td>
         <td class="text-muted">G33</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">45Mtr</td>
@@ -554,6 +568,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/14" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/14/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/14/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -563,7 +578,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/15" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">21C</td>
         <td class="text-muted">Autocone 21C</td>
         <td class="text-muted">45Mtr</td>
@@ -582,6 +597,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/15" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/15/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/15/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -591,7 +607,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/16" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">21C</td>
         <td class="text-muted">Autocone 21C</td>
         <td class="text-muted">45Mtr</td>
@@ -610,6 +626,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/16" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/16/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/16/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -619,7 +636,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/17" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">21C</td>
         <td class="text-muted">Autocone 21C</td>
         <td class="text-muted">45Mtr</td>
@@ -638,6 +655,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/17" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/17/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/17/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -647,7 +665,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/18" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">21C</td>
         <td class="text-muted">Autocone 21C</td>
         <td class="text-muted">45Mtr</td>
@@ -666,6 +684,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/18" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/18/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/18/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -675,7 +694,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/19" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">F-15</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -694,6 +713,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/19" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/19/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/19/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -703,7 +723,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/20" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">F-11</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -722,6 +742,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/20" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/20/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/20/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -731,7 +752,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/21" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">F-11</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -750,6 +771,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/21" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/21/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/21/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -759,7 +781,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/22" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">F-11</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -778,6 +800,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/22" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/22/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/22/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -787,7 +810,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/23" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">F-11</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -806,6 +829,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/23" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/23/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/23/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -815,7 +839,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/24" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">F-11</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">45Mtr</td>
@@ -834,6 +858,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/24" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/24/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/24/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -843,7 +868,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/25" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">RSB-35</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -862,6 +887,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/25" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/25/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/25/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -871,7 +897,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/26" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">RSB-35</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -890,6 +916,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/26" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/26/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/26/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -899,7 +926,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/27" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">RSB-35</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -918,6 +945,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/27" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/27/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/27/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -927,7 +955,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/28" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">RSB-35</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -946,6 +974,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/28" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/28/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/28/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -955,7 +984,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/29" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">RSB-22</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -974,6 +1003,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/29" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/29/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/29/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -983,7 +1013,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/30" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">RSB-24</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">45Mtr</td>
@@ -1002,6 +1032,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/30" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/30/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/30/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1011,7 +1042,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/31" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">SB-15</td>
         <td class="text-muted">Drawing Breaker</td>
         <td class="text-muted">45Mtr</td>
@@ -1030,6 +1061,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/31" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/31/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/31/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1039,7 +1071,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/32" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">SB-15</td>
         <td class="text-muted">Drawing Breaker</td>
         <td class="text-muted">45Mtr</td>
@@ -1058,6 +1090,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/32" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/32/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/32/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1067,7 +1100,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/33" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">SB-22</td>
         <td class="text-muted">Drawing Breaker</td>
         <td class="text-muted">45Mtr</td>
@@ -1086,6 +1119,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/33" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/33/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/33/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1095,7 +1129,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/34" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">SB-22</td>
         <td class="text-muted">Drawing Breaker</td>
         <td class="text-muted">45Mtr</td>
@@ -1114,6 +1148,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/34" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/34/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/34/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1123,7 +1158,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/35" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">SB-20</td>
         <td class="text-muted">Drawing Breaker</td>
         <td class="text-muted">45Mtr</td>
@@ -1142,6 +1177,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/35" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/35/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/35/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1151,7 +1187,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/36" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">C-70</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1170,6 +1206,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/36" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/36/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/36/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1179,7 +1216,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/37" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">C-70</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1198,6 +1235,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/37" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/37/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/37/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1207,7 +1245,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/38" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">C-70</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1226,6 +1264,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/38" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/38/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/38/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1235,7 +1274,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/39" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">C-70</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1254,6 +1293,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/39" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/39/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/39/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1263,7 +1303,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/40" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">C-60</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1282,6 +1322,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/40" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/40/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/40/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1291,7 +1332,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/41" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">C-60</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1310,6 +1351,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/41" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/41/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/41/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1319,7 +1361,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/42" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">C-60</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1338,6 +1380,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/42" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/42/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/42/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1347,7 +1390,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/43" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">C-60</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1366,6 +1409,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/43" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/43/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/43/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1375,7 +1419,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 09</td>
+        <td class="fw-semibold"><a href="/machines/44" class="text-decoration-none">Machine 09</a></td>
         <td class="text-muted">C-60</td>
         <td class="text-muted">Carding</td>
         <td class="text-muted">45Mtr</td>
@@ -1394,6 +1438,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/44" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/44/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/44/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1403,7 +1448,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/45" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">A-11</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1422,6 +1467,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/45" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/45/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/45/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1431,7 +1477,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/46" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">B-11</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1450,6 +1496,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/46" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/46/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/46/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1459,7 +1506,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/47" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">B-76</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1478,6 +1525,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/47" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/47/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/47/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1487,7 +1535,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/48" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">B-17</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1506,6 +1554,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/48" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/48/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/48/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1515,7 +1564,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/49" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">A-79</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1534,6 +1583,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/49" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/49/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/49/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1543,7 +1593,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/50" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">Jossi</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1562,6 +1612,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/50" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/50/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/50/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1571,7 +1622,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/51" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">A-21</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1590,6 +1641,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/51" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/51/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/51/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1599,7 +1651,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/52" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">B2/5</td>
         <td class="text-muted">Blowroom</td>
         <td class="text-muted">45Mtr</td>
@@ -1618,6 +1670,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/52" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/52/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/52/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1627,7 +1680,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/53" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1646,6 +1699,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/53" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/53/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/53/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1655,7 +1709,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/54" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1674,6 +1728,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/54" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/54/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/54/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1683,7 +1738,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/55" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1702,6 +1757,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/55" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/55/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/55/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1711,7 +1767,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/56" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1730,6 +1786,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/56" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/56/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/56/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1739,7 +1796,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/57" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1758,6 +1815,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/57" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/57/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/57/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1767,7 +1825,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/58" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">G-38</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1786,6 +1844,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/58" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/58/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/58/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1795,7 +1854,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/59" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1814,6 +1873,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/59" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/59/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/59/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1823,7 +1883,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/60" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1842,6 +1902,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/60" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/60/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/60/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1851,7 +1912,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 09</td>
+        <td class="fw-semibold"><a href="/machines/61" class="text-decoration-none">Machine 09</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1870,6 +1931,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/61" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/61/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/61/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1879,7 +1941,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 10</td>
+        <td class="fw-semibold"><a href="/machines/62" class="text-decoration-none">Machine 10</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1898,6 +1960,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/62" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/62/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/62/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1907,7 +1970,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 11</td>
+        <td class="fw-semibold"><a href="/machines/63" class="text-decoration-none">Machine 11</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1926,6 +1989,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/63" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/63/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/63/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1935,7 +1999,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 12</td>
+        <td class="fw-semibold"><a href="/machines/64" class="text-decoration-none">Machine 12</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1954,6 +2018,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/64" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/64/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/64/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1963,7 +2028,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 13</td>
+        <td class="fw-semibold"><a href="/machines/65" class="text-decoration-none">Machine 13</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -1982,6 +2047,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/65" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/65/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/65/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -1991,7 +2057,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 14</td>
+        <td class="fw-semibold"><a href="/machines/66" class="text-decoration-none">Machine 14</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2010,6 +2076,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/66" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/66/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/66/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2019,7 +2086,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 15</td>
+        <td class="fw-semibold"><a href="/machines/67" class="text-decoration-none">Machine 15</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2038,6 +2105,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/67" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/67/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/67/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2047,7 +2115,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 16</td>
+        <td class="fw-semibold"><a href="/machines/68" class="text-decoration-none">Machine 16</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2066,6 +2134,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/68" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/68/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/68/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2075,7 +2144,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 17</td>
+        <td class="fw-semibold"><a href="/machines/69" class="text-decoration-none">Machine 17</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2094,6 +2163,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/69" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/69/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/69/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2103,7 +2173,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 18</td>
+        <td class="fw-semibold"><a href="/machines/70" class="text-decoration-none">Machine 18</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2122,6 +2192,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/70" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/70/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/70/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2131,7 +2202,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 19</td>
+        <td class="fw-semibold"><a href="/machines/71" class="text-decoration-none">Machine 19</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2150,6 +2221,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/71" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/71/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/71/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2159,7 +2231,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 20</td>
+        <td class="fw-semibold"><a href="/machines/72" class="text-decoration-none">Machine 20</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2178,6 +2250,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/72" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/72/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/72/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2187,7 +2260,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 21</td>
+        <td class="fw-semibold"><a href="/machines/73" class="text-decoration-none">Machine 21</a></td>
         <td class="text-muted">G-36</td>
         <td class="text-muted">Ring</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2206,6 +2279,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/73" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/73/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/73/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2215,7 +2289,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/74" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2234,6 +2308,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/74" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/74/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/74/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2243,7 +2318,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/75" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2262,6 +2337,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/75" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/75/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/75/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2271,7 +2347,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/76" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2290,6 +2366,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/76" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/76/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/76/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2299,7 +2376,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/77" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2318,6 +2395,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/77" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/77/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/77/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2327,7 +2405,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/78" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2346,6 +2424,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/78" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/78/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/78/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2355,7 +2434,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/79" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2374,6 +2453,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/79" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/79/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/79/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2383,7 +2463,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/80" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2402,6 +2482,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/80" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/80/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/80/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2411,7 +2492,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/81" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2430,6 +2511,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/81" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/81/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/81/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2439,7 +2521,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 09</td>
+        <td class="fw-semibold"><a href="/machines/82" class="text-decoration-none">Machine 09</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2458,6 +2540,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/82" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/82/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/82/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2467,7 +2550,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 10</td>
+        <td class="fw-semibold"><a href="/machines/83" class="text-decoration-none">Machine 10</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2486,6 +2569,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/83" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/83/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/83/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2495,7 +2579,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 11</td>
+        <td class="fw-semibold"><a href="/machines/84" class="text-decoration-none">Machine 11</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2514,6 +2598,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/84" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/84/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/84/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2523,7 +2608,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 12</td>
+        <td class="fw-semibold"><a href="/machines/85" class="text-decoration-none">Machine 12</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2542,6 +2627,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/85" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/85/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/85/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2551,7 +2637,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 13</td>
+        <td class="fw-semibold"><a href="/machines/86" class="text-decoration-none">Machine 13</a></td>
         <td class="text-muted">Q-PRO</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2570,6 +2656,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/86" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/86/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/86/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2579,7 +2666,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 14</td>
+        <td class="fw-semibold"><a href="/machines/87" class="text-decoration-none">Machine 14</a></td>
         <td class="text-muted">X-5</td>
         <td class="text-muted">Autocone Q-PRO</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2598,6 +2685,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/87" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/87/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/87/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2607,7 +2695,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/88" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2626,6 +2714,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/88" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/88/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/88/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2635,7 +2724,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/89" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2654,6 +2743,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/89" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/89/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/89/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2663,7 +2753,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 03</td>
+        <td class="fw-semibold"><a href="/machines/90" class="text-decoration-none">Machine 03</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2682,6 +2772,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/90" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/90/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/90/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2691,7 +2782,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 05</td>
+        <td class="fw-semibold"><a href="/machines/92" class="text-decoration-none">Machine 05</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2710,6 +2801,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/92" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/92/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/92/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2719,7 +2811,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 04</td>
+        <td class="fw-semibold"><a href="/machines/93" class="text-decoration-none">Machine 04</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2738,6 +2830,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/93" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/93/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/93/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2747,7 +2840,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 06</td>
+        <td class="fw-semibold"><a href="/machines/94" class="text-decoration-none">Machine 06</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2766,6 +2859,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/94" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/94/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/94/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2775,7 +2869,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 07</td>
+        <td class="fw-semibold"><a href="/machines/95" class="text-decoration-none">Machine 07</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2794,6 +2888,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/95" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/95/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/95/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2803,7 +2898,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 08</td>
+        <td class="fw-semibold"><a href="/machines/96" class="text-decoration-none">Machine 08</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2822,6 +2917,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/96" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/96/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/96/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2831,7 +2927,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 09</td>
+        <td class="fw-semibold"><a href="/machines/97" class="text-decoration-none">Machine 09</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2850,6 +2946,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/97" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/97/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/97/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2859,7 +2956,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 10</td>
+        <td class="fw-semibold"><a href="/machines/98" class="text-decoration-none">Machine 10</a></td>
         <td class="text-muted">ELECTRO-JET</td>
         <td class="text-muted">Simplex</td>
         <td class="text-muted">D12 Phase-III</td>
@@ -2878,6 +2975,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/98" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/98/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/98/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2887,7 +2985,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 01</td>
+        <td class="fw-semibold"><a href="/machines/99" class="text-decoration-none">Machine 01</a></td>
         <td class="text-muted">RSB-24</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2906,6 +3004,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/99" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/99/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/99/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -2915,7 +3014,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
       </tr>
       
       <tr>
-        <td class="fw-semibold">Machine 02</td>
+        <td class="fw-semibold"><a href="/machines/100" class="text-decoration-none">Machine 02</a></td>
         <td class="text-muted">RSB-24</td>
         <td class="text-muted">Drawing Finisher</td>
         <td class="text-muted">D12 Phase-II</td>
@@ -2934,6 +3033,7 @@ document.documentElement.classList.remove('sidebar-hidden-init');
         
         
         <td class="text-end">
+          <a href="/machines/100" class="btn btn-sm btn-icon btn-outline-primary" title="View details"><i class="bi bi-eye"></i></a>
           <a href="/machines/100/edit" class="btn btn-sm btn-icon btn-outline-secondary"><i class="bi bi-pencil"></i></a>
           <form method="POST" action="/machines/100/delete" class="d-inline" onsubmit="return confirm('Delete this machine and everything under it?');">
             <button class="btn btn-sm btn-icon btn-outline-danger"><i class="bi bi-trash"></i></button>
@@ -3006,7 +3106,7 @@ window.CascadeUtil = {
   function applyState(hidden) {
     if (hidden) {
       shell.classList.add('sidebar-hidden');
-      document.documentElement.classList.remove('sidebar-hidden-init');
+      document.documentElement.classList.add('sidebar-hidden-init');
       toggleIcon.className = 'bi bi-chevron-right';
     } else {
       shell.classList.remove('sidebar-hidden');

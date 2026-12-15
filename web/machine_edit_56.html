@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<title>Edit Machine</title>
+<link rel="icon" type="image/png" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<script>
+// Runs before the page paints: the sidebar is hidden on EVERY page load.
+// It only opens when the user clicks the arrow button.
+document.documentElement.classList.add('sidebar-hidden-init');
+</script>
+
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        
+        <i class="bi bi-speedometer2"></i>
+        
+      </div>
+      <div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
+        <div class="brand-subtitle">Monitoring System</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link ">
+        <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+      </a>
+      <a href="/reports" class="nav-link ">
+        <i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span>
+      </a>
+
+      
+      <div class="nav-section-label">Manage Records</div>
+      <a href="/units" class="nav-link ">
+        <i class="bi bi-building"></i><span>Units</span>
+      </a>
+      <a href="/departments" class="nav-link ">
+        <i class="bi bi-diagram-3-fill"></i><span>Departments</span>
+      </a>
+      <a href="/machines" class="nav-link active">
+        <i class="bi bi-gear-fill"></i><span>Machines</span>
+      </a>
+      <a href="/devices" class="nav-link ">
+        <i class="bi bi-lightning-charge-fill"></i><span>VFDs &amp; Motors</span>
+      </a>
+      <a href="/technicians" class="nav-link ">
+        <i class="bi bi-person-badge"></i><span>Technicians</span>
+      </a>
+      <a href="/templates" class="nav-link ">
+        <i class="bi bi-diagram-3"></i><span>Machine Templates</span>
+      </a>
+      
+
+      
+      <div class="nav-section-label">Administration</div>
+      <a href="/users" class="nav-link ">
+        <i class="bi bi-people-fill"></i><span>Users</span>
+      </a>
+      <a href="/settings" class="nav-link ">
+        <i class="bi bi-sliders"></i><span>Settings</span>
+      </a>
+      
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Administrator</div>
+          <div class="user-role role-admin">Admin</div>
+        </div>
+      </div>
+      <a href="/logout" class="logout-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <button type="button" class="sidebar-toggle" id="sidebarToggle" title="Show/hide sidebar">
+    <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+  </button>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar d-lg-none">
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
+    </div>
+
+    <div class="content-inner">
+      
+        
+      
+
+      
+
+<div class="form-breadcrumb">
+  <a href="/machines"><i class="bi bi-arrow-left"></i> Machines</a> / Edit
+</div>
+<div class="form-page-header">
+  <div class="form-page-icon"><i class="bi bi-gear-fill"></i></div>
+  <div>
+    <h1 class="page-title mb-0">Edit Machine</h1>
+    <div class="page-subtitle">Belongs to a Department</div>
+  </div>
+</div>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Machine Name <span class="required-mark">*</span></label>
+      <input type="text" name="name" class="form-control" value="Machine 04" placeholder="e.g. Ring Frame 3" required autofocus>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Machine Code <span class="text-muted small">(optional)</span></label>
+      <input type="text" name="machine_code" class="form-control" value="G-38" placeholder="e.g. RF-03">
+    </div>
+
+    <div class="form-section-title">Location</div>
+    <div class="row">
+      <div class="col-6 mb-2">
+        <label class="form-label">Unit</label>
+        <select id="unitSelect" class="form-select"></select>
+      </div>
+      <div class="col-6 mb-2">
+        <label class="form-label">Department <span class="required-mark">*</span></label>
+        <select name="department_id" id="deptSelect" class="form-select" required disabled>
+          <option value="">-- Select Unit first --</option>
+        </select>
+      </div>
+    </div>
+
+    
+    <div class="form-section-title">Apply a Template <span class="section-title-note">(optional)</span></div>
+    <div class="form-hint mb-2 mt-n2">
+      
+      Pick a template to add any of its VFDs/Motors that this machine doesn't already have — existing devices with the same name are refreshed with the template's data (nameplate, targets & tracking).
+      
+    </div>
+    <select name="template_id" id="templateSelect" class="form-select mb-2">
+      <option value="">-- No template, add devices manually later --</option>
+      
+      <option value="12">A-11 (7 devices)</option>
+      
+      <option value="19">A-21 (2 devices)</option>
+      
+      <option value="16">A-79 (3 devices)</option>
+      
+      <option value="6">A/cone 21C (13 devices)</option>
+      
+      <option value="32">Auto cone QPRO (14 devices)</option>
+      
+      <option value="13">B-11 (2 devices)</option>
+      
+      <option value="15">B-17 (2 devices)</option>
+      
+      <option value="18">B-2/5 (4 devices)</option>
+      
+      <option value="14">B-76 &amp; Moudule (7 devices)</option>
+      
+      <option value="20">Blow room Filter (7 devices)</option>
+      
+      <option value="4">C70 (18 devices)</option>
+      
+      <option value="23">Carding  A/C (11 devices)</option>
+      
+      <option value="21">Carding Filter (9 devices)</option>
+      
+      <option value="22">Comber Filter (8 devices)</option>
+      
+      <option value="27">E-32 (2 devices)</option>
+      
+      <option value="26">E-80 (2 devices)</option>
+      
+      <option value="31">Electro-jet (20 devices)</option>
+      
+      <option value="8">F11 (6 devices)</option>
+      
+      <option value="7">F15 (6 devices)</option>
+      
+      <option value="5">G-33 (17 devices)</option>
+      
+      <option value="30">G-36 (26 devices)</option>
+      
+      <option value="29">G-38 (25 devices)</option>
+      
+      <option value="17">Jossi (2 devices)</option>
+      
+      <option value="1">K45 (17 devices)</option>
+      
+      <option value="28">Material fan (Blow room) (9 devices)</option>
+      
+      <option value="24">Panal 01 (8 devices)</option>
+      
+      <option value="25">Panal 02 (15 devices)</option>
+      
+      <option value="3">Panel 201 (8 devices)</option>
+      
+      <option value="10">RSB-D22,D24 (5 devices)</option>
+      
+      <option value="9">RSB-D35 (3 devices)</option>
+      
+      <option value="11">SB-D15,D22,D20 (2 devices)</option>
+      
+      <option value="2">lifter no 1 (1 device)</option>
+      
+    </select>
+    <div id="templatePreview" class="mb-4" style="display:none;">
+      <div class="table-card">
+        <table class="table mb-0">
+          <thead><tr><th>Device</th><th>Tag #</th><th>Type</th><th>Tracks</th><th>Target</th></tr></thead>
+          <tbody id="templatePreviewBody"></tbody>
+        </table>
+      </div>
+    </div>
+    
+
+    <button type="submit" class="btn btn-primary px-4 mt-3"><i class="bi bi-check-lg me-1"></i> Save Machine</button>
+    <a href="/machines" class="btn btn-outline-secondary px-4 mt-3">Cancel</a>
+  </form>
+</div>
+
+
+    </div>
+  </main>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Shared helper: fills a <select> with options from an array of {id, name, ...}
+window.CascadeUtil = {
+  fill: function(selectEl, items, opts) {
+    if (!selectEl) return;
+    opts = opts || {};
+    var html = '<option value="">' + (opts.placeholder || 'All') + '</option>';
+    items.forEach(function(item) {
+      var label = opts.label ? opts.label(item) : item.name;
+      var selected = (opts.selectedId != null && String(item.id) === String(opts.selectedId)) ? ' selected' : '';
+      html += '<option value="' + item.id + '"' + selected + '>' + label + '</option>';
+    });
+    selectEl.innerHTML = html;
+  }
+};
+</script>
+
+<script>
+(function() {
+  const shell = document.getElementById('appShell');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  const toggleIcon = document.getElementById('sidebarToggleIcon');
+  const overlay = document.getElementById('sidebarOverlay');
+  const mainContent = document.getElementById('mainContent');
+  const STORAGE_KEY = 'vfdMonitorSidebarHidden';
+
+  function isHidden() { return shell.classList.contains('sidebar-hidden'); }
+
+  function applyState(hidden) {
+    if (hidden) {
+      shell.classList.add('sidebar-hidden');
+      document.documentElement.classList.add('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-right';
+    } else {
+      shell.classList.remove('sidebar-hidden');
+      document.documentElement.classList.remove('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-left';
+    }
+  }
+
+  function showSidebar() {
+    applyState(false);
+    try { localStorage.setItem(STORAGE_KEY, 'false'); } catch (e) {}
+  }
+
+  function hideSidebar() {
+    applyState(true);
+    try { localStorage.setItem(STORAGE_KEY, 'true'); } catch (e) {}
+  }
+
+  function toggleSidebar() {
+    isHidden() ? showSidebar() : hideSidebar();
+    // let any width-dependent content (tables, etc.) recalculate after the transition finishes
+    setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 250);
+  }
+
+  // Every page (and every reload) starts with the sidebar hidden.
+  applyState(true);
+
+  toggleBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleSidebar();
+  });
+
+  // On mobile, tapping the dimmed overlay behind the open drawer closes it.
+  overlay.addEventListener('click', hideSidebar);
+
+  // Escape also closes the open sidebar.
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc') hideSidebar();
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  var data = {"departments": [{"id": 1, "name": "Autocone 21C", "unit_id": 1}, {"id": 16, "name": "Autocone 21C AC-Plant", "unit_id": 1}, {"id": 29, "name": "Autocone Q-PRO", "unit_id": 3}, {"id": 30, "name": "Autocone Q-PRO AC-Plant", "unit_id": 3}, {"id": 8, "name": "Blowroom", "unit_id": 1}, {"id": 15, "name": "Blowroom", "unit_id": 2}, {"id": 37, "name": "Blowroom", "unit_id": 3}, {"id": 7, "name": "Carding", "unit_id": 1}, {"id": 14, "name": "Carding", "unit_id": 2}, {"id": 36, "name": "Carding", "unit_id": 3}, {"id": 19, "name": "Carding AC-Plant", "unit_id": 1}, {"id": 25, "name": "Carding AC-Plant", "unit_id": 2}, {"id": 38, "name": "Carding AC-Plant", "unit_id": 3}, {"id": 6, "name": "Comber", "unit_id": 1}, {"id": 13, "name": "Comber", "unit_id": 2}, {"id": 39, "name": "Comber", "unit_id": 3}, {"id": 5, "name": "Drawing Breaker", "unit_id": 1}, {"id": 12, "name": "Drawing Breaker", "unit_id": 2}, {"id": 35, "name": "Drawing Breaker", "unit_id": 3}, {"id": 4, "name": "Drawing Finisher", "unit_id": 1}, {"id": 11, "name": "Drawing Finisher", "unit_id": 2}, {"id": 34, "name": "Drawing Finisher", "unit_id": 3}, {"id": 40, "name": "RBT", "unit_id": 1}, {"id": 2, "name": "Ring", "unit_id": 1}, {"id": 9, "name": "Ring", "unit_id": 2}, {"id": 31, "name": "Ring", "unit_id": 3}, {"id": 17, "name": "Ring AC-Plant", "unit_id": 1}, {"id": 23, "name": "Ring AC-Plant", "unit_id": 2}, {"id": 3, "name": "Simplex", "unit_id": 1}, {"id": 10, "name": "Simplex", "unit_id": 2}, {"id": 32, "name": "Simplex", "unit_id": 3}, {"id": 18, "name": "Simplex AC-Plant", "unit_id": 1}, {"id": 24, "name": "Simplex AC-Plant", "unit_id": 2}, {"id": 33, "name": "Simplex AC-Plant", "unit_id": 3}], "devices": [], "machines": [{"department_id": 6, "id": 170, "name": "Filter"}, {"department_id": 7, "id": 169, "name": "Filter"}, {"department_id": 8, "id": 168, "name": "Filter"}, {"department_id": 13, "id": 171, "name": "Filter"}, {"department_id": 14, "id": 163, "name": "Filter"}, {"department_id": 15, "id": 162, "name": "Filter"}, {"department_id": 36, "id": 166, "name": "Filter"}, {"department_id": 37, "id": 165, "name": "Filter"}, {"department_id": 39, "id": 167, "name": "Filter"}, {"department_id": 6, "id": 147, "name": "Lap former"}, {"department_id": 13, "id": 137, "name": "Lap former"}, {"department_id": 39, "id": 138, "name": "Lap former"}, {"department_id": 1, "id": 15, "name": "Machine 01"}, {"department_id": 2, "id": 202, "name": "Machine 01"}, {"department_id": 3, "id": 19, "name": "Machine 01"}, {"department_id": 4, "id": 25, "name": "Machine 01"}, {"department_id": 6, "id": 143, "name": "Machine 01"}, {"department_id": 7, "id": 36, "name": "Machine 01"}, {"department_id": 8, "id": 45, "name": "Machine 01"}, {"department_id": 9, "id": 53, "name": "Machine 01"}, {"department_id": 10, "id": 88, "name": "Machine 01"}, {"department_id": 11, "id": 99, "name": "Machine 01"}, {"department_id": 12, "id": 107, "name": "Machine 01"}, {"department_id": 13, "id": 133, "name": "Machine 01"}, {"department_id": 14, "id": 115, "name": "Machine 01"}, {"department_id": 29, "id": 74, "name": "Machine 01"}, {"department_id": 39, "id": 139, "name": "Machine 01"}, {"department_id": 15, "id": 148, "name": "Machine 01 Line#01"}, {"department_id": 37, "id": 155, "name": "Machine 01 Line#02"}, {"department_id": 1, "id": 16, "name": "Machine 02"}, {"department_id": 2, "id": 2, "name": "Machine 02"}, {"department_id": 3, "id": 20, "name": "Machine 02"}, {"department_id": 4, "id": 26, "name": "Machine 02"}, {"department_id": 5, "id": 31, "name": "Machine 02"}, {"department_id": 6, "id": 144, "name": "Machine 02"}, {"department_id": 7, "id": 37, "name": "Machine 02"}, {"department_id": 8, "id": 46, "name": "Machine 02"}, {"department_id": 9, "id": 54, "name": "Machine 02"}, {"department_id": 10, "id": 89, "name": "Machine 02"}, {"department_id": 11, "id": 100, "name": "Machine 02"}, {"department_id": 12, "id": 108, "name": "Machine 02"}, {"department_id": 13, "id": 134, "name": "Machine 02"}, {"department_id": 14, "id": 116, "name": "Machine 02"}, {"department_id": 29, "id": 75, "name": "Machine 02"}, {"department_id": 39, "id": 140, "name": "Machine 02"}, {"department_id": 15, "id": 149, "name": "Machine 02 Line#01"}, {"department_id": 37, "id": 156, "name": "Machine 02 Line#02"}, {"department_id": 1, "id": 17, "name": "Machine 03"}, {"department_id": 2, "id": 3, "name": "Machine 03"}, {"department_id": 3, "id": 21, "name": "Machine 03"}, {"department_id": 4, "id": 27, "name": "Machine 03"}, {"department_id": 5, "id": 32, "name": "Machine 03"}, {"department_id": 6, "id": 145, "name": "Machine 03"}, {"department_id": 7, "id": 38, "name": "Machine 03"}, {"department_id": 8, "id": 47, "name": "Machine 03"}, {"department_id": 9, "id": 55, "name": "Machine 03"}, {"department_id": 10, "id": 90, "name": "Machine 03"}, {"department_id": 11, "id": 101, "name": "Machine 03"}, {"department_id": 12, "id": 109, "name": "Machine 03"}, {"department_id": 13, "id": 135, "name": "Machine 03"}, {"department_id": 14, "id": 117, "name": "Machine 03"}, {"department_id": 29, "id": 76, "name": "Machine 03"}, {"department_id": 39, "id": 141, "name": "Machine 03"}, {"department_id": 15, "id": 150, "name": "Machine 03 Line#01"}, {"department_id": 37, "id": 157, "name": "Machine 03 Line#02"}, {"department_id": 1, "id": 18, "name": "Machine 04"}, {"department_id": 2, "id": 4, "name": "Machine 04"}, {"department_id": 3, "id": 22, "name": "Machine 04"}, {"department_id": 4, "id": 28, "name": "Machine 04"}, {"department_id": 5, "id": 33, "name": "Machine 04"}, {"department_id": 6, "id": 146, "name": "Machine 04"}, {"department_id": 7, "id": 39, "name": "Machine 04"}, {"department_id": 8, "id": 48, "name": "Machine 04"}, {"department_id": 9, "id": 56, "name": "Machine 04"}, {"department_id": 10, "id": 93, "name": "Machine 04"}, {"department_id": 13, "id": 136, "name": "Machine 04"}, {"department_id": 14, "id": 118, "name": "Machine 04"}, {"department_id": 29, "id": 77, "name": "Machine 04"}, {"department_id": 34, "id": 106, "name": "Machine 04"}, {"department_id": 35, "id": 110, "name": "Machine 04"}, {"department_id": 39, "id": 142, "name": "Machine 04"}, {"department_id": 15, "id": 151, "name": "Machine 04 Line#01"}, {"department_id": 37, "id": 158, "name": "Machine 04 Line#02"}, {"department_id": 2, "id": 5, "name": "Machine 05"}, {"department_id": 3, "id": 23, "name": "Machine 05"}, {"department_id": 4, "id": 29, "name": "Machine 05"}, {"department_id": 5, "id": 34, "name": "Machine 05"}, {"department_id": 7, "id": 40, "name": "Machine 05"}, {"department_id": 8, "id": 49, "name": "Machine 05"}, {"department_id": 9, "id": 57, "name": "Machine 05"}, {"department_id": 10, "id": 92, "name": "Machine 05"}, {"department_id": 14, "id": 119, "name": "Machine 05"}, {"department_id": 29, "id": 78, "name": "Machine 05"}, {"department_id": 34, "id": 102, "name": "Machine 05"}, {"department_id": 35, "id": 111, "name": "Machine 05"}, {"department_id": 15, "id": 152, "name": "Machine 05 Line#01"}, {"department_id": 37, "id": 159, "name": "Machine 05 Line#02"}, {"department_id": 2, "id": 6, "name": "Machine 06"}, {"department_id": 3, "id": 24, "name": "Machine 06"}, {"department_id": 4, "id": 30, "name": "Machine 06"}, {"department_id": 5, "id": 35, "name": "Machine 06"}, {"department_id": 7, "id": 41, "name": "Machine 06"}, {"department_id": 8, "id": 50, "name": "Machine 06"}, {"department_id": 9, "id": 58, "name": "Machine 06"}, {"department_id": 10, "id": 94, "name": "Machine 06"}, {"department_id": 14, "id": 120, "name": "Machine 06"}, {"department_id": 29, "id": 79, "name": "Machine 06"}, {"department_id": 34, "id": 103, "name": "Machine 06"}, {"department_id": 35, "id": 112, "name": "Machine 06"}, {"department_id": 15, "id": 153, "name": "Machine 06 Line#01"}, {"department_id": 37, "id": 160, "name": "Machine 06 Line#02"}, {"department_id": 2, "id": 7, "name": "Machine 07"}, {"department_id": 7, "id": 42, "name": "Machine 07"}, {"department_id": 8, "id": 51, "name": "Machine 07"}, {"department_id": 9, "id": 59, "name": "Machine 07"}, {"department_id": 14, "id": 121, "name": "Machine 07"}, {"department_id": 15, "id": 154, "name": "Machine 07"}, {"department_id": 29, "id": 80, "name": "Machine 07"}, {"department_id": 32, "id": 95, "name": "Machine 07"}, {"department_id": 34, "id": 104, "name": "Machine 07"}, {"department_id": 35, "id": 113, "name": "Machine 07"}, {"department_id": 37, "id": 161, "name": "Machine 07 Line#02"}, {"department_id": 2, "id": 8, "name": "Machine 08"}, {"department_id": 7, "id": 43, "name": "Machine 08"}, {"department_id": 8, "id": 52, "name": "Machine 08"}, {"department_id": 9, "id": 60, "name": "Machine 08"}, {"department_id": 14, "id": 122, "name": "Machine 08"}, {"department_id": 29, "id": 81, "name": "Machine 08"}, {"department_id": 32, "id": 96, "name": "Machine 08"}, {"department_id": 34, "id": 105, "name": "Machine 08"}, {"department_id": 35, "id": 114, "name": "Machine 08"}, {"department_id": 2, "id": 9, "name": "Machine 09"}, {"department_id": 7, "id": 44, "name": "Machine 09"}, {"department_id": 9, "id": 61, "name": "Machine 09"}, {"department_id": 14, "id": 123, "name": "Machine 09"}, {"department_id": 29, "id": 82, "name": "Machine 09"}, {"department_id": 32, "id": 97, "name": "Machine 09"}, {"department_id": 2, "id": 10, "name": "Machine 10"}, {"department_id": 9, "id": 62, "name": "Machine 10"}, {"department_id": 29, "id": 83, "name": "Machine 10"}, {"department_id": 32, "id": 98, "name": "Machine 10"}, {"department_id": 36, "id": 124, "name": "Machine 10"}, {"department_id": 2, "id": 11, "name": "Machine 11"}, {"department_id": 9, "id": 63, "name": "Machine 11"}, {"department_id": 29, "id": 84, "name": "Machine 11"}, {"department_id": 36, "id": 125, "name": "Machine 11"}, {"department_id": 2, "id": 12, "name": "Machine 12"}, {"department_id": 9, "id": 64, "name": "Machine 12"}, {"department_id": 29, "id": 85, "name": "Machine 12"}, {"department_id": 36, "id": 126, "name": "Machine 12"}, {"department_id": 2, "id": 13, "name": "Machine 13"}, {"department_id": 9, "id": 65, "name": "Machine 13"}, {"department_id": 29, "id": 86, "name": "Machine 13"}, {"department_id": 36, "id": 127, "name": "Machine 13"}, {"department_id": 2, "id": 14, "name": "Machine 14"}, {"department_id": 9, "id": 66, "name": "Machine 14"}, {"department_id": 29, "id": 87, "name": "Machine 14"}, {"department_id": 36, "id": 128, "name": "Machine 14"}, {"department_id": 31, "id": 67, "name": "Machine 15"}, {"department_id": 36, "id": 129, "name": "Machine 15"}, {"department_id": 31, "id": 68, "name": "Machine 16"}, {"department_id": 36, "id": 130, "name": "Machine 16"}, {"department_id": 31, "id": 69, "name": "Machine 17"}, {"department_id": 36, "id": 131, "name": "Machine 17"}, {"department_id": 31, "id": 70, "name": "Machine 18"}, {"department_id": 36, "id": 132, "name": "Machine 18"}, {"department_id": 31, "id": 71, "name": "Machine 19"}, {"department_id": 31, "id": 72, "name": "Machine 20"}, {"department_id": 31, "id": 73, "name": "Machine 21"}, {"department_id": 8, "id": 203, "name": "Material fan (Blow room)"}, {"department_id": 16, "id": 176, "name": "Panel 01"}, {"department_id": 17, "id": 172, "name": "Panel 01"}, {"department_id": 18, "id": 177, "name": "Panel 01"}, {"department_id": 19, "id": 179, "name": "Panel 01"}, {"department_id": 24, "id": 183, "name": "Panel 01"}, {"department_id": 25, "id": 181, "name": "Panel 01"}, {"department_id": 30, "id": 194, "name": "Panel 01"}, {"department_id": 38, "id": 199, "name": "Panel 01"}, {"department_id": 23, "id": 185, "name": "Panel 01 A/C 01"}, {"department_id": 23, "id": 189, "name": "Panel 01 A/C 02"}, {"department_id": 17, "id": 173, "name": "Panel 02"}, {"department_id": 18, "id": 178, "name": "Panel 02"}, {"department_id": 24, "id": 184, "name": "Panel 02"}, {"department_id": 25, "id": 182, "name": "Panel 02"}, {"department_id": 30, "id": 195, "name": "Panel 02"}, {"department_id": 23, "id": 186, "name": "Panel 02 A/C 01"}, {"department_id": 23, "id": 190, "name": "Panel 02 A/C 02"}, {"department_id": 17, "id": 174, "name": "Panel 03"}, {"department_id": 30, "id": 196, "name": "Panel 03"}, {"department_id": 23, "id": 191, "name": "Panel 03 A/C 02"}, {"department_id": 17, "id": 175, "name": "Panel 04"}, {"department_id": 30, "id": 197, "name": "Panel 04"}, {"department_id": 23, "id": 192, "name": "Panel 04 A/C 02"}, {"department_id": 40, "id": 201, "name": "lifter no 1"}, {"department_id": 33, "id": 200, "name": "p"}], "units": [{"id": 1, "name": "45Mtr"}, {"id": 2, "name": "D12 Phase-II"}, {"id": 3, "name": "D12 Phase-III"}]};
+  var unitSel = document.getElementById('unitSelect');
+  var deptSel = document.getElementById('deptSelect');
+
+  var preselectedDeptId = 9;
+  var initUnitId = null;
+  if (preselectedDeptId) {
+    var dept = data.departments.find(function(d) { return d.id === preselectedDeptId; });
+    if (dept) initUnitId = dept.unit_id;
+  }
+
+  function fillDepartments(unitId, selectedId) {
+    var items = unitId ? data.departments.filter(function(d) { return d.unit_id === unitId; }) : [];
+    CascadeUtil.fill(deptSel, items, {
+      placeholder: items.length ? '-- Select Department --' : '-- Select Unit first --',
+      selectedId: selectedId
+    });
+    deptSel.disabled = items.length === 0;
+  }
+
+  CascadeUtil.fill(unitSel, data.units, {placeholder: '-- Select Unit --', selectedId: initUnitId});
+  fillDepartments(initUnitId, preselectedDeptId);
+
+  unitSel.addEventListener('change', function() {
+    fillDepartments(unitSel.value ? parseInt(unitSel.value) : null, null);
+  });
+
+  var templateSelect = document.getElementById('templateSelect');
+  if (templateSelect) {
+    var preview = document.getElementById('templatePreview');
+    var previewBody = document.getElementById('templatePreviewBody');
+    templateSelect.addEventListener('change', function() {
+      var id = templateSelect.value;
+      if (!id) { preview.style.display = 'none'; return; }
+      fetch('/api/templates/' + id + '/slots')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          previewBody.innerHTML = data.slots.map(function(s) {
+            var tracks = [];
+            if (s.track_amp) tracks.push('Amp');
+            if (s.track_temp) tracks.push('Temp');
+            return '<tr><td>' + s.name + '</td><td>' + (s.tag_number || '—') + '</td><td>' + s.device_type + '</td><td>' + tracks.join(' & ') + '</td><td>' +
+                   (s.rated_amp != null ? s.rated_amp : '—') + ' A / ' + (s.rated_temp != null ? s.rated_temp : '—') + ' °C</td></tr>';
+          }).join('');
+          preview.style.display = 'block';
+        });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<title>Edit Machine Template</title>
+<link rel="icon" type="image/png" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<script>
+// Runs before the page paints: the sidebar is hidden on EVERY page load.
+// It only opens when the user clicks the arrow button.
+document.documentElement.classList.add('sidebar-hidden-init');
+</script>
+
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        
+        <i class="bi bi-speedometer2"></i>
+        
+      </div>
+      <div>
+        <div class="brand-title">Hub Amp &amp; Temp</div>
+        <div class="brand-subtitle">Monitoring System</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-link ">
+        <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+      </a>
+      <a href="/reports" class="nav-link ">
+        <i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span>
+      </a>
+
+      
+      <div class="nav-section-label">Manage Records</div>
+      <a href="/units" class="nav-link ">
+        <i class="bi bi-building"></i><span>Units</span>
+      </a>
+      <a href="/departments" class="nav-link ">
+        <i class="bi bi-diagram-3-fill"></i><span>Departments</span>
+      </a>
+      <a href="/machines" class="nav-link ">
+        <i class="bi bi-gear-fill"></i><span>Machines</span>
+      </a>
+      <a href="/devices" class="nav-link ">
+        <i class="bi bi-lightning-charge-fill"></i><span>VFDs &amp; Motors</span>
+      </a>
+      <a href="/technicians" class="nav-link ">
+        <i class="bi bi-person-badge"></i><span>Technicians</span>
+      </a>
+      <a href="/templates" class="nav-link active">
+        <i class="bi bi-diagram-3"></i><span>Machine Templates</span>
+      </a>
+      
+
+      
+      <div class="nav-section-label">Administration</div>
+      <a href="/users" class="nav-link ">
+        <i class="bi bi-people-fill"></i><span>Users</span>
+      </a>
+      <a href="/settings" class="nav-link ">
+        <i class="bi bi-sliders"></i><span>Settings</span>
+      </a>
+      
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Administrator</div>
+          <div class="user-role role-admin">Admin</div>
+        </div>
+      </div>
+      <a href="/logout" class="logout-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </div>
+  </aside>
+
+  <button type="button" class="sidebar-toggle" id="sidebarToggle" title="Show/hide sidebar">
+    <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+  </button>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar d-lg-none">
+      <span class="topbar-title"><i class="bi bi-cpu-fill me-1"></i> Hub Amp &amp; Temp</span>
+    </div>
+
+    <div class="content-inner">
+      
+        
+      
+
+      
+
+<div class="form-breadcrumb">
+  <a href="/templates"><i class="bi bi-arrow-left"></i> Machine Templates</a> / Edit
+</div>
+<div class="form-page-header">
+  <div class="form-page-icon"><i class="bi bi-diagram-3"></i></div>
+  <div>
+    <h1 class="page-title mb-0">Edit Machine Template</h1>
+    <div class="page-subtitle">Define the standard set of VFDs/Motors for this type of machine</div>
+  </div>
+</div>
+
+<div class="form-card" style="max-width: 920px;">
+  <form method="POST" id="templateForm">
+    <div class="mb-3">
+      <label class="form-label">Template Name <span class="required-mark">*</span></label>
+      <input type="text" name="name" class="form-control" value="E-32" placeholder="e.g. Standard Ring Frame" required autofocus>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Description <span class="text-muted small">(optional)</span></label>
+      <input type="text" name="description" class="form-control" value="Comber (45MTR)" placeholder="e.g. Used for all Ring Frame machines in Spinning">
+    </div>
+
+    <div class="form-section-title">VFD / Motor Slots</div>
+    <div class="form-hint mb-3 mt-n2">
+      Every slot here becomes a real device the moment this template is applied to a machine — including its
+      nameplate data. If one particular motor is different, you can still edit that device individually afterwards.
+    </div>
+
+    <div id="slotRows"></div>
+
+    <button type="button" id="addSlotBtn" class="btn btn-sm btn-outline-secondary mb-4">
+      <i class="bi bi-plus-lg me-1"></i> Add Slot
+    </button>
+
+    <div>
+      <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i> Save Template</button>
+      <a href="/templates" class="btn btn-outline-secondary px-4">Cancel</a>
+    </div>
+  </form>
+</div>
+
+
+    </div>
+  </main>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Shared helper: fills a <select> with options from an array of {id, name, ...}
+window.CascadeUtil = {
+  fill: function(selectEl, items, opts) {
+    if (!selectEl) return;
+    opts = opts || {};
+    var html = '<option value="">' + (opts.placeholder || 'All') + '</option>';
+    items.forEach(function(item) {
+      var label = opts.label ? opts.label(item) : item.name;
+      var selected = (opts.selectedId != null && String(item.id) === String(opts.selectedId)) ? ' selected' : '';
+      html += '<option value="' + item.id + '"' + selected + '>' + label + '</option>';
+    });
+    selectEl.innerHTML = html;
+  }
+};
+</script>
+
+<script>
+(function() {
+  const shell = document.getElementById('appShell');
+  const toggleBtn = document.getElementById('sidebarToggle');
+  const toggleIcon = document.getElementById('sidebarToggleIcon');
+  const overlay = document.getElementById('sidebarOverlay');
+  const mainContent = document.getElementById('mainContent');
+  const STORAGE_KEY = 'vfdMonitorSidebarHidden';
+
+  function isHidden() { return shell.classList.contains('sidebar-hidden'); }
+
+  function applyState(hidden) {
+    if (hidden) {
+      shell.classList.add('sidebar-hidden');
+      document.documentElement.classList.add('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-right';
+    } else {
+      shell.classList.remove('sidebar-hidden');
+      document.documentElement.classList.remove('sidebar-hidden-init');
+      toggleIcon.className = 'bi bi-chevron-left';
+    }
+  }
+
+  function showSidebar() {
+    applyState(false);
+    try { localStorage.setItem(STORAGE_KEY, 'false'); } catch (e) {}
+  }
+
+  function hideSidebar() {
+    applyState(true);
+    try { localStorage.setItem(STORAGE_KEY, 'true'); } catch (e) {}
+  }
+
+  function toggleSidebar() {
+    isHidden() ? showSidebar() : hideSidebar();
+    // let any width-dependent content (tables, etc.) recalculate after the transition finishes
+    setTimeout(function() { window.dispatchEvent(new Event('resize')); }, 250);
+  }
+
+  // Every page (and every reload) starts with the sidebar hidden.
+  applyState(true);
+
+  toggleBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleSidebar();
+  });
+
+  // On mobile, tapping the dimmed overlay behind the open drawer closes it.
+  overlay.addEventListener('click', hideSidebar);
+
+  // Escape also closes the open sidebar.
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc') hideSidebar();
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  var deviceTypes = ["VFD", "Motor"];
+
+  var initialSlots = [
+    
+      
+      {
+        id: 223,
+        name: "Main Motor", type: "VFD",
+        tag_number: "M1",
+        rated_amp: 20.0,
+        rated_temp: 60.0,
+        track_amp: true, track_temp: true,
+        nameplate_kw: 11.0,
+        nameplate_amp: 24.0,
+        nameplate_volt: 400.0,
+        nameplate_rpm: null,
+        nameplate_power_type: "AC",
+        nameplate_notes: "CIMR-F7R4011 JMB 480 V 3-Phase 24A 18kVA",
+        is_sync_motor: false,
+        resolver_encoder_type: null,
+        resolver_encoder_model: null,
+        resolver_encoder_notes: null
+      },
+      
+      {
+        id: 224,
+        name: "Main Motor", type: "Motor",
+        tag_number: "M1",
+        rated_amp: 20.0,
+        rated_temp: 60.0,
+        track_amp: true, track_temp: true,
+        nameplate_kw: 11.0,
+        nameplate_amp: 23.0,
+        nameplate_volt: 415.0,
+        nameplate_rpm: 1440,
+        nameplate_power_type: "AC",
+        nameplate_notes: null,
+        is_sync_motor: false,
+        resolver_encoder_type: null,
+        resolver_encoder_model: null,
+        resolver_encoder_notes: null
+      },
+      
+    
+  ];
+
+  var container = document.getElementById('slotRows');
+  var rowIndex = 0;
+
+  function esc(v) { return (v || '').toString().replace(/"/g, '&quot;'); }
+  function numVal(v) { return (v !== null && v !== undefined) ? v : ''; }
+
+  function addRow(slot) {
+    slot = slot || {};
+    rowIndex++;
+    var hasNameplate = !!(slot.nameplate_kw || slot.nameplate_amp || slot.nameplate_volt || slot.nameplate_rpm || slot.nameplate_power_type || slot.nameplate_notes || slot.is_sync_motor);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'template-slot-row';
+    wrap.innerHTML =
+      '<input type="hidden" name="slot_id[]" value="' + (slot.id != null ? slot.id : '') + '">' +
+      '<div class="row g-2 align-items-end">' +
+        '<div class="col-md-3">' +
+          '<label class="form-label small mb-1">Name</label>' +
+          '<input type="text" name="slot_name[]" class="form-control form-control-sm" placeholder="e.g. Main Drive VFD" value="' + esc(slot.name) + '">' +
+        '</div>' +
+        '<div class="col-md-2">' +
+          '<label class="form-label small mb-1">Type</label>' +
+          '<select name="slot_type[]" class="form-select form-select-sm">' +
+            deviceTypes.map(function(t) { return '<option value="' + t + '"' + (slot.type===t ? ' selected' : '') + '>' + t + '</option>'; }).join('') +
+          '</select>' +
+        '</div>' +
+        '<div class="col-md-2">' +
+          '<label class="form-label small mb-1">Tag #</label>' +
+          '<input type="text" name="slot_tag_number[]" class="form-control form-control-sm" placeholder="e.g. VFD-01" value="' + esc(slot.tag_number) + '">' +
+        '</div>' +
+        '<div class="col-md-2">' +
+          '<label class="form-label small mb-1">Target Amp</label>' +
+          '<input type="number" step="0.01" name="slot_rated_amp[]" class="form-control form-control-sm" placeholder="A" value="' + numVal(slot.rated_amp) + '">' +
+        '</div>' +
+        '<div class="col-md-2">' +
+          '<label class="form-label small mb-1">Target Temp</label>' +
+          '<input type="number" step="0.01" name="slot_rated_temp[]" class="form-control form-control-sm" placeholder="°C" value="' + numVal(slot.rated_temp) + '">' +
+        '</div>' +
+        '<div class="col-md-1 d-flex align-items-center gap-2">' +
+          '<button type="button" class="btn btn-sm btn-outline-danger remove-slot-btn" title="Remove"><i class="bi bi-trash"></i></button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="d-flex gap-3 mt-2 mb-1 align-items-center">' +
+        '<label class="d-flex align-items-center gap-1 small">' +
+          '<input type="hidden" name="slot_track_amp[]" value="' + (slot.track_amp !== false ? '1' : '0') + '">' +
+          '<input type="checkbox" class="track-amp-cb"' + (slot.track_amp !== false ? ' checked' : '') + '> Track Amp' +
+        '</label>' +
+        '<label class="d-flex align-items-center gap-1 small">' +
+          '<input type="hidden" name="slot_track_temp[]" value="' + (slot.track_temp !== false ? '1' : '0') + '">' +
+          '<input type="checkbox" class="track-temp-cb"' + (slot.track_temp !== false ? ' checked' : '') + '> Track Temp' +
+        '</label>' +
+        '<button type="button" class="btn btn-sm btn-link p-0 toggle-nameplate-btn">' + (hasNameplate ? 'Hide' : '+ Add') + ' nameplate &amp; sync motor details</button>' +
+      '</div>' +
+      '<div class="nameplate-slot-fields" style="display:' + (hasNameplate ? 'block' : 'none') + '; background:#fafbfd; border:1px solid var(--table-border); border-radius:10px; padding:12px 14px; margin-bottom:10px;">' +
+        '<div class="row g-2">' +
+          '<div class="col-md-2"><label class="form-label small mb-1">Power (kW)</label><input type="number" step="0.01" name="slot_nameplate_kw[]" class="form-control form-control-sm" value="' + numVal(slot.nameplate_kw) + '"></div>' +
+          '<div class="col-md-2"><label class="form-label small mb-1">Nameplate Amp</label><input type="number" step="0.01" name="slot_nameplate_amp[]" class="form-control form-control-sm" value="' + numVal(slot.nameplate_amp) + '"></div>' +
+          '<div class="col-md-2"><label class="form-label small mb-1">Voltage (V)</label><input type="number" step="0.01" name="slot_nameplate_volt[]" class="form-control form-control-sm" value="' + numVal(slot.nameplate_volt) + '"></div>' +
+          '<div class="col-md-2"><label class="form-label small mb-1">RPM</label><input type="number" step="1" name="slot_nameplate_rpm[]" class="form-control form-control-sm" value="' + numVal(slot.nameplate_rpm) + '"></div>' +
+          '<div class="col-md-4"><label class="form-label small mb-1">Power Type</label><select name="slot_nameplate_power_type[]" class="form-select form-select-sm">' +
+            '<option value=""' + (!slot.nameplate_power_type ? ' selected' : '') + '>-- Not set --</option>' +
+            '<option value="AC"' + (slot.nameplate_power_type==='AC' ? ' selected' : '') + '>AC</option>' +
+            '<option value="DC"' + (slot.nameplate_power_type==='DC' ? ' selected' : '') + '>DC</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<div class="mt-2">' +
+          '<label class="form-label small mb-1">Nameplate Notes <span class="text-muted">(frame, Hz, poles, duty, IP rating...)</span></label>' +
+          '<input type="text" name="slot_nameplate_notes[]" class="form-control form-control-sm" value="' + esc(slot.nameplate_notes) + '">' +
+        '</div>' +
+        '<div class="mt-3">' +
+          '<label class="d-flex align-items-center gap-1 small">' +
+            '<input type="hidden" name="slot_is_sync_motor[]" value="' + (slot.is_sync_motor ? '1' : '0') + '">' +
+            '<input type="checkbox" class="sync-motor-cb"' + (slot.is_sync_motor ? ' checked' : '') + '> Synchronizing/servo motor with a resolver or encoder' +
+          '</label>' +
+        '</div>' +
+        '<div class="resolver-fields row g-2 mt-1" style="display:' + (slot.is_sync_motor ? 'flex' : 'none') + ';">' +
+          '<div class="col-md-4"><label class="form-label small mb-1">Feedback Type</label><input type="text" name="slot_resolver_type[]" class="form-control form-control-sm" placeholder="e.g. Resolver" value="' + esc(slot.resolver_encoder_type) + '"></div>' +
+          '<div class="col-md-4"><label class="form-label small mb-1">Model / Part #</label><input type="text" name="slot_resolver_model[]" class="form-control form-control-sm" value="' + esc(slot.resolver_encoder_model) + '"></div>' +
+          '<div class="col-md-4"><label class="form-label small mb-1">Notes</label><input type="text" name="slot_resolver_notes[]" class="form-control form-control-sm" value="' + esc(slot.resolver_encoder_notes) + '"></div>' +
+        '</div>' +
+      '</div>';
+
+    wrap.querySelector('.track-amp-cb').addEventListener('change', function() {
+      this.previousElementSibling.value = this.checked ? '1' : '0';
+    });
+    wrap.querySelector('.track-temp-cb').addEventListener('change', function() {
+      this.previousElementSibling.value = this.checked ? '1' : '0';
+    });
+    var toggleBtn = wrap.querySelector('.toggle-nameplate-btn');
+    var nameplateBox = wrap.querySelector('.nameplate-slot-fields');
+    toggleBtn.addEventListener('click', function() {
+      var showing = nameplateBox.style.display !== 'none';
+      nameplateBox.style.display = showing ? 'none' : 'block';
+      toggleBtn.textContent = (showing ? '+ Add' : 'Hide') + ' nameplate & sync motor details';
+    });
+    var syncCb = wrap.querySelector('.sync-motor-cb');
+    var resolverFields = wrap.querySelector('.resolver-fields');
+    syncCb.addEventListener('change', function() {
+      this.previousElementSibling.value = this.checked ? '1' : '0';
+      resolverFields.style.display = this.checked ? 'flex' : 'none';
+    });
+
+    wrap.querySelector('.remove-slot-btn').addEventListener('click', function() {
+      wrap.remove();
+    });
+    container.appendChild(wrap);
+  }
+
+  if (initialSlots.length) {
+    initialSlots.forEach(addRow);
+  } else {
+    addRow();
+  }
+
+  document.getElementById('addSlotBtn').addEventListener('click', function() { addRow(); });
+})();
+</script>
+
+</body>
+</html>
