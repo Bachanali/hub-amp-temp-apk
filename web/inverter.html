@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/appicon">
+  <title>HUB Amp-Temp · Inverter</title>
+  <link rel="stylesheet" href="/static/vendor/tailwind.css?v=20260714a" />
+  <script defer src="/static/vendor/chart.umd.min.js?v=20260724h"></script>
+  <script defer src="/static/js/chart-mobile.js?v=20261214b"></script>
+  <script defer src="/static/js/tooltip-side.js?v=20261213b"></script>
+  <link rel="stylesheet" href="/static/vendor/fonts.css?v=20260714a" />
+  <link rel="stylesheet" href="/static/css/mobile.css?v=20261214a" />
+  <style>
+    /* local Tailwind ab <link> me hai (inline style se pehle), is liye 'hidden'
+       ko explicit jeetna zaroori hai - warna d2ord/hidden panels dikhte rehte hain */
+    .hidden{display:none!important}
+    :root,[data-theme="dark"]{--bg:#0b0f14;--surface:#121a23;--surface-2:#18222e;--border:#223040;--text:#e8eef5;--text-dim:#8aa0b5;--accent:#f5a623; --accent-strong:#0e968a;--accent-2:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--offline:#64748b;--glow:0 0 0 1px var(--border),0 8px 30px rgba(0,0,0,.35)}
+    body{background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--accent) 8%,transparent),transparent),var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif}
+    .surface{background:var(--surface);border:1px solid var(--border);box-shadow:var(--glow);transition:transform .15s ease,box-shadow .15s ease}
+    .metric{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+    input,select{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.45rem .6rem;outline:none;font-size:.85rem}
+    input:focus,select:focus{border-color:var(--accent)}
+    .btn{border-radius:8px;padding:.4rem .7rem;font-size:.8rem;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;transition:transform .1s ease,background .15s ease}
+    .btn:hover{background:var(--surface);transform:translateY(-1px)}
+    #kpis > .surface{position:relative;overflow:hidden}
+    #kpis > .surface::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));opacity:.5;transition:opacity .2s}
+    #kpis > .surface:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--accent),0 14px 36px rgba(0,0,0,.4)}
+    #kpis > .surface:hover::before{opacity:1}
+    /* 🔔 patch56 — sections sirf heading chips; bars hover-par POPUP card */
+    #tagsStrip{display:flex;flex-wrap:wrap;gap:.55rem;align-items:flex-start;position:relative;z-index:5}
+    .tag-group{position:relative;flex:0 0 auto;border:1px solid var(--border);border-radius:10px;
+      background:var(--surface);box-shadow:var(--shadow)}
+    .tag-group:hover{border-color:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+    .group-title{font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+      color:var(--text);padding:.42rem .7rem;border-bottom:1px solid var(--border);
+      background:var(--surface-2);display:flex;align-items:center;gap:.5rem;
+      border-left:3px solid var(--accent)}
+    .group-title .gcount{font-size:.6rem;font-weight:600;color:var(--text-dim);
+      background:var(--surface);border:1px solid var(--border);border-radius:999px;
+      padding:.02rem .45rem;letter-spacing:0;text-transform:none}
+    /* har section ka alag accent */
+    .tag-group:nth-child(2) .group-title{border-left-color:var(--accent-2)}
+    .tag-group:nth-child(3) .group-title{border-left-color:var(--warn)}
+    .tag-group:nth-child(4) .group-title{border-left-color:var(--ok)}
+    .tag-group:nth-child(5) .group-title{border-left-color:var(--danger)}
+    /* bars = popup tool card: sirf heading par mouse ane par */
+    .tag-bars{display:none;position:absolute;top:100%;left:0;margin-top:6px;z-index:80;
+      flex-direction:column;gap:.22rem;padding:.5rem;min-width:240px;max-height:62vh;overflow-y:auto;
+      background:var(--surface);border:1px solid var(--border);border-radius:10px;
+      box-shadow:0 18px 40px rgba(0,0,0,.4)}
+    .tag-bars::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}  /* hover bridge */
+    .tag-group:hover .tag-bars{display:flex}
+    .tag-group:last-child .tag-bars{left:auto;right:0}
+    .group-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.62rem;
+      padding:.4rem .5rem;gap:.4rem}
+    .tag-bar{font-size:.63rem;padding:.18rem .4rem;gap:.3rem;overflow:hidden}
+    .tag-bar b{font-size:.66rem}
+    .tag-bar{display:flex;align-items:center;gap:.4rem;padding:.18rem .5rem;
+      border-radius:6px;border:1px solid var(--border);background:var(--surface-2);
+      font-size:.66rem;color:var(--text-dim);white-space:nowrap;line-height:1.25;
+      width:100%;box-sizing:border-box}
+    .tag-bar b{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--text)}
+    #kpis .kpiv{background:linear-gradient(135deg,var(--text),var(--text-dim));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .chartcard:hover{box-shadow:0 0 0 1px var(--border),0 12px 30px rgba(0,0,0,.28)}
+    .livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);position:relative}
+    .livedot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ring 1.8s infinite}
+    .chip{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;font-size:.72rem;transition:transform .1s ease}
+    .chip:hover{transform:translateY(-1px)}
+    .chip.on{color:#11161c;border:none;font-weight:600}
+    .chip .dot{width:8px;height:8px;border-radius:50%}
+    @keyframes ring{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
+    ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+    .navlink{color:var(--text);text-decoration:none}
+    .perm-gated{display:none!important}   /* patch48 — pehle paint se hidden */
+
+    /* Daily/Monthly kWh charts: default stacked; SIRF mobile landscape me
+       ek hi line me side-by-side (baqi sab views pehle jaise). */
+    .inv-energy-row{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+    @media (orientation: landscape) and (max-height: 500px){
+      /* Daily kWh me 31 bars (zyada) -> usay zyada jagah; Monthly me sirf
+         12 (kam) -> thori kam width. Taqseem ~60/40. */
+      .inv-energy-row{grid-template-columns:2.3fr 1fr}
+    }
+    .navlink:hover{background:var(--surface-2)}
+    body.nav-collapsed #sidebar{display:none}
+
+    /* Tag history multi-select dropdown */
+    .tag-ms{position:relative;min-width:220px}
+    .tag-ms-btn{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;
+      min-width:220px;padding:.45rem .7rem;border-radius:8px;border:1px solid var(--border);
+      background:var(--surface-2);color:var(--text);cursor:pointer;font-size:.8rem}
+    .tag-ms-btn:hover{border-color:var(--accent)}
+    .tag-ms-caret{color:var(--text-dim);font-size:.75rem}
+    .tag-ms-panel{position:absolute;top:calc(100% + 6px);right:0;z-index:1200;width:min(360px,86vw);
+      max-height:340px;overflow:auto;background:var(--surface);border:1px solid var(--border);
+      border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .tag-ms-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+      padding:.65rem .75rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+    .tag-ms-list{padding:.35rem}
+    .tag-ms-item{display:flex;align-items:center;gap:.6rem;padding:.45rem .5rem;border-radius:8px;cursor:pointer;font-size:.78rem;color:var(--text)}
+    .tag-ms-item:hover{background:var(--surface-2)}
+    .tag-ms-item input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+    .tag-ms-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+    .tag-ms-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  </style>
+  <link rel="stylesheet" href="/static/css/brand.css?v=20260902a" />
+  <style id="themeVars">:root{--accent:#0062ff;--accent-strong:#004cc7;--accent-ink:#ffffff}</style>
+</head>
+<body class="min-h-screen flex nav-collapsed">
+  <aside id="sidebar" class="w-60 shrink-0 min-h-screen flex flex-col">
+    <div class="px-5 py-5 flex items-center gap-3" style="border-bottom:1px solid var(--border)">
+      <div id="brandIcon" class="w-9 h-9 rounded-xl grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,var(--accent),var(--accent-strong));box-shadow:0 2px 10px rgba(0,0,0,.18)"><span class="text-black font-bold">☀</span></div>
+      <div><div id="brandNameSide" class="font-bold tracking-tight leading-none">HUB Amp-Temp</div><div id="brandLabelSide" class="text-[11px]" style="color:var(--text-dim)">Plant Monitoring</div></div>
+    </div>
+    <nav class="flex-1 py-3 text-sm">
+      <a href="/plant-overview" class="navlink flex items-center gap-3 px-5 py-3">🏠 Dashboard</a>
+      <a href="/departments" class="navlink flex items-center gap-3 px-5 py-3">🏭 Departments</a>
+      <a href="/weather" class="navlink flex items-center gap-3 px-5 py-3">🌤️ Weather Station</a>
+      <a href="/setup" class="navlink nav-config perm-gated flex items-center gap-3 px-5 py-3">⚙️ Setup</a>
+      <a href="/data-editor" class="navlink nav-admin perm-gated flex items-center gap-3 px-5 py-3">✏️ Data Editor</a>
+      <a href="/models" class="navlink nav-config perm-gated flex items-center gap-3 px-5 py-3">🗺️ Register Maps</a>
+      <a href="/logging" class="navlink nav-config perm-gated flex items-center gap-3 px-5 py-3">📝 Data Logging</a>
+      <a href="/reports" class="navlink flex items-center gap-3 px-5 py-3">📊 Reports</a>
+      <a href="/alarms" class="navlink nav-alarm perm-gated flex items-center gap-3 px-5 py-3">🔔 Alarms</a>
+      <a href="/connectivity" class="navlink nav-admin perm-gated flex items-center gap-3 px-5 py-3">🔗️ Connectivity</a>
+      <a href="/users" class="navlink nav-admin perm-gated flex items-center gap-3 px-5 py-3">👤️ User Management</a>
+    </nav>
+    <div class="px-5 py-4 text-[11px]" style="border-top:1px solid var(--border);color:var(--text-dim)">
+      <div class="flex items-center justify-between">
+        <span id="userBadge" class="metric"></span>
+        <button id="logoutBtn" class="btn" style="padding:.2rem .55rem">Logout</button>
+      </div>
+    </div>
+  </aside>
+  <div class="flex-1 min-w-0">
+  <header class="px-7 py-4 flex flex-wrap items-center gap-3">
+    <button id="navToggle" class="btn" style="padding:.3rem .65rem;font-size:1rem" title="Hide/Show sidebar">◀</button>
+    <div>
+      <div class="font-bold leading-none flex items-center gap-2"><span id="hTitle">Inverter</span> <span id="hDot" class="livedot"></span></div>
+      <div class="text-xs" style="color:var(--text-dim)" id="hSub">Live inverter dashboard</div>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <button type="button" class="dashAlarmBtn" data-alarm-popup title="Saare alarms dekhein"><span class="dashAlarmDot"></span>Alarms <span class="dashAlarmCnt">0</span></button>
+      <span class="text-xs metric" id="hUpdated" style="color:var(--text-dim)"></span>
+      <a href="#" id="deptLink" class="btn">Department ↗</a>
+      <a href="/" class="btn">← Home</a>
+    </div>
+  </header>
+
+  <main class="p-7 space-y-6">
+    <div class="kpirow grid gap-4" id="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+
+    <div class="text-xs mb-2 font-semibold" style="color:var(--text-dim)">All enabled tags (latest)</div>
+    <div id="tagsStrip"></div>
+
+    <!-- Tag history -->
+    <div class="surface chartcard rounded-xl p-5">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <h2 class="panel-title font-semibold">Tag history</h2>
+        <div class="ml-auto flex flex-wrap items-center gap-2 text-xs">
+          <div class="tag-ms" id="tagMs">
+            <button type="button" class="tag-ms-btn metric" id="tagMsBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="tagMsLabel">Select tags</span>
+              <span class="tag-ms-caret">▾</span>
+            </button>
+            <div class="tag-ms-panel hidden" id="tagMsPanel">
+              <div class="tag-ms-head">
+                <span style="font-weight:700;color:var(--text)">Chart tags</span>
+                <div style="display:flex;gap:.35rem">
+                  <button type="button" class="btn" id="tagAll" style="padding:.2rem .45rem;font-size:.68rem">All</button>
+                  <button type="button" class="btn" id="tagClear" style="padding:.2rem .45rem;font-size:.68rem">Clear</button>
+                </div>
+              </div>
+              <div id="tagMsList" class="tag-ms-list"></div>
+            </div>
+          </div>
+          <select id="rangeQuick" class="metric">
+            <option value="6">Last 6h</option><option value="24" selected>Last 24h</option>
+            <option value="72">Last 3 days</option><option value="168">Last 7 days</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <input autocomplete="off" id="rangeFrom" type="date" class="metric hidden" />
+          <input autocomplete="off" id="rangeTo" type="date" class="metric hidden" />
+          <button id="rangeApply" class="btn hidden">Apply</button>
+          <button id="histExport" class="btn">⬇ Excel</button>
+        </div>
+      </div>
+      <div class="h-80"><canvas id="histChart"></canvas></div>
+    </div>
+
+    <!-- Daily + Monthly kWh (mobile landscape me side-by-side) -->
+    <div class="inv-energy-row">
+    <!-- Daily kWh -->
+    <div class="surface chartcard rounded-xl p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <h2 class="panel-title font-semibold">Daily generation (kWh)</h2>
+        <span id="dailyTotal" class="metric text-xs" style="color:var(--text-dim)"></span>
+        <button id="dailyExport" class="btn ml-auto text-xs">⬇ Excel</button>
+        <input autocomplete="off" id="month" type="month" class="metric text-xs" />
+      </div>
+      <div class="h-64"><canvas id="dailyChart"></canvas></div>
+    </div>
+
+    <!-- Monthly kWh -->
+    <div class="surface chartcard rounded-xl p-5">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <h2 class="panel-title font-semibold">Monthly generation (kWh)</h2>
+        <span id="monthlyTotal" class="metric text-xs" style="color:var(--text-dim)"></span>
+        <button id="monthlyExport" class="btn ml-auto text-xs">⬇ Excel</button>
+        <select id="year" class="metric text-xs"></select>
+      </div>
+      <div class="h-64"><canvas id="monthlyChart"></canvas></div>
+    </div>
+    </div>
+  </main>
+  </div>
+  <script defer src="/static/js/inverter.js?v=20261213a"></script>
+  <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
+  <script defer src="/static/js/sidebar-alarms.js?v=20261126a"></script>
+  <script defer src="/static/js/alarm-popup.js?v=20261205c"></script>
+</body>
+</html>

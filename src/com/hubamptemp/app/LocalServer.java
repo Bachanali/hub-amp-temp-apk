@@ -54,26 +54,18 @@ public final class LocalServer {
     private static final Map<String, String> PAGE_ROUTES = new HashMap<>();
 
     static {
-        PAGE_ROUTES.put("/", "index.html");
+        String[] indexRoutes = {
+                "/", "/dashboard", "/dashboard2", "/plant-overview", "/departments",
+                "/alarms", "/setup", "/models", "/logging", "/reports",
+                "/connectivity", "/users"
+        };
+        for (String route : indexRoutes) PAGE_ROUTES.put(route, "index.html");
         PAGE_ROUTES.put("/login", "login.html");
-        PAGE_ROUTES.put("/units", "units.html");
-        PAGE_ROUTES.put("/units/add", "unit_form.html");
-        PAGE_ROUTES.put("/departments", "departments.html");
-        PAGE_ROUTES.put("/departments/add", "department_form.html");
-        PAGE_ROUTES.put("/machines", "machines.html");
-        PAGE_ROUTES.put("/machines/add", "machine_form.html");
-        PAGE_ROUTES.put("/devices", "devices.html");
-        PAGE_ROUTES.put("/devices/add", "device_form.html");
-        PAGE_ROUTES.put("/readings", "readings.html");
-        PAGE_ROUTES.put("/readings/add", "reading_form.html");
-        PAGE_ROUTES.put("/reports", "reports.html");
-        PAGE_ROUTES.put("/users", "users.html");
-        PAGE_ROUTES.put("/users/add", "user_form.html");
-        PAGE_ROUTES.put("/settings", "settings.html");
-        PAGE_ROUTES.put("/technicians", "technicians.html");
-        PAGE_ROUTES.put("/technicians/add", "technician_form.html");
-        PAGE_ROUTES.put("/templates", "templates.html");
-        PAGE_ROUTES.put("/templates/add", "template_form.html");
+        PAGE_ROUTES.put("/weather", "weather.html");
+        PAGE_ROUTES.put("/department", "department.html");
+        PAGE_ROUTES.put("/inverter", "inverter.html");
+        PAGE_ROUTES.put("/report", "report.html");
+        PAGE_ROUTES.put("/data-editor", "data_editor.html");
     }
 
     private final Context context;
@@ -132,31 +124,20 @@ public final class LocalServer {
             Request req = readRequest(in);
             if (req == null) return;
 
-            boolean readOnly = "GET".equals(req.method) || "HEAD".equals(req.method);
-
-            if (readOnly && req.path.startsWith("/static/")) {
+            if (req.path.startsWith("/static/")) {
                 if (serveAsset(req.path.substring(1), req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            // ID detail pages use one generic shell; the route comes from the URL.
-            if (readOnly && isDetailPath(req.path)) {
-                if (serveAsset("detail.html", req, out)) return;
+            String page = PAGE_ROUTES.get(req.path);
+            if (page != null) {
+                if (serveAsset(page, req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
             }
 
-            if (readOnly) {
-                String page = PAGE_ROUTES.get(req.path);
-                if (page != null) {
-                    if (serveAsset(page, req, out)) return;
-                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
-            }
-
-            if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
+            if ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path)) {
                 if (serveAsset("appicon.png", req, out)) return;
                 writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
                 return;
@@ -170,25 +151,6 @@ public final class LocalServer {
     }
 
     // ---------------------------------------------------------------- static assets
-
-    private static boolean isDetailPath(String path) {
-        if (path == null) return false;
-        String[] p = path.split("/");
-        if (p.length < 3 || !p[2].matches("\\d+")) return false;
-        switch (p[1]) {
-            case "units":
-            case "departments":
-            case "machines":
-            case "devices":
-            case "readings":
-            case "technicians":
-            case "templates":
-            case "users":
-                return true;
-            default:
-                return false;
-        }
-    }
 
     private boolean serveAsset(String assetPath, Request req, OutputStream out) throws IOException {
         if (assetPath.contains("..")) return false;

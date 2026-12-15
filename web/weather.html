@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/appicon">
+  <title>HUB Amp-Temp · Weather Station</title>
+  <link rel="stylesheet" href="/static/vendor/tailwind.css?v=20260714a" />
+  <script defer src="/static/vendor/chart.umd.min.js?v=20260724h"></script>
+  <script defer src="/static/js/chart-mobile.js?v=20261214b"></script>
+  <script defer src="/static/js/tooltip-side.js?v=20261213b"></script>
+  <link rel="stylesheet" href="/static/vendor/fonts.css?v=20260714a" />
+  <link rel="stylesheet" href="/static/css/mobile.css?v=20261214a" />
+  <style>
+    .hidden{display:none!important}
+    :root,[data-theme="dark"]{--bg:#0b0f14;--surface:#121a23;--surface-2:#18222e;--border:#223040;--text:#e8eef5;--text-dim:#8aa0b5;--accent:#f5a623;--accent-strong:#0e968a;--accent-2:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--offline:#64748b;--glow:0 0 0 1px var(--border),0 8px 30px rgba(0,0,0,.35)}
+    body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif}
+    .surface{background:var(--surface);border:1px solid var(--border);box-shadow:var(--glow)}
+    .metric{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+    select,input{background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.45rem .6rem;outline:none;font-size:.85rem}
+    .btn{border-radius:9px;padding:.4rem .75rem;font-size:.8rem;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+
+    /* ---- weather KPI cards (har metric ka apna rang) ---- */
+    .wcard{position:relative;overflow:hidden;border-radius:14px;padding:1rem 1.15rem;
+           transition:transform .15s ease, box-shadow .15s ease}
+    .wcard::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+    .wcard:hover{transform:translateY(-3px)}
+    .wcard .lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--text-mut,var(--text-dim))}
+    .wcard .val{font-family:'IBM Plex Mono',monospace;font-size:1.75rem;font-weight:700;margin-top:.35rem;line-height:1.05}
+    .wcard .unit{font-size:.8rem;font-weight:600;opacity:.85}
+    .wcard .sub{font-size:.7rem;color:var(--text-dim);margin-top:.4rem}
+    .w-irr::before{background:linear-gradient(90deg,#f5a623,#fbbf24)}   .w-irr .val{color:#d97706}
+    .w-tmp::before{background:linear-gradient(90deg,#ef4444,#fb7185)}   .w-tmp .val{color:#dc2626}
+    .w-hum::before{background:linear-gradient(90deg,#3b82f6,#38bdf8)}   .w-hum .val{color:#2563eb}
+    .w-wnd::before{background:linear-gradient(90deg,#22c55e,#4ade80)}   .w-wnd .val{color:#16a34a}
+    .w-dir::before{background:linear-gradient(90deg,#a855f7,#e879f9)}   .w-dir .val{color:#9333ea}
+    .w-prs::before{background:linear-gradient(90deg,#0ea5e9,#22d3ee)}   .w-prs .val{color:#0284c7}
+
+    /* ---- weather station hero (sky-themed) ---- */
+    .ws-hero{position:relative;overflow:hidden;border:none}
+    .ws-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:
+        radial-gradient(600px 240px at 8% -30%, rgba(56,189,248,.25), transparent 60%),
+        radial-gradient(500px 220px at 92% -20%, rgba(168,85,247,.14), transparent 60%),
+        linear-gradient(130deg, color-mix(in srgb, var(--accent) 12%, #ffffff) 0%, #fdfdfe 55%, color-mix(in srgb, #38bdf8 10%, #ffffff) 100%)}
+    .ws-hero>*{position:relative}
+    .ws-skyicon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+      font-size:1.7rem;background:linear-gradient(150deg,#38bdf8,#3b82f6);
+      box-shadow:0 8px 22px rgba(59,130,246,.35)}
+    .ws-sync{color:var(--text-dim)}
+    .wcard .lbl i{font-style:normal}
+
+    .ptitle{font-size:.95rem;font-weight:600;border-left:3px solid var(--accent);padding-left:.55rem}
+    .live-dot{width:8px;height:8px;border-radius:999px;background:var(--ok);display:inline-block;position:relative}
+    .live-dot::after{content:"";position:absolute;inset:0;border-radius:999px;background:var(--ok);animation:ring 1.8s infinite}
+    @keyframes ring{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
+    .stat-pill{display:inline-flex;gap:.35rem;align-items:center;padding:.15rem .55rem;border-radius:999px;
+               font-size:.7rem;border:1px solid var(--border);background:var(--surface-2)}
+
+    /* ---- interactive gauges ---- */
+    .gauge-grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+    .hg{display:flex;flex-direction:column;align-items:center;padding:.4rem .2rem .6rem;
+        border-radius:14px;transition:background .18s ease, box-shadow .18s ease;cursor:default}
+    .hg.hg-hot{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+    .hg-svg{width:100%;max-width:230px;height:auto;display:block;overflow:visible}
+    .hg-track{stroke:var(--surface-2);opacity:.9}
+    .hg-tick{stroke:var(--text-mut);opacity:.55}
+    .hg-tick-m{stroke:var(--text-mut);opacity:.3}
+    .hg-scale{fill:var(--text-mut);font-size:8px;font-family:'IBM Plex Mono',monospace;opacity:.85}
+    .hg-rose{fill:var(--text-dim);font-size:11px;font-weight:700;font-family:'IBM Plex Sans',sans-serif}
+    .hg-prog{transition:stroke .3s ease;filter:drop-shadow(0 1px 3px rgba(0,0,0,.12))}
+    .hg-needle{transition:fill .3s ease}
+    .hg-arrow{transition:fill .3s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+    .hg-arrow-tail{fill:var(--text-mut);opacity:.35}
+    .hg-hub{fill:var(--surface);stroke:var(--text-mut);stroke-width:1.4}
+    .hg-hub2{fill:var(--text-mut)}
+    .hg-val{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700}
+    .hg-val-sm{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;fill:var(--text)}
+    .hg-unit{fill:var(--text-mut);font-size:8.5px;font-weight:600;letter-spacing:.04em}
+    .hg-cap{margin-top:.15rem;font-size:.66rem;font-weight:700;letter-spacing:.09em;
+            text-transform:uppercase;color:var(--text-mut)}
+    .hg-badge{margin-top:.35rem;display:inline-flex;align-items:center;gap:.35rem;
+              padding:.12rem .55rem;border-radius:999px;font-size:.68rem;font-weight:600;
+              border:1px solid var(--border);background:var(--surface-2)}
+    .hg-badge-dot{width:7px;height:7px;border-radius:999px;background:var(--offline)}
+    .hg-tip{position:fixed;z-index:60;display:none;pointer-events:none;min-width:140px;
+            background:var(--surface);border:1px solid var(--border);border-radius:10px;
+            box-shadow:var(--shadow-lg,0 12px 30px rgba(0,0,0,.18));padding:.55rem .7rem;
+            font-size:.72rem;color:var(--text);line-height:1.5}
+    .hg-tip b{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;
+              color:var(--text-mut);font-weight:700;margin-bottom:.15rem}
+    .hg-tip-v{display:block;font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:700}
+    .hg-tip-s{display:block;color:var(--text-dim)}
+    .hg-tip-r{display:block;color:var(--text-mut);font-size:.66rem;margin-top:.15rem}
+    .zone-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.68rem;color:var(--text-dim)}
+    .zone-legend span{display:inline-flex;align-items:center;gap:.35rem}
+    .zone-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+    /* ---- per-chart controls (filter + export) ---- */
+    .chart-range{font-size:.72rem;padding:.2rem .5rem;border:1px solid var(--border);
+      border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;
+      font-family:'IBM Plex Sans',sans-serif}
+    .chart-range:hover{border-color:var(--accent)}
+    .chart-date{font-size:.72rem;padding:.2rem .4rem;border:1px solid var(--border);
+      border-radius:8px;background:var(--surface);color:var(--text);
+      font-family:'IBM Plex Sans',sans-serif;max-width:9.5rem}
+    .chart-date:hover{border-color:var(--accent)}
+    .chart-exp{font-size:.72rem;font-weight:600;padding:.2rem .55rem;border:1px solid var(--border);
+      border-radius:8px;background:var(--surface);color:var(--text-dim);cursor:pointer;
+      display:inline-flex;align-items:center;gap:.3rem;transition:all .15s ease}
+    .chart-exp:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+    .chart-tools{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto}
+
+    .navlink{color:var(--text);text-decoration:none}
+    .perm-gated{display:none!important}   /* patch48 — pehle paint se hidden */
+    .navlink:hover{background:var(--surface-2)}
+    .pulse{animation:pulse 2s infinite}@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+    body.nav-collapsed #sidebar{display:none}
+  </style>
+  <link rel="stylesheet" href="/static/css/brand.css?v=20260902a" />
+  <style id="themeVars">:root{--accent:#0062ff;--accent-strong:#004cc7;--accent-ink:#ffffff}</style>
+</head>
+<body class="min-h-screen flex nav-collapsed">
+  <aside id="sidebar" class="w-60 shrink-0 min-h-screen flex flex-col">
+    <div class="px-5 py-5 flex items-center gap-3" style="border-bottom:1px solid var(--border)">
+      <div id="brandIcon" class="w-9 h-9 rounded-xl grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,var(--accent),var(--accent-strong));box-shadow:0 2px 10px rgba(0,0,0,.18)">
+        <span class="text-black font-bold">☀</span>
+      </div>
+      <div>
+        <div id="brandNameSide" class="font-bold tracking-tight leading-none">HUB Amp-Temp</div>
+        <div id="brandLabelSide" class="text-[11px]" style="color:var(--text-dim)">Plant Monitoring</div>
+      </div>
+    </div>
+    <nav class="flex-1 py-3 text-sm">
+      <a href="/plant-overview" data-view="dashboard" class="navlink flex items-center gap-3 px-5 py-3 cursor-pointer">🏠 Dashboard</a>
+      <a href="/departments" data-view="departments" class="navlink flex items-center gap-3 px-5 py-3 cursor-pointer">🏭 Departments</a>
+      <a href="/weather" class="navlink active flex items-center gap-3 px-5 py-3 cursor-pointer">🌤️ Weather Station</a>
+      <a href="/setup" data-view="setup" id="navSetup" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer">⚙️ Setup</a>
+      <a href="/data-editor" id="navDataEditor" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer">✏️ Data Editor</a>
+      <a href="/models" data-view="models" id="navModels" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer">🗺️ Register Maps</a>
+      <a href="/logging" data-view="logging" id="navLogging" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer">📝 Data Logging</a>
+      <a href="/reports" data-view="reports" class="navlink flex items-center gap-3 px-5 py-3 cursor-pointer">📊 Reports</a>
+      <a href="/alarms" data-view="alarms" id="navAlarms" class="navlink nav-alarm perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer">🔔 Alarms</a>
+      <a href="/connectivity" data-view="connectivity" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer" id="navConnectivity">🔗️ Connectivity</a>
+      <a href="/users" data-view="users" class="navlink perm-gated flex items-center gap-3 px-5 py-3 cursor-pointer" id="navUsers">👤️ User Management</a>
+    </nav>
+    <div class="px-5 py-2 text-[10px]" style="color:var(--text-dim)" id="roleNote"></div>
+    <div class="px-5 py-4 text-[11px]" style="border-top:1px solid var(--border);color:var(--text-dim)">
+      <div class="flex items-center gap-2">
+        <span id="liveDot" class="w-2 h-2 rounded-full pulse" style="background:var(--ok)"></span>
+        <span id="liveText">Live · syncing…</span>
+        <span id="uiBuild" class="ml-auto text-[10px]" style="color:var(--text-dim)"></span>
+      </div>
+      <div id="modeBadge" class="mt-1 metric"></div>
+      <div id="lastUpdate" class="mt-1 metric"></div>
+      <div class="mt-3 pt-3 flex items-center justify-between" style="border-top:1px solid var(--border)">
+        <span id="userBadge" class="metric"></span>
+        <button id="logoutBtn" class="btn" style="padding:.2rem .55rem">Logout</button>
+      </div>
+    </div>
+  </aside>
+  <div class="flex-1 min-w-0">
+  <main class="max-w-[1600px] mx-auto p-6">
+    <!-- header -->
+    <div class="flex items-center gap-3 flex-wrap mb-5 p-5 rounded-xl surface ws-hero">
+      <button id="navToggle" class="btn" style="padding:.3rem .65rem;font-size:1rem" title="Hide/Show sidebar">◀</button>
+      <div class="ws-skyicon">🌤</div>
+      <div>
+        <h1 class="text-xl font-bold">Weather Station</h1>
+        <div class="text-sm" style="color:var(--text-dim)" id="wSub">Irradiance, temperature, humidity, wind &amp; pressure</div>
+        <div class="text-sm font-semibold mt-0.5" style="color:var(--text)" id="wHeadline">—</div>
+      </div>
+      <div class="ml-auto flex items-center gap-3 flex-wrap">
+        <button type="button" class="dashAlarmBtn" data-alarm-popup title="Saare alarms dekhein"><span class="dashAlarmDot"></span>Alarms <span class="dashAlarmCnt">0</span></button>
+        <span class="stat-pill"><span class="live-dot"></span><span id="wUpdated">--:--:--</span></span>
+        <span class="stat-pill ws-sync"><span id="wSyncState" class="metric">—</span></span>
+        <select id="wPlant" title="Jis plant ka weather station dekhna hai"
+                style="max-width:11.5rem"></select>
+        <select id="wRange">
+          <option value="today">Today</option>
+          <option value="24">Last 24h</option>
+          <option value="72">Last 3 days</option>
+          <option value="168">Last 7 days</option>
+        </select>
+        <input autocomplete="off" id="wRangeFrom" type="date" class="hidden" style="font-size:.8rem;padding:.4rem .5rem" />
+        <input autocomplete="off" id="wRangeTo" type="date" class="hidden" style="font-size:.8rem;padding:.4rem .5rem" />
+        <button id="wRefresh" class="btn">⟳ Refresh</button>
+      </div>
+    </div>
+
+    <!-- live cards -->
+    <div class="mb-5" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="surface wcard w-irr"><div class="lbl">☀️ Irradiance</div>
+        <div class="val"><span id="wIrr">—</span> <span class="unit">W/m²</span></div>
+        <div class="sub">peak today <span id="wIrrPeak">—</span></div></div>
+      <div class="surface wcard w-tmp"><div class="lbl">🌡️ Ambient Temp</div>
+        <div class="val"><span id="wTmp">—</span> <span class="unit">°C</span></div>
+        <div class="sub">min <span id="wTmpMin">—</span> · max <span id="wTmpMax">—</span></div></div>
+      <div class="surface wcard w-hum"><div class="lbl">💧 Humidity</div>
+        <div class="val"><span id="wHum">—</span> <span class="unit">%</span></div>
+        <div class="sub">relative humidity</div></div>
+      <div class="surface wcard w-wnd"><div class="lbl">💨 Wind Speed</div>
+        <div class="val"><span id="wWnd">—</span> <span class="unit">m/s</span></div>
+        <div class="sub">max today <span id="wWndMax">—</span></div></div>
+      <div class="surface wcard w-dir"><div class="lbl">🧭 Wind Direction</div>
+        <div class="val"><span id="wDir">—</span> <span class="unit">°</span></div>
+        <div class="sub" id="wDirName">—</div></div>
+      <div class="surface wcard w-prs"><div class="lbl">📊 Pressure</div>
+        <div class="val"><span id="wPrs">—</span> <span class="unit">hPa</span></div>
+        <div class="sub">station <span id="wStations">—</span></div></div>
+    </div>
+
+    <!-- gauges -->
+    <div class="surface rounded-xl p-5 mb-5">
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <span class="ptitle">Live gauges</span>
+        <span class="stat-pill"><span class="live-dot"></span>live · updates every 5s</span>
+        <div class="zone-legend ml-auto">
+          <span><i style="background:#22c55e"></i>Ideal</span>
+          <span><i style="background:#f59e0b"></i>Watch</span>
+          <span><i style="background:#dc2626"></i>High</span>
+        </div>
+      </div>
+      <div class="gauge-grid">
+        <div id="gIrr"></div>
+        <div id="gTmp"></div>
+        <div id="gHum"></div>
+        <div id="gWnd"></div>
+        <div id="gDir"></div>
+        <div id="gPrs"></div>
+      </div>
+    </div>
+
+    <!-- charts: combined line + monthly bars, side by side -->
+    <div class="mb-5" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+      <div class="surface rounded-xl p-5 chart-card">
+        <div class="flex items-center mb-3 gap-2 flex-wrap"><span class="ptitle">Weather Trends</span>
+          <span class="text-xs" style="color:var(--text-dim)">Irradiance · Temp · Humidity · Wind · Pressure</span>
+          <span class="chart-tools">
+            <select id="rAll" class="chart-range" data-chart="cAll"></select>
+            <input autocomplete="off" id="rAllFrom" type="date" class="chart-date hidden" />
+            <input autocomplete="off" id="rAllTo" type="date" class="chart-date hidden" />
+            <button id="xAll" class="chart-exp" data-chart="cAll" title="Export CSV">↓ CSV</button>
+          </span></div>
+        <div style="position:relative;height:340px"><canvas id="cAll"></canvas></div>
+      </div>
+      <div class="surface rounded-xl p-5 chart-card">
+        <div class="flex items-center gap-3 mb-3 flex-wrap">
+          <span class="ptitle">Daily summary</span>
+          <span class="text-xs" style="color:var(--text-dim)">peak irradiance · max temp &amp; humidity · per day, selected month</span>
+          <input type="month" id="wMonth" class="ml-auto">
+        </div>
+        <div style="position:relative;height:340px"><canvas id="bAll"></canvas></div>
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <script defer src="/static/js/gauges.js?v=20260819a"></script>
+  <script defer src="/static/js/weather.js?v=20261213a"></script>
+  <script>
+  fetch("/api/me").then(r=>r.ok?r.json():null).then(me=>{
+    if(!me||!me.role) return;
+    const p=me.perms||"", pl=Array.isArray(p)?p:String(p).split(",").map(s=>s.trim());
+    const isAdmin=me.role==="admin";
+    // main.js gate() jaise hi rules — har page par ek jaisa sidebar
+    const allow={
+      navSetup:      isAdmin||pl.includes("setup"),
+      navDataEditor: isAdmin||pl.includes("data_editor"),
+      navModels:     isAdmin,
+      navLogging:    isAdmin,
+      navConnectivity: isAdmin||pl.includes("connectivity"),
+      navUsers:      isAdmin||pl.includes("user_mgmt"),
+      navAlarms:     isAdmin||pl.includes("alarm")
+    };
+    Object.entries(allow).forEach(([id,ok])=>{
+      const el=document.getElementById(id);
+      if(el) el.classList.toggle("perm-gated", !ok);
+    });
+  }).catch(()=>{});
+  </script>
+  <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
+  <script defer src="/static/js/sidebar-alarms.js?v=20261126a"></script>
+  <script defer src="/static/js/alarm-popup.js?v=20261205c"></script>
+</body>
+</html>
