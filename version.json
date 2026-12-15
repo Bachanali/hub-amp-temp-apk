@@ -1,6 +1,6 @@
 {
-  "versionCode": 86,
-  "versionName": "8.6",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.6",
-  "notes": "Fix drill-down: AUTO route mode + query params split for unit/department/machine ID pages"
+  "versionCode": 87,
+  "versionName": "8.7",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.7",
+  "notes": "Shell loading screen matches app gradient: logo, spinner, connecting text (no more black flash)"
 }
