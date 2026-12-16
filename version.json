@@ -1,6 +1,6 @@
 {
-  "versionCode": 87,
-  "versionName": "8.7",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.7",
-  "notes": "Shell loading screen matches app gradient: logo, spinner, connecting text (no more black flash)"
+  "versionCode": 88,
+  "versionName": "8.8",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.8",
+  "notes": "Compact dark native look: dark bg, tight padding, smaller KPIs/tables/forms for mobile"
 }

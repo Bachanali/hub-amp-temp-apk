@@ -17,17 +17,18 @@
 (function () {
   var route = 'AUTO';
   if (route === 'AUTO') route = location.pathname + location.search;
+  var ampCss = "<style id=\"amp-native-override\">\nhtml,body{background:#0b1224!important;background-image:none!important;overscroll-behavior:none}\n.app-shell{min-height:100vh}\n.main-content{padding:12px!important;margin-left:0!important;width:100%!important;max-width:100%!important}\n.container,.container-fluid{max-width:100%!important;padding-left:0!important;padding-right:0!important}\n.page-header{margin-bottom:12px!important}\n.kpi-strip{gap:6px!important}\nhr.my-4{margin:10px 0!important}\n.table-card{margin-bottom:10px!important}\n.card{margin-bottom:10px!important}\n.table-card-body,.card-body{padding:10px 12px!important}\n.table td,.table th{padding:6px 8px!important;font-size:13px!important}\n.kpi-mini{padding:8px 10px!important}\n.kpi-mini-value{font-size:18px!important}\n.kpi-mini-label{font-size:10px!important}\n.explore-card{padding:10px!important;margin-bottom:8px!important}\n.form-label{margin-bottom:4px!important;font-size:13px!important}\n.form-control{padding:8px 10px!important;font-size:14px!important}\n.btn{padding:8px 16px!important;font-size:14px!important}\n.mb-3,.mb-4{margin-bottom:10px!important}\n.mt-3,.mt-4{margin-top:10px!important}\n.py-4{padding-top:12px!important;padding-bottom:12px!important}\n</style>";
   var key = 'amp_page_' + route;
   fetch('/api/page?route=' + encodeURIComponent(route), { credentials: 'include' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     .then(function (html) {
       try { localStorage.setItem(key, html); } catch (e) {}
-      document.open(); document.write(html); document.close();
+      var styled = html.replace('</body>', ampCss + '</body>'); document.open(); document.write(styled); document.close();
     })
     .catch(function () {
       var cached = null;
       try { cached = localStorage.getItem(key); } catch (e) {}
-      if (cached) { document.open(); document.write(cached); document.close(); }
+      if (cached) { var s2 = cached.replace('</body>', ampCss + '</body>'); document.open(); document.write(s2); document.close(); }
       else {
         var b = document.getElementById('boot');
         if (b) b.innerHTML = '<img src="/appicon" style="width:88px;height:88px;border-radius:18px;margin-bottom:16px" alt="">' +
