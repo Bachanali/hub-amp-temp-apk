@@ -128,6 +128,23 @@ public class MainActivity extends Activity {
                 }
                 setTimeout(viewport, 250);
 
+                // Compact mobile fit (no color changes) — prevents side gaps / long spacing.
+                try {
+                  if (!document.getElementById('hub-native-fit')) {
+                    var st = document.createElement('style');
+                    st.id = 'hub-native-fit';
+                    st.textContent = 'html,body{margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important;}' +
+                      '.main-content{padding:10px!important;margin-left:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}' +
+                      '.container,.container-fluid{max-width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;}' +
+                      '.page-header{margin-bottom:10px!important;}' +
+                      '.kpi-strip{gap:6px!important;}' +
+                      '.table-card,.card{margin-bottom:10px!important;}' +
+                      '.table-card-body,.card-body{padding:10px!important;}' +
+                      '.table td,.table th{padding:6px 8px!important;font-size:13px!important;}';
+                    (document.head||document.documentElement).appendChild(st);
+                  }
+                } catch (e) {}
+
                 if (typeof window.HubAppNative === 'undefined') return;
 
                 // An explicit Logout means "forget me" on the next launch too.

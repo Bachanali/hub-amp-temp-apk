@@ -139,19 +139,24 @@ public final class LocalServer {
 
             boolean readOnly = "GET".equals(req.method) || "HEAD".equals(req.method);
 
+            // Serve local static assets (css/js/images) for speed/offline.
             if (readOnly && req.path.startsWith("/static/")) {
                 if (serveAsset(req.path.substring(1), req, out)) return;
-                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                return;
+                // fall through to proxy if not bundled locally
             }
 
-            // /api/login → translate to the live server's form POST /login.
+            // Local app icon.
+            if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
+                if (serveAsset("appicon.png", req, out)) return;
+            }
+
+            // /api/login (JSON) → translate to the live server's form POST /login.
             if ("/api/login".equals(req.path) && "POST".equals(req.method)) {
                 handleApiLogin(req, out);
                 return;
             }
 
-            // /api/branding → return local defaults (no server call needed).
+            // /api/branding → local defaults.
             if ("/api/branding".equals(req.path) && readOnly) {
                 writeSimple(out, 200, "application/json; charset=utf-8",
                         ("{\"name\":\"Hub Amp-Temp\",\"label\":\"Amp & Temperature Monitoring\",\"logo\":null}")
@@ -159,35 +164,8 @@ public final class LocalServer {
                 return;
             }
 
-            // /api/page?route=X → fetch the real rendered page from the live server.
-            if ("/api/page".equals(req.path) && readOnly) {
-                handleApiPage(req, out);
-                return;
-            }
-
-            // ID detail pages use the generic shell; the route comes from the URL.
-            if (readOnly && isDetailPath(req.path)) {
-                if (serveAsset("detail.html", req, out)) return;
-                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                return;
-            }
-
-            if (readOnly) {
-                String page = PAGE_ROUTES.get(req.path);
-                if (page != null) {
-                    if (serveAsset(page, req, out)) return;
-                    writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                    return;
-                }
-            }
-
-            if (readOnly && ("/appicon".equals(req.path) || "/favicon.ico".equals(req.path))) {
-                if (serveAsset("appicon.png", req, out)) return;
-                writeSimple(out, 404, "text/plain", "not found".getBytes(StandardCharsets.UTF_8));
-                return;
-            }
-
-            // Data, exports, login form POST and every other endpoint: live server.
+            // Everything else (pages, data, form posts, exports): live server.
+            // Pages come from live server so the real Amp-Temp UI is shown with live data.
             proxy(req, out);
         } catch (Exception e) {
             Log.w(TAG, "connection failed", e);

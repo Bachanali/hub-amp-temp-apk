@@ -1,6 +1,6 @@
 {
-  "versionCode": 88,
-  "versionName": "8.8",
-  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.8",
-  "notes": "Compact dark native look: dark bg, tight padding, smaller KPIs/tables/forms for mobile"
+  "versionCode": 89,
+  "versionName": "8.9",
+  "apkUrl": "https://raw.githubusercontent.com/Bachanali/hub-amp-temp-apk/main/HubAmpTemp.apk?v=8.9",
+  "notes": "Fix: pages proxied directly from live :8443 (real UI, no double-loading shell); compact mobile fit injected; signin via live server works"
 }
